@@ -22,6 +22,7 @@
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="topo">
+    <div class="topo-dentro">
     <a class="marca" href="#inicio">Taylor H. Drescher</a>
     <nav aria-label="Seções">
       <a href="#projetos">Projetos</a>
@@ -29,6 +30,8 @@
       <a href="#curriculo">Currículo</a>
       <a href="#contato">Contato</a>
     </nav>
+    </div>
+    <div class="progresso" aria-hidden="true"><span></span></div>
   </header>
 
   <main id="conteudo">
@@ -47,7 +50,7 @@
         </div>
       </div>
       <figure class="abertura-tela">
-        <img class="janela" src="img/patio.webp" width="1280" height="800" fetchpriority="high" alt="Ordem de serviço no Pátio, o sistema de oficina mecânica: orçamento em itens, link do cliente e status.">
+        <button class="ampliar" type="button" data-ampliar="img/patio.webp" aria-label="Ampliar: ordem de serviço no Pátio"><img class="janela" src="img/patio.webp" width="1280" height="800" fetchpriority="high" alt="Ordem de serviço no Pátio, o sistema de oficina mecânica: orçamento em itens, link do cliente e status."></button>
         <img class="celular" src="img/patio-cliente.webp" width="390" height="844" alt="O cliente aprovando o orçamento item por item no celular.">
         <figcaption>Pátio, sistema para oficina mecânica.</figcaption>
       </figure>
@@ -63,12 +66,12 @@
       <h2 id="t-quadro" class="so-leitor">Índice dos projetos</h2>
       <ol class="indice">
         <li class="indice-cabeca" aria-hidden="true"><span>Projeto</span><span>Área</span><span>Testes</span></li>
-          <li><a href="#patio"><span class="i-nome">Pátio</span><span class="i-setor">Oficina mecânica</span><span class="i-num">96</span></a></li>
-          <li><a href="#fechamento"><span class="i-nome">Fechamento</span><span class="i-setor">Saúde autônoma</span><span class="i-num">45</span></a></li>
-          <li><a href="#navalha"><span class="i-nome">Navalha</span><span class="i-setor">Barbearia</span><span class="i-num">31</span></a></li>
-          <li><a href="#racha"><span class="i-nome">Racha</span><span class="i-setor">Contas em grupo</span><span class="i-num">40</span></a></li>
-          <li><a href="#ev-route-charger"><span class="i-nome">EV Route Charger</span><span class="i-setor">Mobilidade elétrica</span><span class="i-num">229</span></a></li>
-          <li><a href="#controle-financeiro"><span class="i-nome">Controle Financeiro</span><span class="i-setor">Finanças pessoais</span><span class="i-num">22</span></a></li>
+          <li><a href="#patio" data-previa="img/patio-quadro.webp"><span class="i-nome">Pátio</span><span class="i-setor">Oficina mecânica</span><span class="i-num">96</span></a></li>
+          <li><a href="#fechamento" data-previa="img/fechamento.webp"><span class="i-nome">Fechamento</span><span class="i-setor">Saúde autônoma</span><span class="i-num">45</span></a></li>
+          <li><a href="#navalha" data-previa="img/navalha.webp"><span class="i-nome">Navalha</span><span class="i-setor">Barbearia</span><span class="i-num">31</span></a></li>
+          <li><a href="#racha" data-previa="img/racha.webp"><span class="i-nome">Racha</span><span class="i-setor">Contas em grupo</span><span class="i-num">40</span></a></li>
+          <li><a href="#ev-route-charger" data-previa="img/ev.webp"><span class="i-nome">EV Route Charger</span><span class="i-setor">Mobilidade elétrica</span><span class="i-num">229</span></a></li>
+          <li><a href="#controle-financeiro" data-previa="img/financeiro.webp"><span class="i-nome">Controle Financeiro</span><span class="i-setor">Finanças pessoais</span><span class="i-num">22</span></a></li>
       </ol>
     </section>
 
@@ -76,11 +79,11 @@
       <div class="secao-cabeca">
         <h2 id="t-projetos">Projetos</h2>
         <div class="filtros" role="group" aria-label="Filtrar por tecnologia">
-          <button type="button" aria-pressed="true" data-filtro="todos">Todos</button>
-          <button type="button" aria-pressed="false" data-filtro="java">Java</button>
-          <button type="button" aria-pressed="false" data-filtro="python">Python</button>
-          <button type="button" aria-pressed="false" data-filtro="typescript">TypeScript</button>
-          <button type="button" aria-pressed="false" data-filtro="javascript">JavaScript</button>
+          <button type="button" aria-pressed="true" data-filtro="todos">Todos <span class="conta">6</span></button>
+          <button type="button" aria-pressed="false" data-filtro="java">Java <span class="conta">2</span></button>
+          <button type="button" aria-pressed="false" data-filtro="python">Python <span class="conta">1</span></button>
+          <button type="button" aria-pressed="false" data-filtro="typescript">TypeScript <span class="conta">4</span></button>
+          <button type="button" aria-pressed="false" data-filtro="javascript">JavaScript <span class="conta">2</span></button>
         </div>
       </div>
 
@@ -118,7 +121,7 @@
           <p class="caso-tags"><span class="so-leitor">Tecnologias: </span>Java 25 · Spring Boot 4 · Spring Security · Flyway · Next.js 16 · React 19</p>
         </div>
         <figure class="caso-tela">
-          <img class="janela" src="img/patio-quadro.webp" width="1280" height="800" loading="lazy" decoding="async" alt="O pátio da oficina em colunas: carros recebidos, em orçamento, aguardando peça, em execução e prontos.">
+          <button class="ampliar" type="button" data-ampliar="img/patio-quadro.webp" aria-label="Ampliar: O pátio da oficina em colunas: carros recebidos, em orçamento, aguardando peça, em execução e prontos."><img class="janela" src="img/patio-quadro.webp" width="1280" height="800" loading="lazy" decoding="async" alt="O pátio da oficina em colunas: carros recebidos, em orçamento, aguardando peça, em execução e prontos."></button>
           <img class="celular" src="img/patio-cliente.webp" width="390" height="844" loading="lazy" decoding="async" alt="Link do cliente no celular, com os botões de aprovar ou recusar cada item.">
         </figure>
       </article>
@@ -154,9 +157,29 @@
             <p>O BR Code do Pix é gerado no padrão EMV do Banco Central, com <code>CRC16</code>, e a baixa chega por webhook assinado com <code>HMAC</code>, que recusa assinatura falsa e evento repetido. O CPF fica criptografado no banco (<code>Fernet</code>), pensando na LGPD.</p>
           </div>
           <p class="caso-tags"><span class="so-leitor">Tecnologias: </span>Python 3.13 · FastAPI · SQLAlchemy 2 · PostgreSQL · Next.js 16 · TypeScript</p>
+          <details class="demo" data-demo="pix">
+            <summary>Teste a regra aqui</summary>
+            <div class="demo-corpo">
+              <p class="demo-ajuda">Gere um Pix copia e cola de verdade, no padrão do Banco Central. Passe o mouse ou o dedo em cada parte do código para ver o que ela é.</p>
+              <div class="demo-campos">
+                <label>Valor da sessão<input id="pix-valor" type="text" inputmode="decimal" value="180,00" autocomplete="off"></label>
+                <label>Nome de quem recebe<input id="pix-nome" type="text" value="Dra. Ana Lúcia Simões" autocomplete="off"></label>
+                <label>Cidade<input id="pix-cidade" type="text" value="São Paulo" autocomplete="off"></label>
+                <label>Chave Pix<input id="pix-chave" type="text" value="contato@exemplo.com.br" autocomplete="off"></label>
+              </div>
+              <p class="pix-codigo" data-pix-codigo></p>
+              <p class="pix-legenda" data-pix-legenda aria-live="polite">Toque numa parte do código.</p>
+              <div class="demo-acoes">
+                <button class="demo-botao" type="button" data-pix-copiar>Copiar código</button>
+                <button class="demo-botao demo-botao-linha" type="button" data-pix-adulterar aria-pressed="false">Trocar um dígito do valor</button>
+                <span class="pix-crc" data-pix-crc aria-live="polite"></span>
+              </div>
+              <p class="demo-nota">Dados de exemplo. A chave não é real, então o banco não vai achar a conta, mas vai aceitar o formato e o CRC.</p>
+            </div>
+          </details>
         </div>
         <figure class="caso-tela">
-          <img class="janela" src="img/fechamento.webp" width="1280" height="820" loading="lazy" decoding="async" alt="Tela de fechamento do mês do Fechamento, com os pagamentos e o total para o Receita Saúde.">
+          <button class="ampliar" type="button" data-ampliar="img/fechamento.webp" aria-label="Ampliar: Tela de fechamento do mês do Fechamento, com os pagamentos e o total para o Receita Saúde."><img class="janela" src="img/fechamento.webp" width="1280" height="820" loading="lazy" decoding="async" alt="Tela de fechamento do mês do Fechamento, com os pagamentos e o total para o Receita Saúde."></button>
           <img class="celular" src="img/fechamento-portal.webp" width="263" height="568" loading="lazy" decoding="async" alt="Portal do paciente no celular, com a próxima sessão e o Pix em aberto.">
         </figure>
       </article>
@@ -193,7 +216,7 @@
           <p class="caso-tags"><span class="so-leitor">Tecnologias: </span>Java 25 · Spring Boot 4 · JPA · PostgreSQL · Next.js 16 · Motion</p>
         </div>
         <figure class="caso-tela">
-          <img class="janela" src="img/navalha.webp" width="846" height="529" loading="lazy" decoding="async" alt="Tela de agendamento do Navalha, com a escolha de dia e os horários livres.">
+          <button class="ampliar" type="button" data-ampliar="img/navalha.webp" aria-label="Ampliar: Tela de agendamento do Navalha, com a escolha de dia e os horários livres."><img class="janela" src="img/navalha.webp" width="846" height="529" loading="lazy" decoding="async" alt="Tela de agendamento do Navalha, com a escolha de dia e os horários livres."></button>
         </figure>
       </article>
       <article class="caso" data-stack="typescript" id="racha">
@@ -227,9 +250,18 @@
             <p>O acerto zera todas as dívidas em no máximo <code>N − 1</code> transferências. O dinheiro é tratado em centavos inteiros, e o resto da divisão é distribuído para que a soma sempre feche. Toda escrita passa por validação com <code>Zod</code> no servidor.</p>
           </div>
           <p class="caso-tags"><span class="so-leitor">Tecnologias: </span>Next.js 16 · TypeScript strict · Prisma 7 · Better Auth · Zod 4 · Vitest</p>
+          <details class="demo" data-demo="racha">
+            <summary>Teste a regra aqui</summary>
+            <div class="demo-corpo">
+              <p class="demo-ajuda">Diga quanto cada pessoa pagou. A conta é dividida igualmente entre todo o grupo, e o acerto sai com o menor número de transferências.</p>
+              <div class="racha-lista" data-racha-lista></div>
+              <button class="demo-botao" type="button" data-racha-mais>Adicionar pessoa</button>
+              <div class="demo-resultado" data-racha-resultado aria-live="polite"></div>
+            </div>
+          </details>
         </div>
         <figure class="caso-tela">
-          <img class="janela" src="img/racha.webp" width="1024" height="768" loading="lazy" decoding="async" alt="Página de um grupo no Racha, com as despesas, os saldos e a sugestão de acerto.">
+          <button class="ampliar" type="button" data-ampliar="img/racha.webp" aria-label="Ampliar: Página de um grupo no Racha, com as despesas, os saldos e a sugestão de acerto."><img class="janela" src="img/racha.webp" width="1024" height="768" loading="lazy" decoding="async" alt="Página de um grupo no Racha, com as despesas, os saldos e a sugestão de acerto."></button>
         </figure>
       </article>
       <article class="caso" data-stack="javascript" id="ev-route-charger">
@@ -264,9 +296,30 @@
             <p>Quando não há carregador perto do ponto ideal, a parada é antecipada ao longo da rota até achar um, e as seguintes são recalculadas dali, para que nenhum trecho passe do alcance. Todo texto de serviço externo passa por <code>escapeHtml</code> antes de entrar na página.</p>
           </div>
           <p class="caso-tags"><span class="so-leitor">Tecnologias: </span>JavaScript (ES modules) · Vite · Leaflet · OSRM · PWA</p>
+          <details class="demo" data-demo="rota">
+            <summary>Teste a regra aqui</summary>
+            <div class="demo-corpo">
+              <p class="demo-ajuda">Mude a viagem e o carro. O plano para na reserva de 10%, recarrega até 80% e nunca deixa um trecho passar do alcance.</p>
+              <div class="demo-campos rota-campos">
+                <div class="campo"><span class="campo-topo"><label for="rota-km">Distância</label> <output for="rota-km" data-rota-saida="km"></output></span><input id="rota-km" type="range" min="50" max="2000" step="10" value="1000"></div>
+                <div class="campo"><span class="campo-topo"><label for="rota-autonomia">Autonomia do carro</label> <output for="rota-autonomia" data-rota-saida="autonomia"></output></span><input id="rota-autonomia" type="range" min="150" max="600" step="10" value="400"></div>
+                <div class="campo"><span class="campo-topo"><label for="rota-bateria">Bateria na saída</label> <output for="rota-bateria" data-rota-saida="bateria"></output></span><input id="rota-bateria" type="range" min="15" max="100" step="5" value="100"></div>
+                <label>Carregador
+                  <select id="rota-potencia">
+                    <option value="22">22 kW (lento)</option>
+                    <option value="60" selected>60 kW (rápido)</option>
+                    <option value="150">150 kW (ultrarrápido)</option>
+                  </select>
+                </label>
+              </div>
+              <div class="rota-grafico" data-rota-grafico></div>
+              <div class="demo-resultado" data-rota-resultado aria-live="polite"></div>
+              <p class="demo-nota">Bateria de 60 kWh. No app, cada parada ainda procura um posto real no OpenStreetMap e recua pela rota quando não há.</p>
+            </div>
+          </details>
         </div>
         <figure class="caso-tela">
-          <img class="janela" src="img/ev.webp" width="846" height="542" loading="lazy" decoding="async" alt="Mapa do EV Route Charger com a rota, as paradas de recarga e o gráfico da bateria.">
+          <button class="ampliar" type="button" data-ampliar="img/ev.webp" aria-label="Ampliar: Mapa do EV Route Charger com a rota, as paradas de recarga e o gráfico da bateria."><img class="janela" src="img/ev.webp" width="846" height="542" loading="lazy" decoding="async" alt="Mapa do EV Route Charger com a rota, as paradas de recarga e o gráfico da bateria."></button>
         </figure>
       </article>
       <article class="caso" data-stack="javascript" id="controle-financeiro">
@@ -303,11 +356,11 @@
           <p class="caso-tags"><span class="so-leitor">Tecnologias: </span>HTML · CSS · JavaScript puro · SVG · localStorage</p>
         </div>
         <figure class="caso-tela">
-          <img class="janela" src="img/financeiro.webp" width="846" height="542" loading="lazy" decoding="async" alt="Painel do Controle Financeiro com o saldo, a previsão do fim do mês e os gráficos.">
+          <button class="ampliar" type="button" data-ampliar="img/financeiro.webp" aria-label="Ampliar: Painel do Controle Financeiro com o saldo, a previsão do fim do mês e os gráficos."><img class="janela" src="img/financeiro.webp" width="846" height="542" loading="lazy" decoding="async" alt="Painel do Controle Financeiro com o saldo, a previsão do fim do mês e os gráficos."></button>
         </figure>
       </article>
 
-      <p class="sem-resultado" hidden>Nenhum projeto com essa tecnologia.</p>
+      <p class="so-leitor" data-filtro-aviso aria-live="polite"></p>
     </section>
 
     <section class="metodo" id="metodo" aria-labelledby="t-metodo">
@@ -358,6 +411,20 @@
     <p>Feito em HTML, CSS e JavaScript, sem framework. <a href="https://github.com/taylorhdrescher/taylorhdrescher.github.io">Código deste site</a>.</p>
   </footer>
 
-  <script src="js/site.js" defer></script>
+  <dialog class="visor" aria-label="Imagem ampliada">
+    <figure>
+      <img data-visor-img src="img/patio.webp" width="1280" height="800" alt="">
+      <figcaption data-visor-legenda></figcaption>
+    </figure>
+    <div class="visor-barra">
+      <button type="button" data-visor="anterior" aria-label="Imagem anterior">←</button>
+      <span data-visor-posicao></span>
+      <button type="button" data-visor="proxima" aria-label="Próxima imagem">→</button>
+      <button type="button" data-visor="fechar" class="visor-fechar">Fechar <kbd>Esc</kbd></button>
+    </div>
+  </dialog>
+  <img class="previa-indice" src="img/patio.webp" width="1280" height="800" alt="" aria-hidden="true" hidden>
+
+  <script type="module" src="js/site.js"></script>
 </body>
 </html>

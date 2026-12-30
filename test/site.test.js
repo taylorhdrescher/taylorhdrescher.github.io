@@ -32,7 +32,10 @@ test("toda imagem tem descrição, largura e altura", () => {
   const imagens = html.match(/<img\b[^>]*>/g) ?? [];
   assert.ok(imagens.length >= 6);
   for (const tag of imagens) {
-    assert.match(tag, /\balt="[^"]{10,}"/, `imagem sem descrição útil: ${tag}`);
+    // Só duas imagens podem começar sem descrição: a do visor (recebe a do print aberto)
+    // e a prévia decorativa do índice, escondida dos leitores de tela.
+    const decorativa = /data-visor-img|aria-hidden="true"/.test(tag);
+    if (!decorativa) assert.match(tag, /\balt="[^"]{10,}"/, `imagem sem descrição útil: ${tag}`);
     assert.match(tag, /\bwidth="\d+"/, `imagem sem largura (a página pula ao carregar): ${tag}`);
     assert.match(tag, /\bheight="\d+"/, `imagem sem altura: ${tag}`);
   }
@@ -77,10 +80,26 @@ test("todo projeto tem filtro de tecnologia válido e link para o código", () =
 });
 
 test("o índice no topo lista cada projeto com o mesmo número de testes", () => {
-  const indice = [...html.matchAll(/href="#([^"]+)"><span class="i-nome">[^<]+<\/span><span class="i-setor">[^<]+<\/span><span class="i-num">(\d+)<\/span>/g)];
+  const indice = [...html.matchAll(/href="#([^"]+)"[^>]*><span class="i-nome">[^<]+<\/span><span class="i-setor">[^<]+<\/span><span class="i-num">(\d+)<\/span>/g)];
   const casos = [...html.matchAll(/<article class="caso" data-stack="[^"]+" id="([^"]+)">[\s\S]*?class="caso-testes"><b>(\d+)<\/b>/g)];
   assert.equal(indice.length, casos.length, "o índice deve listar todos os projetos");
   assert.deepEqual(indice.map((m) => [m[1], m[2]]), casos.map((m) => [m[1], m[2]]));
+});
+
+test("prévias do índice e imagens do visor apontam para arquivos que existem", () => {
+  const caminhos = [...atributos("data-previa"), ...atributos("data-ampliar")];
+  assert.ok(caminhos.length >= 12);
+  for (const c of caminhos) assert.ok(existsSync(join(raiz, c)), `arquivo não encontrado: ${c}`);
+});
+
+test("o número em cada botão do filtro bate com os projetos daquela tecnologia", () => {
+  const stacks = [...html.matchAll(/<article class="caso" data-stack="([^"]+)"/g)].map((m) => m[1].split(" "));
+  const botoes = [...html.matchAll(/data-filtro="([a-z]+)">[^<]*<span class="conta">(\d+)<\/span>/g)];
+  assert.equal(botoes.length, 5);
+  for (const [, filtro, numero] of botoes) {
+    const esperado = filtro === "todos" ? stacks.length : stacks.filter((s) => s.includes(filtro)).length;
+    assert.equal(Number(numero), esperado, `filtro ${filtro}`);
+  }
 });
 
 test("a página não tem marcadores de preencher visíveis", () => {
