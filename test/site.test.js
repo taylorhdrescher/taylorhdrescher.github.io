@@ -24,7 +24,7 @@ test("todo arquivo local citado na página existe", () => {
 
 test("as fontes citadas no CSS existem", () => {
   const fontes = [...css.matchAll(/url\('\.\.\/(fonts\/[^']+)'\)/g)].map((m) => m[1]);
-  assert.ok(fontes.length >= 3);
+  assert.ok(fontes.length >= 1, "o CSS deveria declarar a fonte do site");
   for (const f of fontes) assert.ok(existsSync(join(raiz, f)), `fonte não encontrada: ${f}`);
 });
 
@@ -51,7 +51,7 @@ test("cada âncora do menu leva a uma seção que existe", () => {
 });
 
 test("o total de testes no topo bate com a soma dos projetos", () => {
-  const porProjeto = [...html.matchAll(/<span>(\d+) testes<\/span>/g)].map((m) => Number(m[1]));
+  const porProjeto = [...html.matchAll(/class="caso-testes"><b>(\d+)<\/b> testes/g)].map((m) => Number(m[1]));
   const casos = (html.match(/<article class="caso"/g) ?? []).length;
   assert.equal(porProjeto.length, casos, "cada projeto deve dizer quantos testes tem");
   const total = porProjeto.reduce((a, b) => a + b, 0);
@@ -74,6 +74,13 @@ test("todo projeto tem filtro de tecnologia válido e link para o código", () =
     for (const s of stack) assert.ok(filtros.has(s), `filtro inexistente: ${s}`);
     assert.match(a, /href="https:\/\/github\.com\/taylorhdrescher\/[^"]+"/);
   }
+});
+
+test("o índice no topo lista cada projeto com o mesmo número de testes", () => {
+  const indice = [...html.matchAll(/href="#([^"]+)"><span class="i-nome">[^<]+<\/span><span class="i-setor">[^<]+<\/span><span class="i-num">(\d+)<\/span>/g)];
+  const casos = [...html.matchAll(/<article class="caso" data-stack="[^"]+" id="([^"]+)">[\s\S]*?class="caso-testes"><b>(\d+)<\/b>/g)];
+  assert.equal(indice.length, casos.length, "o índice deve listar todos os projetos");
+  assert.deepEqual(indice.map((m) => [m[1], m[2]]), casos.map((m) => [m[1], m[2]]));
 });
 
 test("a página não tem marcadores de preencher visíveis", () => {
