@@ -1,7 +1,7 @@
 // Entrada suave dos blocos que ainda estão abaixo da tela.
 export function ligarRevelar() {
   if (!("IntersectionObserver" in window)) return;
-  const alvos = document.querySelectorAll(".caso, .principios li, .competencias > div");
+  const alvos = document.querySelectorAll(".caso, .passo, .ferramentas > div, .trajetoria li");
   const observador = new IntersectionObserver((entradas) => {
     for (const e of entradas) {
       if (e.isIntersecting) { e.target.classList.add("visivel"); observador.unobserve(e.target); }

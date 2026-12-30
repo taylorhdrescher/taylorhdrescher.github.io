@@ -3,9 +3,9 @@
 import { ligarNavegacao } from "./navegacao.js";
 import { ligarFiltro } from "./filtro.js";
 import { ligarVisor } from "./visor.js";
-import { ligarPreviaDoIndice } from "./previa.js";
 import { ligarRevelar } from "./revelar.js";
 import { ligarCopiar } from "./copiar.js";
+import { ligarPassos } from "./passos.js";
 import { ligarRacha } from "./demos/racha.js";
 import { ligarPix } from "./demos/pix.js";
 import { ligarRota } from "./demos/rota.js";
@@ -13,7 +13,7 @@ import { ligarRota } from "./demos/rota.js";
 document.documentElement.classList.add("js");
 
 // Uma parte com erro não pode derrubar as outras.
-for (const ligar of [ligarNavegacao, ligarFiltro, ligarVisor, ligarPreviaDoIndice, ligarRevelar, ligarCopiar, ligarRacha, ligarPix, ligarRota]) {
+for (const ligar of [ligarNavegacao, ligarFiltro, ligarVisor, ligarRevelar, ligarCopiar, ligarPassos, ligarRacha, ligarPix, ligarRota]) {
   try {
     ligar();
   } catch (erro) {

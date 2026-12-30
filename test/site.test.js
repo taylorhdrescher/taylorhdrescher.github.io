@@ -32,9 +32,8 @@ test("toda imagem tem descrição, largura e altura", () => {
   const imagens = html.match(/<img\b[^>]*>/g) ?? [];
   assert.ok(imagens.length >= 6);
   for (const tag of imagens) {
-    // Só duas imagens podem começar sem descrição: a do visor (recebe a do print aberto)
-    // e a prévia decorativa do índice, escondida dos leitores de tela.
-    const decorativa = /data-visor-img|aria-hidden="true"/.test(tag);
+    // Só a imagem do visor pode começar sem descrição: ela recebe a do print aberto.
+    const decorativa = /data-visor-img/.test(tag);
     if (!decorativa) assert.match(tag, /\balt="[^"]{10,}"/, `imagem sem descrição útil: ${tag}`);
     assert.match(tag, /\bwidth="\d+"/, `imagem sem largura (a página pula ao carregar): ${tag}`);
     assert.match(tag, /\bheight="\d+"/, `imagem sem altura: ${tag}`);
@@ -58,14 +57,14 @@ test("o total de testes no topo bate com a soma dos projetos", () => {
   const casos = (html.match(/<article class="caso"/g) ?? []).length;
   assert.equal(porProjeto.length, casos, "cada projeto deve dizer quantos testes tem");
   const total = porProjeto.reduce((a, b) => a + b, 0);
-  const topo = html.match(/<dt>Testes automatizados<\/dt><dd>(\d+)<\/dd>/);
+  const topo = html.match(/<dt>testes automatizados<\/dt><dd>(\d+)<\/dd>/);
   assert.ok(topo, "número de testes do topo não encontrado");
   assert.equal(Number(topo[1]), total);
 });
 
 test("o número de sistemas no topo bate com os projetos listados", () => {
   const casos = (html.match(/<article class="caso"/g) ?? []).length;
-  const topo = html.match(/<dt>Sistemas completos<\/dt><dd>(\d+)<\/dd>/);
+  const topo = html.match(/<dt>sistemas completos<\/dt><dd>(\d+)<\/dd>/);
   assert.equal(Number(topo[1]), casos);
 });
 
@@ -79,16 +78,33 @@ test("todo projeto tem filtro de tecnologia válido e link para o código", () =
   }
 });
 
-test("o índice no topo lista cada projeto com o mesmo número de testes", () => {
-  const indice = [...html.matchAll(/href="#([^"]+)"[^>]*><span class="i-nome">[^<]+<\/span><span class="i-setor">[^<]+<\/span><span class="i-num">(\d+)<\/span>/g)];
-  const casos = [...html.matchAll(/<article class="caso" data-stack="[^"]+" id="([^"]+)">[\s\S]*?class="caso-testes"><b>(\d+)<\/b>/g)];
-  assert.equal(indice.length, casos.length, "o índice deve listar todos os projetos");
-  assert.deepEqual(indice.map((m) => [m[1], m[2]]), casos.map((m) => [m[1], m[2]]));
+test("os projetos são numerados em ordem", () => {
+  const numeros = [...html.matchAll(/<p class="caso-num">(\d+)<\/p>/g)].map((m) => Number(m[1]));
+  const casos = (html.match(/<article class="caso"/g) ?? []).length;
+  assert.deepEqual(numeros, Array.from({ length: casos }, (_, i) => i + 1));
 });
 
-test("prévias do índice e imagens do visor apontam para arquivos que existem", () => {
-  const caminhos = [...atributos("data-previa"), ...atributos("data-ampliar")];
-  assert.ok(caminhos.length >= 12);
+test("os apps no ar do topo batem com os links de app dos projetos", () => {
+  const topo = html.match(/<dt>com app no ar<\/dt><dd>(\d+)<\/dd>/);
+  const apps = (html.match(/>Abrir o app </g) ?? []).length;
+  assert.equal(Number(topo[1]), apps);
+});
+
+test("cada passo de Como trabalho tem um trecho de código, e o trecho existe no repositório", () => {
+  const passos = atributos("data-passo");
+  const codigos = [...html.matchAll(/<span>([\w./]+)<\/span><\/figcaption>\s*<pre><code>([\s\S]*?)<\/code><\/pre>/g)];
+  assert.ok(passos.length >= 3);
+  assert.equal(codigos.length, passos.length);
+  const desfazer = (t) => t.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&amp;/g, "&");
+  for (const [, arquivo, trecho] of codigos) {
+    const fonte = readFileSync(join(raiz, arquivo), "utf8");
+    assert.ok(fonte.includes(desfazer(trecho)), `o trecho mostrado não está mais igual em ${arquivo}`);
+  }
+});
+
+test("as imagens do visor apontam para arquivos que existem", () => {
+  const caminhos = atributos("data-ampliar");
+  assert.ok(caminhos.length >= 6);
   for (const c of caminhos) assert.ok(existsSync(join(raiz, c)), `arquivo não encontrado: ${c}`);
 });
 

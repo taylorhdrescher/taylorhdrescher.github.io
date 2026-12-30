@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Taylor H. Drescher · Desenvolvedor de software</title>
-  <meta name="claude:search" content="Site de portfólio e currículo de um desenvolvedor de software, com seis projetos apresentados como estudos de caso: a dor, o que o sistema faz, uma decisão técnica e o número de testes em destaque. Visual suíço em branco, preto e vermelho, com índice dos projetos em forma de quadro de horários e filtro por tecnologia. Parecido com uma página pessoal de desenvolvedor ou portfólio de programador.">
-  <meta name="description" content="Portfólio de Taylor H. Drescher: 6 sistemas completos, com 463 testes automatizados e CI, feitos para dores reais de oficinas, consultórios, barbearias e finanças pessoais.">
+  <meta name="claude:search" content="Site de portfólio e currículo de um estudante de Ciência da Computação, com seis projetos numerados (o problema, o que o sistema faz e como foi resolvido), uma seção sobre a trajetória dele e uma seção escura com trechos reais de código. Visual editorial claro, fundo creme, títulos grandes em fonte fina com a segunda linha em cinza e rótulos em fonte monoespaçada. Parecido com uma página pessoal de desenvolvedor ou portfólio de programador.">
+  <meta name="description" content="Portfólio de Taylor H. Drescher, estudante de Ciência da Computação na Ulbra: 6 sistemas para oficina, consultório, barbearia e finanças, com 463 testes automatizados.">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1a1816" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Taylor H. Drescher · Desenvolvedor de software">
-  <meta property="og:description" content="6 sistemas completos, com testes e CI, feitos para dores reais.">
+  <meta property="og:description" content="6 sistemas para quem trabalha: oficina, consultório, barbearia e finanças.">
   <meta property="og:image" content="img/patio.webp">
   <link rel="icon" href="img/icone.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/plus-jakarta-sans-300-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/fontes.css">
   <link rel="stylesheet" href="css/site.css">
 </head>
@@ -23,62 +23,64 @@
 
   <header class="topo">
     <div class="topo-dentro">
-    <a class="marca" href="#inicio">Taylor H. Drescher</a>
-    <nav aria-label="Seções">
-      <a href="#projetos">Projetos</a>
-      <a href="#metodo">Como trabalho</a>
-      <a href="#curriculo">Currículo</a>
-      <a href="#contato">Contato</a>
-    </nav>
+      <a class="marca" href="#inicio"><span class="marca-sinal" aria-hidden="true">T</span>Taylor H. Drescher</a>
+      <nav aria-label="Seções">
+        <a href="#sobre">Sobre</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#metodo">Como trabalho</a>
+        <a href="#curriculo">Currículo</a>
+      </nav>
+      <a class="botao botao-p" href="#contato">Fale comigo</a>
     </div>
-    <div class="progresso" aria-hidden="true"><span></span></div>
   </header>
 
   <main id="conteudo">
     <section class="abertura" id="inicio">
-      <div class="abertura-texto">
-        <p class="cargo">Ciência da Computação na Ulbra · Montenegro, RS</p>
-        <h1>Eu construo sistemas para dores de verdade, da oficina mecânica ao consultório.</h1>
-        <p class="lead">
-          Antes do código, passei por curso de mecânica no SENAI, técnico em enfermagem, recepção de
-          unidade de saúde, RH e marketing. Hoje transformo dores que vi de perto em sistemas completos:
-          regras no servidor, testes automatizados, segurança pensada e CI a cada mudança.
-        </p>
-        <div class="acoes">
-          <a class="botao" href="#projetos">Ver os projetos</a>
-          <a class="botao botao-linha" href="https://github.com/taylorhdrescher" rel="me">GitHub</a>
-          <a class="botao botao-linha" href="https://www.linkedin.com/in/taylor-hamilton-drescher-9b578122b" rel="me">LinkedIn</a>
+      <div class="moldura">
+        <p class="rotulo">Ciência da Computação · Ulbra</p>
+        <h1>Oi, eu sou o Taylor.<span>Faço sistemas para quem trabalha.</span></h1>
+        <div class="abertura-pe">
+          <p class="lead">Estudo Ciência da Computação na Ulbra e faço sistemas para quem trabalha: oficina, consultório, barbearia. Aqui estão seis deles, com o código aberto no GitHub.</p>
+          <div class="acoes">
+            <a class="botao" href="#projetos">Ver os projetos <span aria-hidden="true">→</span></a>
+            <a class="botao botao-linha" href="https://www.linkedin.com/in/taylor-hamilton-drescher-9b578122b" rel="me">LinkedIn</a>
+            <a class="botao botao-linha" href="https://github.com/taylorhdrescher" rel="me">GitHub</a>
+          </div>
         </div>
+        <p class="status"><span class="ponto" aria-hidden="true"></span>Procurando oportunidade em desenvolvimento</p>
       </div>
-      <figure class="abertura-tela">
-        <button class="ampliar" type="button" data-ampliar="img/patio.webp" aria-label="Ampliar: ordem de serviço no Pátio"><img class="janela" src="img/patio.webp" width="1280" height="800" fetchpriority="high" alt="Ordem de serviço no Pátio, o sistema de oficina mecânica: orçamento em itens, link do cliente e status."></button>
-        <img class="celular" src="img/patio-cliente.webp" width="390" height="844" alt="O cliente aprovando o orçamento item por item no celular.">
-        <figcaption>Pátio, sistema para oficina mecânica.</figcaption>
-      </figure>
-    </section>
-
-    <section class="quadro" aria-labelledby="t-quadro">
-      <dl class="numeros">
-        <div><dt>Sistemas completos</dt><dd>6</dd></div>
-        <div><dt>Testes automatizados</dt><dd>463</dd></div>
-        <div><dt>Linguagens no servidor</dt><dd>3</dd></div>
-        <div><dt>Projetos com CI</dt><dd>6/6</dd></div>
+      <dl class="numeros moldura">
+        <div><dt>sistemas completos</dt><dd>6</dd><dd class="numeros-sub">Código aberto no GitHub</dd></div>
+        <div><dt>testes automatizados</dt><dd>463</dd><dd class="numeros-sub">Rodam a cada mudança</dd></div>
+        <div><dt>linguagens no back-end</dt><dd>3</dd><dd class="numeros-sub">Java, Python e TypeScript</dd></div>
+        <div><dt>com app no ar</dt><dd>2</dd><dd class="numeros-sub">Dá para abrir e usar</dd></div>
       </dl>
-      <h2 id="t-quadro" class="so-leitor">Índice dos projetos</h2>
-      <ol class="indice">
-        <li class="indice-cabeca" aria-hidden="true"><span>Projeto</span><span>Área</span><span>Testes</span></li>
-          <li><a href="#patio" data-previa="img/patio-quadro.webp"><span class="i-nome">Pátio</span><span class="i-setor">Oficina mecânica</span><span class="i-num">96</span></a></li>
-          <li><a href="#fechamento" data-previa="img/fechamento.webp"><span class="i-nome">Fechamento</span><span class="i-setor">Saúde autônoma</span><span class="i-num">45</span></a></li>
-          <li><a href="#navalha" data-previa="img/navalha.webp"><span class="i-nome">Navalha</span><span class="i-setor">Barbearia</span><span class="i-num">31</span></a></li>
-          <li><a href="#racha" data-previa="img/racha.webp"><span class="i-nome">Racha</span><span class="i-setor">Contas em grupo</span><span class="i-num">40</span></a></li>
-          <li><a href="#ev-route-charger" data-previa="img/ev.webp"><span class="i-nome">EV Route Charger</span><span class="i-setor">Mobilidade elétrica</span><span class="i-num">229</span></a></li>
-          <li><a href="#controle-financeiro" data-previa="img/financeiro.webp"><span class="i-nome">Controle Financeiro</span><span class="i-setor">Finanças pessoais</span><span class="i-num">22</span></a></li>
-      </ol>
     </section>
 
-    <section class="projetos" id="projetos" aria-labelledby="t-projetos">
+    <section class="sobre moldura" id="sobre" aria-labelledby="t-sobre">
+      <div class="sobre-cabeca">
+        <p class="rotulo">Sobre mim</p>
+        <h2 id="t-sobre">Não comecei pela programação.<span>E isso aparece no que eu faço.</span></h2>
+        <dl class="fichas">
+          <div><dt>Estudo</dt><dd>Ciência da Computação na Ulbra, 3º semestre</dd></div>
+          <div><dt>Trabalho</dt><dd>Montador na John Deere</dd></div>
+          <div><dt>Moro em</dt><dd>Montenegro, RS</dd></div>
+          <div><dt>Procuro</dt><dd>Vaga em desenvolvimento</dd></div>
+        </dl>
+      </div>
+      <div class="sobre-texto">
+          <p>Meu caminho até a programação não foi em linha reta. Fiz o curso de mecânico de manutenção no SENAI e depois elétrica industrial. Me formei técnico em enfermagem e trabalhei mais de um ano na recepção de um posto de saúde aqui em Montenegro.</p>
+          <p>Também passei pelo RH da JBS e trabalhei com tráfego pago, onde cheguei a coordenar uma equipe de três pessoas. Hoje sou montador na John Deere e estou no 3º semestre da faculdade.</p>
+          <p>Muito do que eu programo vem desses lugares. O Fechamento, por exemplo, é para psicólogos e fisioterapeutas que atendem sozinhos e se perdem na cobrança, coisa que eu via de perto na saúde. Em todos os projetos eu escrevo testes automáticos e deixo o GitHub rodar tudo a cada mudança.</p>
+      </div>
+    </section>
+
+    <section class="projetos moldura" id="projetos" aria-labelledby="t-projetos">
       <div class="secao-cabeca">
-        <h2 id="t-projetos">Projetos</h2>
+        <div>
+          <p class="rotulo">Projetos</p>
+          <h2 id="t-projetos">Seis sistemas.<span>Cada um para um problema real.</span></h2>
+        </div>
         <div class="filtros" role="group" aria-label="Filtrar por tecnologia">
           <button type="button" aria-pressed="true" data-filtro="todos">Todos <span class="conta">6</span></button>
           <button type="button" aria-pressed="false" data-filtro="java">Java <span class="conta">2</span></button>
@@ -89,37 +91,35 @@
       </div>
 
       <article class="caso" data-stack="java typescript" id="patio">
-        <div class="caso-lado">
-          <p class="caso-testes"><b>96</b> testes</p>
-          <ul class="caso-extra"><li>CI verde</li><li>Monólito modular</li></ul>
-          <div class="caso-links">
-            <a href="https://github.com/taylorhdrescher/patio">Código no GitHub <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
+        <p class="caso-num">01</p>
         <div class="caso-texto">
-          <p class="caso-setor">Oficina mecânica</p>
+          <p class="caso-meta"><span>Oficina mecânica</span><span class="caso-testes"><b>96</b> testes</span></p>
           <h3>Pátio</h3>
-          <p class="caso-frase">A oficina mecânica transparente: o cliente aprova o orçamento item por item, pelo celular.</p>
-          <div class="caso-colunas">
+          <p class="caso-frase">Sistema para oficina mecânica em que o cliente aprova o orçamento pelo celular, peça por peça.</p>
+          <div class="caso-blocos">
             <div>
-              <h4>A dor</h4>
-              <p>Boa parte das oficinas pequenas ainda trabalha sem sistema. O pátio enche de carro esperando peça, e o cliente tem medo de pagar por serviço que não autorizou. O Código de Defesa do Consumidor já descreve o fluxo certo; o Pátio transforma esse fluxo em regras do sistema.</p>
+              <h4>O problema</h4>
+              <p>Muita oficina pequena ainda controla tudo no caderno. O carro fica parado esperando peça e ninguém sabe dizer em que pé está. O cliente, do outro lado, tem medo de pagar por um serviço que não pediu.</p>
             </div>
             <div>
               <h4>O que faz</h4>
               <ul class="lista">
-                <li>Check-in com fotos e avarias marcadas num desenho do carro.</li>
-                <li>Orçamento congelado e enviado por link; o cliente aprova ou recusa cada item.</li>
-                <li>Estoque que reserva a peça sozinho, garantia, revisões e painel do dono.</li>
-                <li>Três papéis (dono, recepção e mecânico), cada um vendo só o que deve.</li>
+                <li>Recebe o carro com fotos e marca as avarias num desenho.</li>
+                <li>Manda o orçamento por link, e o cliente aprova ou recusa cada item.</li>
+                <li>Reserva a peça no estoque assim que o cliente aprova.</li>
+                <li>Separa o que dono, recepção e mecânico podem ver.</li>
               </ul>
             </div>
+            <div>
+              <h4>Como resolvi</h4>
+              <p>Depois de enviado, o orçamento não muda mais. Ele ganha um código SHA-256 e a resposta do cliente fica gravada sem poder ser editada. Quando dois orçamentos disputam a última peça do estoque, só um leva. Tem um teste que provoca essa disputa de propósito.</p>
+            </div>
           </div>
-          <div class="decisao">
-            <h4>Decisão técnica</h4>
-            <p>Cada versão do orçamento recebe um hash <code>SHA-256</code> do conteúdo, e a aprovação é gravada como registro imutável. Na disputa pela última peça do estoque, a trava otimista (<code>@Version</code>) garante que só um orçamento leve; um teste dispara essa corrida em paralelo.</p>
+          <h4 class="so-leitor">Tecnologias</h4>
+          <ul class="chips"><li>Java 25</li><li>Spring Boot 4</li><li>Spring Security</li><li>Flyway</li><li>Next.js 16</li><li>React 19</li></ul>
+          <div class="caso-links">
+            <a class="botao botao-p botao-linha" href="https://github.com/taylorhdrescher/patio">Ver o código <span aria-hidden="true">↗</span></a>
           </div>
-          <p class="caso-tags"><span class="so-leitor">Tecnologias: </span>Java 25 · Spring Boot 4 · Spring Security · Flyway · Next.js 16 · React 19</p>
         </div>
         <figure class="caso-tela">
           <button class="ampliar" type="button" data-ampliar="img/patio-quadro.webp" aria-label="Ampliar: O pátio da oficina em colunas: carros recebidos, em orçamento, aguardando peça, em execução e prontos."><img class="janela" src="img/patio-quadro.webp" width="1280" height="800" loading="lazy" decoding="async" alt="O pátio da oficina em colunas: carros recebidos, em orçamento, aguardando peça, em execução e prontos."></button>
@@ -127,41 +127,39 @@
         </figure>
       </article>
       <article class="caso" data-stack="python typescript" id="fechamento">
-        <div class="caso-lado">
-          <p class="caso-testes"><b>45</b> testes</p>
-          <ul class="caso-extra"><li>CI com PostgreSQL</li><li>Pagamentos simulados</li></ul>
-          <div class="caso-links">
-            <a href="https://github.com/taylorhdrescher/fechamento">Código no GitHub <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
+        <p class="caso-num">02</p>
         <div class="caso-texto">
-          <p class="caso-setor">Saúde autônoma</p>
+          <p class="caso-meta"><span>Saúde autônoma</span><span class="caso-testes"><b>45</b> testes</span></p>
           <h3>Fechamento</h3>
-          <p class="caso-frase">O financeiro do consultório de quem atende sozinho: sessões, cobrança por Pix e o fechamento do mês.</p>
-          <div class="caso-colunas">
+          <p class="caso-frase">O financeiro de quem atende sozinho: agenda, cobrança por Pix e o fechamento do mês.</p>
+          <div class="caso-blocos">
             <div>
-              <h4>A dor</h4>
-              <p>Psicólogos, fonoaudiólogos e fisioterapeutas que atendem como pessoa física cobram sessão por sessão e perdem dinheiro com faltas. Desde 2025 também precisam emitir cada recibo no Receita Saúde. Cobrar, controlar faltas e fechar o mês acontecem em lugares diferentes.</p>
+              <h4>O problema</h4>
+              <p>Psicólogo, fonoaudiólogo e fisioterapeuta que atendem como pessoa física perdem dinheiro com falta e ficam sem jeito de cobrar. E desde 2025 cada atendimento precisa de recibo no Receita Saúde.</p>
             </div>
             <div>
               <h4>O que faz</h4>
               <ul class="lista">
-                <li>Agenda com política de faltas: desmarcou em cima da hora, vira falta cobrável.</li>
-                <li>Cobrança por sessão, pacote ou mensalidade, com Pix e lembretes.</li>
-                <li>Fechamento do mês com CPF e valor prontos para o Receita Saúde.</li>
-                <li>Link do paciente, sem app e sem senha.</li>
+                <li>Agenda com regra de falta: desmarcou em cima da hora, a sessão é cobrada.</li>
+                <li>Cobra por sessão, pacote ou mês, com Pix e lembrete automático.</li>
+                <li>No fim do mês, entrega CPF e valor prontos para o Receita Saúde.</li>
+                <li>O paciente acompanha tudo por um link, sem app e sem senha.</li>
               </ul>
             </div>
+            <div>
+              <h4>Como resolvi</h4>
+              <p>O código Pix segue o padrão do Banco Central, com o CRC16 no final. A confirmação do pagamento chega assinada, e o sistema recusa aviso falso ou repetido. O CPF fica criptografado no banco por causa da LGPD.</p>
+            </div>
           </div>
-          <div class="decisao">
-            <h4>Decisão técnica</h4>
-            <p>O BR Code do Pix é gerado no padrão EMV do Banco Central, com <code>CRC16</code>, e a baixa chega por webhook assinado com <code>HMAC</code>, que recusa assinatura falsa e evento repetido. O CPF fica criptografado no banco (<code>Fernet</code>), pensando na LGPD.</p>
+          <h4 class="so-leitor">Tecnologias</h4>
+          <ul class="chips"><li>Python 3.13</li><li>FastAPI</li><li>SQLAlchemy 2</li><li>PostgreSQL</li><li>Next.js 16</li><li>TypeScript</li></ul>
+          <div class="caso-links">
+            <a class="botao botao-p botao-linha" href="https://github.com/taylorhdrescher/fechamento">Ver o código <span aria-hidden="true">↗</span></a>
           </div>
-          <p class="caso-tags"><span class="so-leitor">Tecnologias: </span>Python 3.13 · FastAPI · SQLAlchemy 2 · PostgreSQL · Next.js 16 · TypeScript</p>
           <details class="demo" data-demo="pix">
-            <summary>Teste a regra aqui</summary>
+            <summary>Testar aqui na página</summary>
             <div class="demo-corpo">
-              <p class="demo-ajuda">Gere um Pix copia e cola de verdade, no padrão do Banco Central. Passe o mouse ou o dedo em cada parte do código para ver o que ela é.</p>
+              <p class="demo-ajuda">Gere um Pix copia e cola no padrão do Banco Central. Passe o mouse em cada pedaço do código para ver o que ele é.</p>
               <div class="demo-campos">
                 <label>Valor da sessão<input id="pix-valor" type="text" inputmode="decimal" value="180,00" autocomplete="off"></label>
                 <label>Nome de quem recebe<input id="pix-nome" type="text" value="Dra. Ana Lúcia Simões" autocomplete="off"></label>
@@ -185,76 +183,72 @@
         </figure>
       </article>
       <article class="caso" data-stack="java typescript" id="navalha">
-        <div class="caso-lado">
-          <p class="caso-testes"><b>31</b> testes</p>
-          <ul class="caso-extra"><li>CI verde</li><li>Erros RFC 9457</li></ul>
-          <div class="caso-links">
-            <a href="https://github.com/taylorhdrescher/navalha">Código no GitHub <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
+        <p class="caso-num">03</p>
         <div class="caso-texto">
-          <p class="caso-setor">Barbearia</p>
+          <p class="caso-meta"><span>Barbearia</span><span class="caso-testes"><b>31</b> testes</span></p>
           <h3>Navalha</h3>
-          <p class="caso-frase">Agenda de barbearia: o cliente marca em menos de um minuto, sem login, e o dono acompanha o dia num painel.</p>
-          <div class="caso-colunas">
+          <p class="caso-frase">Agenda de barbearia. O cliente marca em menos de um minuto, sem criar conta.</p>
+          <div class="caso-blocos">
             <div>
-              <h4>A dor</h4>
-              <p>Agenda por mensagem gera horário duplicado, esquecimento e tempo do barbeiro gasto respondendo mensagem em vez de atender.</p>
+              <h4>O problema</h4>
+              <p>Quando o horário é marcado por mensagem, alguém sempre acaba marcado em cima de outro, e o barbeiro para o corte para responder o celular.</p>
             </div>
             <div>
               <h4>O que faz</h4>
               <ul class="lista">
-                <li>Passo a passo: serviço, barbeiro, dia e só os horários realmente livres.</li>
-                <li>Código secreto para o cliente consultar ou cancelar (até 2h antes).</li>
-                <li>Painel do dono com agenda por barbeiro e faturamento previsto do dia.</li>
+                <li>O cliente escolhe serviço, barbeiro e dia e só vê horário livre de verdade.</li>
+                <li>Recebe um código para conferir ou cancelar até 2 horas antes.</li>
+                <li>O dono vê a agenda do dia por barbeiro e quanto deve faturar.</li>
               </ul>
             </div>
+            <div>
+              <h4>Como resolvi</h4>
+              <p>Na hora de marcar, a API trava o barbeiro no banco e confere de novo se o horário ainda está livre. Escrevi um teste que tenta marcar 10 vezes o mesmo horário ao mesmo tempo, e só uma passa.</p>
+            </div>
           </div>
-          <div class="decisao">
-            <h4>Decisão técnica</h4>
-            <p>Ao marcar, a API trava a linha do barbeiro no banco (<code>SELECT … FOR UPDATE</code>) e confere de novo se o horário está livre. Um teste dispara 10 reservas ao mesmo tempo no mesmo horário e confere que exatamente uma vence.</p>
+          <h4 class="so-leitor">Tecnologias</h4>
+          <ul class="chips"><li>Java 25</li><li>Spring Boot 4</li><li>JPA</li><li>PostgreSQL</li><li>Next.js 16</li><li>Motion</li></ul>
+          <div class="caso-links">
+            <a class="botao botao-p botao-linha" href="https://github.com/taylorhdrescher/navalha">Ver o código <span aria-hidden="true">↗</span></a>
           </div>
-          <p class="caso-tags"><span class="so-leitor">Tecnologias: </span>Java 25 · Spring Boot 4 · JPA · PostgreSQL · Next.js 16 · Motion</p>
         </div>
         <figure class="caso-tela">
           <button class="ampliar" type="button" data-ampliar="img/navalha.webp" aria-label="Ampliar: Tela de agendamento do Navalha, com a escolha de dia e os horários livres."><img class="janela" src="img/navalha.webp" width="846" height="529" loading="lazy" decoding="async" alt="Tela de agendamento do Navalha, com a escolha de dia e os horários livres."></button>
         </figure>
       </article>
       <article class="caso" data-stack="typescript" id="racha">
-        <div class="caso-lado">
-          <p class="caso-testes"><b>40</b> testes</p>
-          <ul class="caso-extra"><li>CI + Dependabot</li><li>Server Actions</li></ul>
-          <div class="caso-links">
-            <a href="https://github.com/taylorhdrescher/racha">Código no GitHub <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
+        <p class="caso-num">04</p>
         <div class="caso-texto">
-          <p class="caso-setor">Contas em grupo</p>
+          <p class="caso-meta"><span>Contas em grupo</span><span class="caso-testes"><b>40</b> testes</span></p>
           <h3>Racha</h3>
-          <p class="caso-frase">Divide as contas da república, da viagem ou do churrasco e diz exatamente quem paga quem.</p>
-          <div class="caso-colunas">
+          <p class="caso-frase">Divide a conta da república, da viagem ou do churrasco e diz quem paga quem.</p>
+          <div class="caso-blocos">
             <div>
-              <h4>A dor</h4>
-              <p>Em grupo, a conta sempre fecha errado: alguém some com centavos, ninguém sabe o saldo e o acerto vira uma corrente de transferências.</p>
+              <h4>O problema</h4>
+              <p>Conta dividida em grupo quase nunca fecha. Some centavo, ninguém sabe quanto deve e o acerto vira um monte de Pix cruzado.</p>
             </div>
             <div>
               <h4>O que faz</h4>
               <ul class="lista">
-                <li>Grupos com convite por link secreto, que o dono pode trocar.</li>
-                <li>Despesas divididas entre as pessoas escolhidas, sem perder nenhum centavo.</li>
-                <li>“Como acertar”: o menor caminho para zerar todas as dívidas.</li>
+                <li>Cria o grupo e convida por link, que o dono pode trocar.</li>
+                <li>Divide cada despesa entre quem participou, sem sumir centavo.</li>
+                <li>Mostra o jeito mais curto de zerar as dívidas.</li>
               </ul>
             </div>
+            <div>
+              <h4>Como resolvi</h4>
+              <p>O valor é guardado em centavos, e o centavo que sobra na divisão vai para alguém, então a soma sempre bate. Para acertar, quem deve mais paga para quem tem mais a receber. Com N pessoas, são no máximo N − 1 transferências.</p>
+            </div>
           </div>
-          <div class="decisao">
-            <h4>Decisão técnica</h4>
-            <p>O acerto zera todas as dívidas em no máximo <code>N − 1</code> transferências. O dinheiro é tratado em centavos inteiros, e o resto da divisão é distribuído para que a soma sempre feche. Toda escrita passa por validação com <code>Zod</code> no servidor.</p>
+          <h4 class="so-leitor">Tecnologias</h4>
+          <ul class="chips"><li>Next.js 16</li><li>TypeScript strict</li><li>Prisma 7</li><li>Better Auth</li><li>Zod 4</li><li>Vitest</li></ul>
+          <div class="caso-links">
+            <a class="botao botao-p botao-linha" href="https://github.com/taylorhdrescher/racha">Ver o código <span aria-hidden="true">↗</span></a>
           </div>
-          <p class="caso-tags"><span class="so-leitor">Tecnologias: </span>Next.js 16 · TypeScript strict · Prisma 7 · Better Auth · Zod 4 · Vitest</p>
           <details class="demo" data-demo="racha">
-            <summary>Teste a regra aqui</summary>
+            <summary>Testar aqui na página</summary>
             <div class="demo-corpo">
-              <p class="demo-ajuda">Diga quanto cada pessoa pagou. A conta é dividida igualmente entre todo o grupo, e o acerto sai com o menor número de transferências.</p>
+              <p class="demo-ajuda">Coloque quanto cada um pagou. A conta é dividida igualmente entre todos.</p>
               <div class="racha-lista" data-racha-lista></div>
               <button class="demo-botao" type="button" data-racha-mais>Adicionar pessoa</button>
               <div class="demo-resultado" data-racha-resultado aria-live="polite"></div>
@@ -266,41 +260,39 @@
         </figure>
       </article>
       <article class="caso" data-stack="javascript" id="ev-route-charger">
-        <div class="caso-lado">
-          <p class="caso-testes"><b>229</b> testes</p>
-          <ul class="caso-extra"><li>CI em Node 22 e 24</li><li>No ar</li></ul>
-          <div class="caso-links">
-            <a class="forte" href="https://taylorhdrescher.github.io/ev-route-charger/">Abrir o app <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/taylorhdrescher/ev-route-charger">Código no GitHub <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
+        <p class="caso-num">05</p>
         <div class="caso-texto">
-          <p class="caso-setor">Mobilidade elétrica</p>
+          <p class="caso-meta"><span>Mobilidade elétrica</span><span class="caso-testes"><b>229</b> testes</span></p>
           <h3>EV Route Charger</h3>
-          <p class="caso-frase">Rota para carro elétrico: calcula onde parar para recarregar, quanto tempo leva e com que carga você chega.</p>
-          <div class="caso-colunas">
+          <p class="caso-frase">Planeja viagem de carro elétrico: onde parar para carregar, quanto tempo leva e com quanto de bateria você chega.</p>
+          <div class="caso-blocos">
             <div>
-              <h4>A dor</h4>
-              <p>Em viagem longa, o motorista de carro elétrico não sabe se a bateria aguenta até o próximo carregador nem quanto a recarga soma ao tempo e ao custo da viagem.</p>
+              <h4>O problema</h4>
+              <p>Em viagem longa de carro elétrico, a dúvida é sempre a mesma: a bateria aguenta até o próximo carregador? E quanto tempo a recarga vai somar na viagem?</p>
             </div>
             <div>
               <h4>O que faz</h4>
               <ul class="lista">
-                <li>Plano de paradas pela autonomia do carro, com a rota refeita pelos postos.</li>
-                <li>Gráfico da bateria ao longo da viagem e linha do tempo das paradas.</li>
-                <li>Postos reais do OpenStreetMap; funciona offline e instala como app.</li>
+                <li>Calcula as paradas pela autonomia do carro e refaz a rota passando pelos postos.</li>
+                <li>Mostra um gráfico da bateria ao longo do caminho.</li>
+                <li>Usa postos reais do OpenStreetMap e funciona sem internet.</li>
               </ul>
             </div>
+            <div>
+              <h4>Como resolvi</h4>
+              <p>Se não tem carregador perto do ponto ideal, o app antecipa a parada pela rota até achar um e recalcula as próximas a partir dali. Assim nenhum trecho passa do que a bateria aguenta.</p>
+            </div>
           </div>
-          <div class="decisao">
-            <h4>Decisão técnica</h4>
-            <p>Quando não há carregador perto do ponto ideal, a parada é antecipada ao longo da rota até achar um, e as seguintes são recalculadas dali, para que nenhum trecho passe do alcance. Todo texto de serviço externo passa por <code>escapeHtml</code> antes de entrar na página.</p>
+          <h4 class="so-leitor">Tecnologias</h4>
+          <ul class="chips"><li>JavaScript (ES modules)</li><li>Vite</li><li>Leaflet</li><li>OSRM</li><li>PWA</li></ul>
+          <div class="caso-links">
+            <a class="botao botao-p" href="https://taylorhdrescher.github.io/ev-route-charger/">Abrir o app <span aria-hidden="true">↗</span></a>
+            <a class="botao botao-p botao-linha" href="https://github.com/taylorhdrescher/ev-route-charger">Ver o código <span aria-hidden="true">↗</span></a>
           </div>
-          <p class="caso-tags"><span class="so-leitor">Tecnologias: </span>JavaScript (ES modules) · Vite · Leaflet · OSRM · PWA</p>
           <details class="demo" data-demo="rota">
-            <summary>Teste a regra aqui</summary>
+            <summary>Testar aqui na página</summary>
             <div class="demo-corpo">
-              <p class="demo-ajuda">Mude a viagem e o carro. O plano para na reserva de 10%, recarrega até 80% e nunca deixa um trecho passar do alcance.</p>
+              <p class="demo-ajuda">Mexa na distância e no carro. O plano para quando a bateria chega a 10% e carrega até 80%.</p>
               <div class="demo-campos rota-campos">
                 <div class="campo"><span class="campo-topo"><label for="rota-km">Distância</label> <output for="rota-km" data-rota-saida="km"></output></span><input id="rota-km" type="range" min="50" max="2000" step="10" value="1000"></div>
                 <div class="campo"><span class="campo-topo"><label for="rota-autonomia">Autonomia do carro</label> <output for="rota-autonomia" data-rota-saida="autonomia"></output></span><input id="rota-autonomia" type="range" min="150" max="600" step="10" value="400"></div>
@@ -324,37 +316,35 @@
         </figure>
       </article>
       <article class="caso" data-stack="javascript" id="controle-financeiro">
-        <div class="caso-lado">
-          <p class="caso-testes"><b>22</b> testes</p>
-          <ul class="caso-extra"><li>CI verde</li><li>No ar</li></ul>
-          <div class="caso-links">
-            <a class="forte" href="https://taylorhdrescher.github.io/Controle-Financeiro/">Abrir o app <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/taylorhdrescher/Controle-Financeiro">Código no GitHub <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
+        <p class="caso-num">06</p>
         <div class="caso-texto">
-          <p class="caso-setor">Finanças pessoais</p>
+          <p class="caso-meta"><span>Finanças pessoais</span><span class="caso-testes"><b>22</b> testes</span></p>
           <h3>Controle Financeiro</h3>
-          <p class="caso-frase">Responde à pergunta do meio do mês: “quanto vai sobrar?”</p>
-          <div class="caso-colunas">
+          <p class="caso-frase">Responde a pergunta do meio do mês: quanto vai sobrar?</p>
+          <div class="caso-blocos">
             <div>
-              <h4>A dor</h4>
-              <p>Planilha mostra o passado, mas não o fim do mês. Contas fixas e compras parceladas somem da conta até a fatura chegar.</p>
+              <h4>O problema</h4>
+              <p>A planilha mostra o que já foi gasto, mas não o fim do mês. Conta fixa e compra parcelada só aparecem quando a fatura chega.</p>
             </div>
             <div>
               <h4>O que faz</h4>
               <ul class="lista">
-                <li>Previsão do saldo no fim do mês, com o que já está agendado e o ritmo de gastos.</li>
-                <li>Contas fixas, parcelas e orçamento por categoria com alerta.</li>
-                <li>Importação de extrato CSV de banco e categoria sugerida pela descrição.</li>
+                <li>Prevê o saldo do fim do mês com o que já está marcado e o ritmo de gasto.</li>
+                <li>Lança conta fixa e parcela sozinho e avisa quando a categoria estoura.</li>
+                <li>Importa o extrato do banco em CSV e sugere a categoria.</li>
               </ul>
             </div>
+            <div>
+              <h4>Como resolvi</h4>
+              <p>Fiz sem servidor e sem biblioteca. Os gráficos são SVG desenhado à mão e os dados ficam no navegador. Uma compra de R$ 2.400 em 10x vira 10 parcelas que somam exatamente R$ 2.400.</p>
+            </div>
           </div>
-          <div class="decisao">
-            <h4>Decisão técnica</h4>
-            <p>Sem servidor e sem biblioteca: gráficos desenhados em <code>SVG</code> puro e dados no navegador. “R$ 2.400 em 10x” vira 10 lançamentos sem perder centavo na divisão, regra coberta por teste.</p>
+          <h4 class="so-leitor">Tecnologias</h4>
+          <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript puro</li><li>SVG</li><li>localStorage</li></ul>
+          <div class="caso-links">
+            <a class="botao botao-p" href="https://taylorhdrescher.github.io/Controle-Financeiro/">Abrir o app <span aria-hidden="true">↗</span></a>
+            <a class="botao botao-p botao-linha" href="https://github.com/taylorhdrescher/Controle-Financeiro">Ver o código <span aria-hidden="true">↗</span></a>
           </div>
-          <p class="caso-tags"><span class="so-leitor">Tecnologias: </span>HTML · CSS · JavaScript puro · SVG · localStorage</p>
         </div>
         <figure class="caso-tela">
           <button class="ampliar" type="button" data-ampliar="img/financeiro.webp" aria-label="Ampliar: Painel do Controle Financeiro com o saldo, a previsão do fim do mês e os gráficos."><img class="janela" src="img/financeiro.webp" width="846" height="542" loading="lazy" decoding="async" alt="Painel do Controle Financeiro com o saldo, a previsão do fim do mês e os gráficos."></button>
@@ -365,62 +355,114 @@
     </section>
 
     <section class="metodo" id="metodo" aria-labelledby="t-metodo">
-      <div class="secao-cabeca">
-        <h2 id="t-metodo">Como trabalho</h2>
-        <p class="secao-sub">O mesmo cuidado em todos os projetos.</p>
+      <div class="moldura">
+        <p class="rotulo">Como trabalho</p>
+        <h2 id="t-metodo">O mesmo cuidado em todo projeto.<span>Com o código para provar.</span></h2>
+        <div class="metodo-grade">
+          <ol class="passos">
+          <li class="passo">
+            <button type="button" aria-pressed="true" aria-controls="codigo-0" data-passo="0">
+              <span class="passo-num" aria-hidden="true">I</span>
+              <span class="passo-titulo">Dinheiro em centavos</span>
+              <span class="passo-texto">Valor em dinheiro vira número inteiro de centavos. Na divisão, o centavo que sobra vai para alguém, então a conta sempre fecha.</span>
+            </button>
+          </li>
+          <li class="passo">
+            <button type="button" aria-pressed="false" aria-controls="codigo-1" data-passo="1">
+              <span class="passo-num" aria-hidden="true">II</span>
+              <span class="passo-titulo">Sigo o padrão oficial</span>
+              <span class="passo-texto">O Pix tem um padrão do Banco Central, com um código de conferência no final. Implementei igual ao documento, e o resultado bate com o do back-end em Python.</span>
+            </button>
+          </li>
+          <li class="passo">
+            <button type="button" aria-pressed="false" aria-controls="codigo-2" data-passo="2">
+              <span class="passo-num" aria-hidden="true">III</span>
+              <span class="passo-titulo">Teste antes de dizer que funciona</span>
+              <span class="passo-texto">Toda regra importante tem um teste. Este confere que R$ 10,00 dividido por 3 dá 3,34 + 3,33 + 3,33, e não some nenhum centavo.</span>
+            </button>
+          </li>
+          </ol>
+          <div class="codigos">
+          <figure class="codigo" id="codigo-0" data-codigo="0">
+            <figcaption><span class="codigo-bolas" aria-hidden="true"><i></i><i></i><i></i></span><span>js/logica/racha.js</span></figcaption>
+            <pre><code>export function dividirIgual(totalCentavos, pessoas) {
+  if (!Number.isInteger(totalCentavos) || totalCentavos &lt;= 0) {
+    throw new Error(&quot;O valor precisa ser um inteiro positivo de centavos.&quot;);
+  }
+  const unicas = [...new Set(pessoas)];
+  if (unicas.length === 0) throw new Error(&quot;É preciso pelo menos uma pessoa para dividir.&quot;);
+  const base = Math.floor(totalCentavos / unicas.length);
+  const resto = totalCentavos % unicas.length;
+  return unicas.map((pessoa, i) =&gt; ({ pessoa, centavos: base + (i &lt; resto ? 1 : 0) }));
+}</code></pre>
+          </figure>
+          <figure class="codigo" id="codigo-1" data-codigo="1">
+            <figcaption><span class="codigo-bolas" aria-hidden="true"><i></i><i></i><i></i></span><span>js/logica/pix.js</span></figcaption>
+            <pre><code>export function crc16(texto) {
+  let crc = 0xffff;
+  for (const byte of new TextEncoder().encode(texto)) {
+    crc ^= byte &lt;&lt; 8;
+    for (let i = 0; i &lt; 8; i++) {
+      crc = crc &amp; 0x8000 ? (crc &lt;&lt; 1) ^ 0x1021 : crc &lt;&lt; 1;
+      crc &amp;= 0xffff;
+    }
+  }
+  return crc.toString(16).toUpperCase().padStart(4, &quot;0&quot;);
+}</code></pre>
+          </figure>
+          <figure class="codigo" id="codigo-2" data-codigo="2">
+            <figcaption><span class="codigo-bolas" aria-hidden="true"><i></i><i></i><i></i></span><span>test/logica.test.js</span></figcaption>
+            <pre><code>  test(&quot;divide R$ 10,00 por 3 sem perder centavo&quot;, () =&gt; {
+    const partes = dividirIgual(1000, [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;]);
+    assert.deepEqual(partes.map((p) =&gt; p.centavos), [334, 333, 333]);
+    assert.equal(partes.reduce((s, p) =&gt; s + p.centavos, 0), 1000);
+  });</code></pre>
+          </figure>
+          </div>
+        </div>
       </div>
-      <ul class="principios">
-        <li><h3>Começo pela dor</h3><p>Antes do código, levanto o problema em notícias, leis e dados do setor e escrevo o que o sistema precisa resolver.</p></li>
-        <li><h3>A regra mora no servidor</h3><p>Prazos, preços e permissões são decididos e validados no back-end. A tela só mostra.</p></li>
-        <li><h3>Dinheiro em centavos</h3><p>Valores como inteiros, divisões que sempre fecham e corridas de concorrência testadas de verdade.</p></li>
-        <li><h3>Teste antes de dizer que funciona</h3><p>Regras de negócio com testes unitários, fluxos com testes de integração e CI a cada push.</p></li>
-        <li><h3>Segurança desde o começo</h3><p>Senha com hash, cookie <code>HttpOnly</code>, CSRF, limite de tentativas e dados pessoais criptografados.</p></li>
-        <li><h3>Documentado para outra pessoa</h3><p>README com o problema, a arquitetura, como rodar e as decisões tomadas, e não só a lista de comandos.</p></li>
-      </ul>
     </section>
 
-    <section class="curriculo" id="curriculo" aria-labelledby="t-curriculo">
-      <div class="secao-cabeca">
-        <h2 id="t-curriculo">Currículo</h2>
-        <p class="secao-sub">Formação, experiência e o que eu uso.</p>
-      </div>
+    <section class="curriculo moldura" id="curriculo" aria-labelledby="t-curriculo">
+      <p class="rotulo">Currículo</p>
+      <h2 id="t-curriculo">Onde eu trabalhei<span>e o que eu estudei.</span></h2>
       <div class="cv">
         <div class="cv-bloco">
           <h3>Experiência</h3>
           <ol class="trajetoria">
             <li>
-              <p class="quando">Jun 2025 – atual</p>
+              <p class="quando">jun 2025 – hoje</p>
               <div><h4>Montador</h4><p class="onde">John Deere · Montenegro, RS</p>
-              <p>Linha de produção e montagem de equipamentos, com padrões rígidos de qualidade e segurança e foco em melhoria contínua dos processos.</p></div>
+              <p>Montagem de equipamentos na linha de produção, seguindo padrão de qualidade e segurança.</p></div>
             </li>
             <li>
-              <p class="quando">Jan 2025 – Jun 2025</p>
+              <p class="quando">jan 2025 – jun 2025</p>
               <div><h4>Gestor de tráfego pago</h4><p class="onde">Alpha · remoto</p>
-              <p>Coordenei uma equipe de três pessoas (designer, suporte e tráfego júnior). Campanhas no Google Ads e no Meta Ads com foco em custo por aquisição e conversão, e reuniões de resultado com os clientes.</p></div>
+              <p>Coordenei uma equipe de três pessoas e cuidei das campanhas no Google Ads e no Meta Ads. Também apresentava os resultados nas reuniões com os clientes.</p></div>
             </li>
             <li>
-              <p class="quando">Jun 2024 – Jan 2025</p>
+              <p class="quando">jun 2024 – jan 2025</p>
               <div><h4>Gestor de tráfego pago</h4><p class="onde">SeteSete Marketing · remoto</p>
-              <p>Gestão de campanhas no Google e na Meta e acompanhamento dos indicadores com cada cliente.</p></div>
+              <p>Campanhas no Google e na Meta e acompanhamento dos números de cada cliente.</p></div>
             </li>
             <li>
-              <p class="quando">Fev 2023 – Mai 2024</p>
+              <p class="quando">fev 2023 – mai 2024</p>
               <div><h4>Estagiário de recepção</h4><p class="onde">USF 7, Prefeitura de Montenegro</p>
-              <p>Atendimento ao público, organização de prontuários e agendamento de consultas no sistema da saúde pública.</p></div>
+              <p>Atendia o público no balcão e no telefone, organizava prontuários e agendava consultas.</p></div>
             </li>
             <li>
-              <p class="quando">Fev 2022 – Fev 2023</p>
+              <p class="quando">fev 2022 – fev 2023</p>
               <div><h4>Estagiário de recursos humanos</h4><p class="onde">JBS Aves · Montenegro, RS</p>
-              <p>Fechamento do controle de ponto eletrônico, organização de benefícios e atendimento aos colaboradores.</p></div>
+              <p>Fechava o ponto eletrônico, cuidava dos benefícios e atendia os colaboradores.</p></div>
             </li>
           </ol>
         </div>
         <div class="cv-bloco">
           <h3>Formação</h3>
           <ol class="trajetoria">
-            <li><p class="quando">Cursando</p><div><h4>Ciência da Computação</h4><p class="onde">Ulbra · 3º semestre</p></div></li>
-            <li><p class="quando">Concluído</p><div><h4>Técnico em Enfermagem</h4><p class="onde">UNISC</p></div></li>
-            <li><p class="quando">Concluído</p><div><h4>Elétrica industrial com ênfase em automação</h4><p class="onde">SENAI Montenegro</p></div></li>
+            <li><p class="quando">cursando</p><div><h4>Ciência da Computação</h4><p class="onde">Ulbra · 3º semestre</p></div></li>
+            <li><p class="quando">concluído</p><div><h4>Técnico em Enfermagem</h4><p class="onde">UNISC</p></div></li>
+            <li><p class="quando">concluído</p><div><h4>Elétrica industrial com ênfase em automação</h4><p class="onde">SENAI Montenegro</p></div></li>
             <li><p class="quando">2021</p><div><h4>Mecânico de manutenção de máquinas</h4><p class="onde">SENAI · bolsista Tanac</p></div></li>
           </ol>
           <h3 class="cv-sub">Cursos</h3>
@@ -433,34 +475,37 @@
           </ul>
         </div>
       </div>
-      <h3 class="cv-titulo">Tecnologias e ferramentas</h3>
-      <div class="competencias">
-        <div><h3>Back-end</h3><ul><li>Java 25 e Spring Boot 4</li><li>Spring Security e JPA/Hibernate</li><li>Python, FastAPI e SQLAlchemy</li><li>APIs REST e webhooks</li></ul></div>
-        <div><h3>Front-end</h3><ul><li>TypeScript e JavaScript</li><li>React 19 e Next.js 16</li><li>Tailwind CSS e Motion</li><li>HTML, CSS e SVG sem biblioteca</li></ul></div>
-        <div><h3>Dados</h3><ul><li>SQL: PostgreSQL, MySQL e Oracle DB</li><li>Migrações com Flyway e Prisma</li><li>Modelagem multi-tenant</li><li>Power BI e Excel</li></ul></div>
-        <div><h3>Qualidade e entrega</h3><ul><li>JUnit, pytest e Vitest</li><li>GitHub Actions e Dependabot</li><li>Git com histórico limpo</li><li>GitHub Pages e PWA</li></ul></div>
-        <div><h3>Além do código</h3><ul><li>Google Ads e Meta Ads</li><li>Figma e Canva</li><li>Liderança de equipe pequena</li><li>Linux e Windows</li></ul></div>
+      <h3 class="cv-titulo">Ferramentas que eu uso</h3>
+      <div class="ferramentas">
+        <div><h4>Back-end</h4><ul class="chips"><li>Java 25</li><li>Spring Boot 4</li><li>Spring Security</li><li>JPA</li><li>Python</li><li>FastAPI</li><li>SQLAlchemy</li><li>APIs REST</li></ul></div>
+        <div><h4>Front-end</h4><ul class="chips"><li>TypeScript</li><li>JavaScript</li><li>React 19</li><li>Next.js 16</li><li>Tailwind CSS</li><li>HTML e CSS</li><li>SVG</li></ul></div>
+        <div><h4>Banco de dados</h4><ul class="chips"><li>PostgreSQL</li><li>MySQL</li><li>Oracle DB</li><li>Flyway</li><li>Prisma</li><li>Power BI</li><li>Excel</li></ul></div>
+        <div><h4>Teste e entrega</h4><ul class="chips"><li>JUnit</li><li>pytest</li><li>Vitest</li><li>GitHub Actions</li><li>Git</li><li>GitHub Pages</li><li>PWA</li></ul></div>
+        <div><h4>Além do código</h4><ul class="chips"><li>Google Ads</li><li>Meta Ads</li><li>Figma</li><li>Canva</li><li>Liderança de equipe</li><li>Linux</li></ul></div>
       </div>
     </section>
 
-    <section class="contato" id="contato" aria-labelledby="t-contato">
-      <h2 id="t-contato">Vamos conversar?</h2>
-      <p class="lead">Estou aberto a vagas em desenvolvimento e a projetos. O jeito mais rápido de falar comigo é por e-mail.</p>
+    <section class="contato moldura" id="contato" aria-labelledby="t-contato">
+      <p class="rotulo">Contato</p>
+      <h2 id="t-contato">Vamos conversar?<span>É só mandar um e-mail.</span></h2>
+      <p class="lead">Estou procurando oportunidade em desenvolvimento e topo conversar sobre projeto também. Pode me chamar por e-mail ou no LinkedIn.</p>
       <div class="contato-email">
         <a class="email" href="mailto:taylorhamiltondrescher24@gmail.com">taylorhamiltondrescher24<wbr>@gmail.com</a>
-        <button class="demo-botao demo-botao-linha" type="button" data-copiar="taylorhamiltondrescher24@gmail.com">Copiar e-mail</button>
+        <button class="botao botao-p botao-linha" type="button" data-copiar="taylorhamiltondrescher24@gmail.com">Copiar e-mail</button>
       </div>
       <div class="acoes">
-        <a class="botao" href="mailto:taylorhamiltondrescher24@gmail.com">Mandar um e-mail</a>
+        <a class="botao" href="mailto:taylorhamiltondrescher24@gmail.com">Mandar um e-mail <span aria-hidden="true">→</span></a>
         <a class="botao botao-linha" href="https://www.linkedin.com/in/taylor-hamilton-drescher-9b578122b" rel="me">LinkedIn</a>
         <a class="botao botao-linha" href="https://github.com/taylorhdrescher" rel="me">GitHub</a>
       </div>
-      <p class="contato-local">Montenegro, RS</p>
     </section>
   </main>
 
   <footer class="rodape">
-    <p>Feito em HTML, CSS e JavaScript, sem framework. <a href="https://github.com/taylorhdrescher/taylorhdrescher.github.io">Código deste site</a>. <a href="https://www.linkedin.com/in/taylor-hamilton-drescher-9b578122b" rel="me">LinkedIn</a>.</p>
+    <div class="moldura rodape-dentro">
+      <p class="marca"><span class="marca-sinal" aria-hidden="true">T</span>Taylor H. Drescher</p>
+      <p>Montenegro, RS. Site feito em HTML, CSS e JavaScript, sem framework. <a href="https://github.com/taylorhdrescher/taylorhdrescher.github.io">Ver o código do site</a>.</p>
+    </div>
   </footer>
 
   <dialog class="visor" aria-label="Imagem ampliada">
@@ -475,7 +520,6 @@
       <button type="button" data-visor="fechar" class="visor-fechar">Fechar <kbd>Esc</kbd></button>
     </div>
   </dialog>
-  <img class="previa-indice" src="img/patio.webp" width="1280" height="800" alt="" aria-hidden="true" hidden>
 
   <script type="module" src="js/site.js"></script>
 </body>
