@@ -155,7 +155,20 @@ body::before { content: ""; display: block; height: 10px; background: var(--tint
 .principios p { color: var(--cinza); }
 
 /* Currículo */
-.competencias { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
+.competencias { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2rem; }
+.cv { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem clamp(2rem, 5vw, 4.5rem); margin-bottom: 4rem; }
+.cv-bloco > h3, .cv-titulo { font-size: 1.5rem; font-stretch: 112%; padding-bottom: .8rem; border-bottom: 2px solid var(--tinta); }
+.cv-titulo { margin-bottom: 1.5rem; }
+.cv-sub { margin-top: 2.5rem; }
+.trajetoria { list-style: none; margin: 0; padding: 0; }
+.trajetoria li { display: grid; grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr); gap: 1.25rem; padding: 1.1rem 0; border-bottom: 1px solid var(--linha); }
+.trajetoria .quando { color: var(--cinza); font-variant-numeric: tabular-nums; font-size: .95rem; padding-top: .15rem; }
+.trajetoria h4 { font-size: 1.15rem; }
+.trajetoria .onde { color: var(--vermelho); font-weight: 600; margin-top: .2rem; }
+.trajetoria .onde + p { color: var(--cinza); margin-top: .45rem; }
+.cursos { list-style: none; margin: 0; padding: 0; }
+.cursos li { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid var(--linha); }
+.cursos li span:last-child { color: var(--cinza); text-align: right; }
 .competencias h3 { font-size: 1.15rem; padding-bottom: .7rem; border-bottom: 2px solid var(--tinta); }
 .competencias ul { list-style: none; margin: 0; padding: 0; }
 .competencias li { color: var(--cinza); padding: .5rem 0; border-bottom: 1px solid var(--linha); }
@@ -163,6 +176,9 @@ body::before { content: ""; display: block; height: 10px; background: var(--tint
 /* Contato e rodapé */
 .contato { padding-bottom: clamp(3.5rem, 7vw, 6rem); }
 .contato h2 { border-top: 6px solid var(--tinta); padding-top: 1.25rem; font-size: clamp(2.8rem, 8vw, 5.5rem); }
+.contato-email { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 2rem; }
+.email { font-weight: 800; font-stretch: 112%; font-size: clamp(1.05rem, 4.6vw, 2rem); letter-spacing: -.01em; overflow-wrap: normal; text-decoration-thickness: 2px; text-decoration-color: var(--vermelho); }
+.contato-local { margin-top: 1.5rem; color: var(--cinza); }
 .rodape { padding: 1.5rem 0 2.5rem; border-top: 1px solid var(--linha); color: var(--cinza); font-size: .9rem; }
 
 /* Entrada suave dos blocos */
@@ -178,11 +194,13 @@ body::before { content: ""; display: block; height: 10px; background: var(--tint
 /* Telas menores */
 @media (max-width: 1100px) {
   .caso { grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); grid-template-areas: "lado texto" "lado tela"; }
+  .competencias { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
   .abertura { grid-template-columns: minmax(0, 1fr); }
   .principios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .competencias { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cv { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 700px) {
   body { font-size: 16px; }
@@ -197,6 +215,7 @@ body::before { content: ""; display: block; height: 10px; background: var(--tint
   .caso-extra { margin-top: 0; }
   .caso-links { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; gap: .6rem 1.4rem; }
   .principios, .competencias { grid-template-columns: minmax(0, 1fr); }
+  .trajetoria li { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
   .filtros { margin-left: 0; }
   .celular { right: 0; }
   .marca { font-size: 1rem; }
