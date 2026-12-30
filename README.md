@@ -5,13 +5,13 @@
 Meu portfólio e currículo: **[taylorhdrescher.github.io](https://taylorhdrescher.github.io)**.
 
 Cada projeto aparece como um caso: a dor que ele resolve, o que faz, uma decisão técnica que vale
-explicar e os números (testes, CI). Os seis projetos de hoje são Pátio, Fechamento, Navalha, Racha,
+explicar e os números (testes, CI). Os projetos de hoje são Pátio, Fechamento, Navalha, Racha,
 EV Route Charger e Controle Financeiro.
 
 ## Como é feito
 
 Visual editorial claro: fundo creme, títulos grandes em fonte fina com a segunda frase em cinza,
-rótulos em fonte monoespaçada e linhas finas separando os projetos, que são numerados de 01 a 06.
+rótulos em fonte monoespaçada e linhas finas separando os projetos, numerados em ordem.
 A ordem da página é: abertura, sobre mim, projetos, como trabalho, currículo e contato.
 
 
