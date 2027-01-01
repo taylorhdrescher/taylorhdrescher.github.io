@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Solicitar orçamento · Brian Drescher · Transporte Executivo</title>
+<meta name="description" content="Peça seu orçamento de transporte executivo em Montenegro e Região Metropolitana.">
+<meta property="og:title" content="Solicitar orçamento · Brian Drescher">
+<meta property="og:description" content="Transporte executivo em carro 100% elétrico. Preço fechado, sem tarifa dinâmica.">
+<meta property="og:image" content="https://taylorhdrescher.github.io/controle/cartao.jpg">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--card:#121410;--line:rgba(255,255,255,.12);--ink:#f2f2ee;--mut:#9c9d97;--acc:#c8ff3d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Sora,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.hero{display:block;width:100%;max-width:640px;margin:0 auto;aspect-ratio:1416/789;object-fit:cover}
+.bar{height:5px;background:var(--acc);max-width:640px;margin:0 auto}
+main{max-width:640px;margin:0 auto;padding:24px 20px calc(32px + env(safe-area-inset-bottom))}
+.kick{color:var(--mut);font-size:12px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;margin:0 0 6px}
+h1{font-size:28px;line-height:1.15;margin:0 0 8px}
+.lead{color:var(--mut);margin:0 0 22px}
+label{display:block;font-size:14px;font-weight:600;margin:16px 0 6px}
+input,textarea{width:100%;min-height:52px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#0f100d;color:var(--ink);font:inherit;font-size:16px}
+textarea{min-height:80px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
+input::placeholder,textarea::placeholder{color:#6d6e68}
+input[type=datetime-local]{color-scheme:dark}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row label{margin-top:16px}
+.opt{color:var(--mut);font-weight:400}
+button{width:100%;min-height:56px;margin-top:24px;border:0;border-radius:16px;background:var(--acc);color:#0a0a0b;font:700 17px Sora,system-ui,sans-serif;cursor:pointer}
+button:active{transform:scale(.99)}
+.err{color:#ffb4a8;font-size:14px;min-height:20px;margin:10px 0 0}
+ul{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:10px;color:#e6e6e1;font-size:15px}
+li{display:flex;gap:10px;align-items:flex-start}
+li::before{content:"";flex:none;width:20px;height:20px;margin-top:1px;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%230a0a0b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.foot{color:var(--mut);font-size:13px;text-align:center;margin-top:28px}
+.ok{display:none;text-align:center;padding:12px 0}
+.ok.show{display:block}
+.ok h2{margin:8px 0}
+.ok a{color:var(--acc)}
+</style>
+</head>
+<body>
+<img class="hero" src="../cartao.jpg" alt="Brian Drescher, motorista particular, com BYD 100% elétrico">
+<div class="bar"></div>
+<main>
+  <form id="f" novalidate>
+    <p class="kick">Orçamento</p>
+    <h1>Para onde vamos?</h1>
+    <p class="lead">Preencha e eu te respondo no WhatsApp com o valor fechado.</p>
+
+    <label for="nome">Nome completo</label>
+    <input id="nome" name="nome" autocomplete="name" required placeholder="Seu nome e sobrenome">
+
+    <label for="tel">Telefone / WhatsApp</label>
+    <input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(51) 99999-9999">
+
+    <label for="orig">Embarque</label>
+    <input id="orig" name="orig" autocomplete="street-address" required placeholder="Rua, número e cidade">
+
+    <label for="dest">Desembarque</label>
+    <input id="dest" name="dest" required placeholder="Ex.: Aeroporto Salgado Filho">
+
+    <div class="row">
+      <div><label for="data">Data</label><input id="data" name="data" type="date" required></div>
+      <div><label for="hora">Horário</label><input id="hora" name="hora" type="time" required></div>
+    </div>
+
+    <label for="obs">Observações <span class="opt">(opcional)</span></label>
+    <textarea id="obs" name="obs" placeholder="Nº de passageiros, bagagens, voo, volta…"></textarea>
+
+    <p class="err" id="err" role="alert"></p>
+    <button type="submit">Pedir orçamento no WhatsApp</button>
+
+    <ul>
+      <li>Preço fechado, sem tarifa dinâmica</li>
+      <li>Carro 100% elétrico, silencioso e climatizado</li>
+      <li>Motorista executivo, pontual e discreto</li>
+    </ul>
+  </form>
+  <div class="ok" id="ok" aria-live="polite">
+    <h2>Quase lá!</h2>
+    <p>Abrimos o WhatsApp com o seu pedido. É só tocar em <b>enviar</b> por lá.</p>
+    <p><a id="again" href="#">Não abriu? Toque aqui</a></p>
+  </div>
+  <p class="foot">Brian Drescher · Transporte Executivo<br>Montenegro e Região Metropolitana</p>
+</main>
+<script>
+const WA = '5551996361912';
+const APP = 'https://taylorhdrescher.github.io/controle/';
+const $ = id => document.getElementById(id);
+const hoje = new Date(); $('data').min = new Date(hoje - hoje.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+let waUrl = '';
+$('f').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = k => $(k).value.trim();
+  const nomes = {nome: 'nome completo', tel: 'telefone', orig: 'embarque', dest: 'desembarque', data: 'data', hora: 'horário'};
+  const falta = Object.keys(nomes).filter(k => !v(k));
+  if (v('nome') && v('nome').split(/\s+/).length < 2) { $('err').textContent = 'Informe nome e sobrenome.'; $('nome').focus(); return; }
+  if (v('tel') && v('tel').replace(/\D/g, '').length < 10) { $('err').textContent = 'Confira o telefone com DDD.'; $('tel').focus(); return; }
+  if (falta.length) { $('err').textContent = 'Falta preencher: ' + falta.map(k => nomes[k]).join(', ') + '.'; $(falta[0]).focus(); return; }
+  $('err').textContent = '';
+  const [y, m, d] = v('data').split('-');
+  const dt = new Date(+y, m - 1, +d), dia = dt.toLocaleDateString('pt-BR', {weekday: 'long'});
+  const p = {n: v('nome'), t: v('tel'), o: v('orig'), d: v('dest'), q: v('data') + 'T' + v('hora'), x: v('obs')};
+  const link = APP + '#pedido=' + encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(p)))));
+  const txt = ['Olá, Brian! Gostaria de um orçamento.', '',
+    `*Nome:* ${p.n}`, `*Telefone:* ${p.t}`, `*Embarque:* ${p.o}`, `*Desembarque:* ${p.d}`,
+    `*Data:* ${dia}, ${d}/${m}/${y} às ${v('hora')}`, p.x ? `*Obs.:* ${p.x}` : '', '',
+    `Orçamento rápido: ${link}`].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n');
+  waUrl = `https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;
+  $('f').style.display = 'none'; $('ok').classList.add('show'); scrollTo(0, 0);
+  location.href = waUrl;
+});
+$('again').addEventListener('click', e => { e.preventDefault(); if (waUrl) location.href = waUrl; });
+</script>
+</body>
+</html>
