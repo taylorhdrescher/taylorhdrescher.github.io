@@ -141,12 +141,14 @@ nav button.on{color:var(--acc)}
       <label class="chk"><input type="checkbox" id="c_pago"> Já foi pago</label>
       <label for="c_obs">Observação</label><input id="c_obs" placeholder="Voo, nº de passageiros, bagagem…">
       <div class="btns">
-        <button class="pri" id="bShare" type="button">Enviar orçamento + cartão</button>
+        <button class="pri" id="bShare" type="button">Enviar orçamento (imagem)</button>
         <button class="pri" id="bSave">Registrar corrida</button>
         <button id="bQuote">Copiar orçamento</button>
         <a class="btn hide" id="bWa" target="_blank" rel="noopener">Enviar no WhatsApp</a>
       </div>
       <textarea id="quoteBox" class="hide" readonly aria-label="Texto do orçamento"></textarea>
+      <img id="quoteImg" class="hide" alt="Prévia da imagem do orçamento" style="width:100%;border-radius:14px;margin-top:12px;display:block">
+      <p class="note hide" id="quoteImgNote">Prévia da imagem. No computador, clique com o botão direito para salvar ou copiar.</p>
     </div>
   </section>
 
@@ -514,20 +516,100 @@ $('nav').addEventListener('click', e => { const b = e.target.closest('button'); 
 $('v-calc').addEventListener('input', e => { if (e.target.id === 'c_imed') imedTouched = true; if (e.target.id === 'c_feriado') ferTouched = true; if (e.target.id === 'c_quando') { imedTouched = false; ferTouched = false; syncAuto(); } renderCalc(); });
 $('v-calc').addEventListener('change', () => renderCalc());
 $('bQuote').addEventListener('click', async () => { const t = quoteText(calc()); const box = $('quoteBox'); if (await copy(t)) { box.classList.add('hide'); toast('Orçamento copiado'); } else { box.value = t; box.classList.remove('hide'); box.select(); toast('Selecione o texto e copie'); } });
-// orçamento + imagem do cartão pelo compartilhamento do celular (WhatsApp, etc.)
-let cardFile = null;
-fetch('cartao.jpg').then(r => r.ok ? r.blob() : null).then(b => { if (b) cardFile = new File([b], 'cartao-brian-drescher.jpg', {type: 'image/jpeg'}); }).catch(() => {});
+// ---------- orçamento em imagem (cartão + valor) ----------
+const cardImg = new Image(); cardImg.src = 'cartao.jpg';
+const cardReady = new Promise(r => { cardImg.onload = r; cardImg.onerror = r; });
+function wrapLines(ctx, text, maxW, maxLines) {
+  const words = String(text || '').split(/\s+/).filter(Boolean), lines = []; let cur = '';
+  for (const w of words) { const t = cur ? cur + ' ' + w : w; if (ctx.measureText(t).width <= maxW) cur = t; else { if (cur) lines.push(cur); cur = w; } }
+  if (cur) lines.push(cur);
+  if (lines.length > maxLines) { lines.length = maxLines; let l = lines[maxLines - 1]; while (ctx.measureText(l + '…').width > maxW && l.length) l = l.slice(0, -1); lines[maxLines - 1] = l.trim() + '…'; }
+  return lines;
+}
+function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+async function drawQuote(r) {
+  await cardReady;
+  try { await Promise.all(['900 120px Archivo', '700 40px Sora', '600 26px Sora', '400 28px Sora'].map(f => document.fonts.load(f))); } catch (e) {}
+  const W = 1080, P = 72, CW = W - 2 * P, cardH = Math.round(W * (cardImg.naturalHeight || 789) / (cardImg.naturalWidth || 1416));
+  const cv = document.createElement('canvas'), ctx = cv.getContext('2d');
+  const o = place('o'), d = place('d'), cli = S.clientes[$('c_cli').value];
+  const nome = cli && cli.nome ? cli.nome.trim().split(/\s+/)[0] : '';
+  const w = r.when, dia = w.toLocaleDateString('pt-BR', {weekday: 'long', day: '2-digit', month: '2-digit'}), hora = w.toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'});
+  ctx.font = '400 30px Sora, sans-serif';
+  const oL = wrapLines(ctx, o || 'A combinar', CW - 60, 2), dL = wrapLines(ctx, d || 'A combinar', CW - 60, 2);
+  const H = cardH + 110 + 70 + (oL.length + dL.length) * 40 + 110 + 60 + 230 + 60 + 150 + 400;
+  cv.width = W; cv.height = H;
+  const bg = ctx.createLinearGradient(0, cardH, 0, H); bg.addColorStop(0, '#0b0b0c'); bg.addColorStop(1, '#121410');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  if (cardImg.naturalWidth) ctx.drawImage(cardImg, 0, 0, W, cardH);
+  ctx.fillStyle = '#c8ff3d'; ctx.fillRect(0, cardH, W, 6);
+  let y = cardH + 100;
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = '#9c9d97'; ctx.font = '600 26px Sora, sans-serif'; if ('letterSpacing' in ctx) ctx.letterSpacing = '6px';
+  ctx.fillText('ORÇAMENTO', P, y); if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+  y += 66; ctx.fillStyle = '#f2f2ee'; ctx.font = '700 46px Sora, sans-serif';
+  ctx.fillText(nome ? `Olá, ${nome}!` : 'Olá! Segue seu orçamento', P, y);
+  // rota
+  y += 70; const x0 = P + 14;
+  const block = (label, lines, last) => {
+    ctx.fillStyle = '#c8ff3d'; ctx.beginPath(); ctx.arc(x0, y - 10, 11, 0, 7); ctx.fill();
+    ctx.fillStyle = '#9c9d97'; ctx.font = '600 22px Sora, sans-serif'; ctx.fillText(label, P + 60, y - 2);
+    y += 40; ctx.fillStyle = '#f2f2ee'; ctx.font = '400 30px Sora, sans-serif';
+    lines.forEach(l => { ctx.fillText(l, P + 60, y); y += 40; });
+    if (!last) { ctx.strokeStyle = 'rgba(200,255,61,.5)'; ctx.lineWidth = 3; ctx.setLineDash([6, 8]); ctx.beginPath(); ctx.moveTo(x0, y - 40 * lines.length - 20); ctx.lineTo(x0, y + 10); ctx.stroke(); ctx.setLineDash([]); y += 24; }
+  };
+  block('EMBARQUE', oL, false); block('DESTINO', dL, true);
+  // data
+  y += 30; ctx.fillStyle = '#f2f2ee'; ctx.font = '600 30px Sora, sans-serif';
+  ctx.fillText(`${dia.charAt(0).toUpperCase() + dia.slice(1)} · ${hora}`, P, y);
+  // valor
+  y += 50; ctx.fillStyle = '#c8ff3d'; rrect(ctx, P, y, CW, 210, 32); ctx.fill();
+  ctx.fillStyle = '#1b1d10'; ctx.font = '700 24px Sora, sans-serif'; if ('letterSpacing' in ctx) ctx.letterSpacing = '4px';
+  ctx.fillText('VALOR FECHADO', P + 40, y + 58); if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+  if ('fontStretch' in ctx) ctx.fontStretch = 'condensed';
+  ctx.fillStyle = '#0a0a0b'; ctx.font = '900 118px Archivo, Sora, sans-serif';
+  ctx.fillText(brl(r.total), P + 36, y + 170);
+  if ('fontStretch' in ctx) ctx.fontStretch = 'normal';
+  y += 210 + 70;
+  // diferenciais
+  const itens = ['Preço fechado, sem tarifa dinâmica', 'Carro 100% elétrico, silencioso e climatizado', 'Motorista executivo, pontual e discreto'];
+  ctx.font = '400 28px Sora, sans-serif';
+  itens.forEach(t => { ctx.fillStyle = '#c8ff3d'; ctx.beginPath(); ctx.arc(P + 14, y - 10, 14, 0, 7); ctx.fill(); ctx.strokeStyle = '#0a0a0b'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(P + 7, y - 10); ctx.lineTo(P + 12, y - 4); ctx.lineTo(P + 22, y - 17); ctx.stroke(); ctx.fillStyle = '#e6e6e1'; ctx.fillText(t, P + 46, y); y += 50; });
+  // rodapé
+  y += 40; ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.fillRect(P, y, CW, 2);
+  y += 70; ctx.fillStyle = '#f2f2ee'; ctx.font = '700 36px Sora, sans-serif'; ctx.fillText('Posso confirmar o seu horário?', P, y);
+  y += 52; ctx.fillStyle = '#c8ff3d'; ctx.font = '600 30px Sora, sans-serif'; ctx.fillText('WhatsApp 51 99636-1912', P, y);
+  const out = document.createElement('canvas'); out.width = W; out.height = Math.min(H, Math.round(y + 80));
+  out.getContext('2d').drawImage(cv, 0, 0);
+  return new Promise(res => out.toBlob(res, 'image/jpeg', 0.92));
+}
+let quoteFile = null, quoteKey = '', qTimer;
+function quoteSig() { const r = calc(); return [r.total, place('o'), place('d'), +r.when, $('c_cli').value].join('|'); }
+async function buildQuote() {
+  const key = quoteSig(), blob = await drawQuote(calc());
+  if (!blob) return null;
+  quoteFile = new File([blob], 'orcamento-brian-drescher.jpg', {type: 'image/jpeg'}); quoteKey = key;
+  return quoteFile;
+}
+// mantém a imagem pronta para o botão compartilhar na hora (o celular exige o toque direto)
+$('v-calc').addEventListener('input', () => { clearTimeout(qTimer); qTimer = setTimeout(() => buildQuote().catch(() => {}), 700); });
+$('v-calc').addEventListener('change', () => { clearTimeout(qTimer); qTimer = setTimeout(() => buildQuote().catch(() => {}), 700); });
+let lastUrl = '';
+function showPreview(f) { if (lastUrl) URL.revokeObjectURL(lastUrl); lastUrl = URL.createObjectURL(f); $('quoteImg').src = lastUrl; $('quoteImg').classList.remove('hide'); $('quoteImgNote').classList.remove('hide'); }
 $('bShare').addEventListener('click', async () => {
-  const t = quoteText(calc());
-  try { navigator.clipboard.writeText(t).catch(() => {}); } catch (e) {}
-  if (cardFile && navigator.canShare && navigator.canShare({files: [cardFile]})) {
-    try { await navigator.share({files: [cardFile], text: t}); toast('Se o texto não aparecer no WhatsApp, é só colar: ele já está copiado'); }
-    catch (e) { if (e && e.name !== 'AbortError') toast('Não foi possível compartilhar. O texto está copiado.'); }
+  let f = quoteFile && quoteKey === quoteSig() ? quoteFile : null;
+  if (f && navigator.canShare && navigator.canShare({files: [f]})) {
+    try { await navigator.share({files: [f]}); } catch (e) { if (e && e.name !== 'AbortError') { showPreview(f); toast('Não foi possível compartilhar. Salve a imagem abaixo.'); } }
     return;
   }
-  const box = $('quoteBox'); box.value = t; box.classList.remove('hide');
-  const a = document.createElement('a'); a.href = 'cartao.jpg'; a.download = 'cartao-brian-drescher.jpg'; document.body.append(a); a.click(); a.remove();
-  toast('Este navegador não envia imagem direto: o cartão foi baixado e o texto está abaixo');
+  toast('Gerando imagem…');
+  try { f = await buildQuote(); } catch (e) { f = null; }
+  if (!f) { toast('Não foi possível gerar a imagem'); return; }
+  showPreview(f);
+  if (navigator.canShare && navigator.canShare({files: [f]})) {
+    try { await navigator.share({files: [f]}); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+    toast('Imagem pronta: toque de novo em Enviar');
+  } else toast('Imagem pronta abaixo. Salve e envie pelo WhatsApp.');
 });
 $('bSave').addEventListener('click', async () => {
   const r = calc(); if (!r.km) { toast('Informe os km da corrida'); $('c_km').focus(); return; }
