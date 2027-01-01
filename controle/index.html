@@ -94,6 +94,7 @@ nav button.on{color:var(--acc)}
 .hide{display:none!important}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--acc);color:#0a0a0b;font-weight:700;padding:10px 18px;border-radius:14px;z-index:9;font-size:15px;max-width:90vw;text-align:center}
 @media(prefers-reduced-motion:no-preference){.view.on{animation:f .18s ease-out}@keyframes f{from{opacity:.4;transform:translateY(4px)}}}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -146,10 +147,10 @@ nav button.on{color:var(--acc)}
       <label for="c_obs">Observação</label><input id="c_obs" placeholder="Voo, nº de passageiros, bagagem…">
       <div class="btns">
         <button class="pri" id="bShare" type="button">Enviar orçamento (imagem)</button>
-        <button id="bLink" type="button">Enviar link para o cliente preencher</button>
         <button class="pri" id="bSave">Registrar corrida</button>
-        <button id="bQuote">Copiar orçamento</button>
-        <a class="btn hide" id="bWa" target="_blank" rel="noopener">Enviar no WhatsApp</a>
+        <button id="bLink" type="button" hidden>Enviar link para o cliente preencher</button>
+        <button id="bQuote" hidden>Copiar orçamento</button>
+        <a class="btn hide" id="bWa" target="_blank" rel="noopener" hidden>Enviar no WhatsApp</a>
       </div>
       <textarea id="quoteBox" class="hide" readonly aria-label="Texto do orçamento"></textarea>
       <img id="quoteImg" class="hide" alt="Prévia da imagem do orçamento" style="width:100%;border-radius:14px;margin-top:12px;display:block">
@@ -394,7 +395,7 @@ function renderCalc() {
   $('r_total').textContent = brl(r.total);
   $('r_lines').innerHTML = r.lines.map(([l, v]) => `<div class="ln"><span>${esc(l)}</span><b>${esc(brl(v))}</b></div>`).join('');
   const cli = S.clientes[$('c_cli').value], w = cli && waNum(cli.tel);
-  const a = $('bWa'); a.classList.toggle('hide', !w);
+  const a = $('bWa'); a.classList.add('hide');
   if (w) a.href = 'https://wa.me/' + w + '?text=' + encodeURIComponent(quoteText(r));
 }
 function place(k) {
