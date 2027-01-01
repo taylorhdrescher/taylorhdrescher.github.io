@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controle de corridas</title>
+<meta name="claude:search" content="Aplicativo de controle para motorista particular, feito para o celular. Calcula o valor da corrida por bandeira e horário, registra corridas, clientes e gastos, e mostra o faturamento do dia e do mês. Visual preto com verde-limão, parecido com um pequeno CRM.">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Controle">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..900&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0c;--card:#151612;--line:rgba(255,255,255,.1);--ink:#f2f2ee;--mut:#9c9d97;--acc:#c8ff3d;--red:#ff6b5b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Sora,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1,h2,.big{font-family:Archivo,Sora,sans-serif;font-stretch:75%;font-weight:900;line-height:1.05;margin:0}
+h1{font-size:34px;color:var(--acc)}
+h2{font-size:28px;margin:8px 0 12px}
+h3{font-size:17px;margin:18px 0 8px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.sync{font-size:13px;color:var(--mut)}
+.sync.warn{color:#ffcf5b}
+section.view{display:none}section.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+label{display:block;font-size:14px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;font:16px Sora,sans-serif;color:var(--ink);background:#0f100d;border:1px solid var(--line);border-radius:12px;padding:11px 12px;min-height:46px}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:#0f100d;border:1px solid var(--line);border-radius:14px;padding:4px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{margin:0;text-align:center;padding:10px 4px;border-radius:10px;color:var(--ink);font-weight:600;font-size:14px;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center}
+.seg input:checked+label{background:var(--acc);color:#0a0a0b}
+.seg input:focus-visible+label{outline:2px solid var(--acc)}
+.chk{display:flex;gap:10px;align-items:center;margin:12px 0 0;color:var(--ink);font-size:15px;min-height:44px;cursor:pointer}
+.chk input{width:22px;height:22px;min-height:0;accent-color:var(--acc);flex:none}
+button,.btn{font:600 15px Sora,sans-serif;border-radius:12px;min-height:46px;padding:10px 16px;border:1px solid var(--line);background:#1d1f19;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.pri{background:var(--acc);color:#0a0a0b;border-color:var(--acc)}
+.dang{color:var(--red)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.btns>*{flex:1 1 140px}
+.res{background:var(--acc);color:#0a0a0b;border-radius:20px;padding:18px}
+.res .big{font-size:60px}
+.res .lbl{font-weight:700;font-size:14px;letter-spacing:.04em}
+.res .ln{display:flex;justify-content:space-between;gap:10px;font-size:15px;padding:3px 0;border-bottom:1px solid rgba(0,0,0,.12)}
+.res .ln:last-child{border:0}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;background:#2a2d22;color:var(--ink)}
+.tag.acc{background:var(--acc);color:#0a0a0b}.tag.red{background:#3a1d19;color:#ffb3a8}.tag.yel{background:#3a3315;color:#ffe08a}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.chips button{flex:none;min-height:40px;padding:6px 14px;border-radius:20px}
+.chips button.on{background:var(--acc);color:#0a0a0b;border-color:var(--acc)}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.item .h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.item .v{font-family:Archivo,sans-serif;font-stretch:75%;font-weight:900;font-size:26px;color:var(--acc);white-space:nowrap}
+.item .s{font-size:14px;color:var(--mut)}
+.item .btns button,.item .btns a{min-height:40px;font-size:14px;padding:6px 10px;flex:1 1 90px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.kpi .k{font-size:13px;color:var(--mut)}
+.kpi .n{font-family:Archivo,sans-serif;font-stretch:75%;font-weight:900;font-size:30px;line-height:1.1}
+.kpi.main{grid-column:span 2;background:var(--acc);color:#0a0a0b;border-color:var(--acc)}
+.kpi.main .k{color:#22240f}.kpi.main .n{font-size:46px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:130px;padding:8px 0;border-bottom:1px solid var(--line)}
+.bars div{flex:1;background:var(--acc);border-radius:3px 3px 0 0;min-height:2px;opacity:.9}
+.bars div.z{background:#2a2d22}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+.hb{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.hb .t{height:10px;background:#2a2d22;border-radius:5px;overflow:hidden}.hb .t i{display:block;height:100%;background:var(--acc)}
+.hb span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pedbox{margin-top:8px}.pedbox summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:46px;padding:8px 14px;border:1px solid var(--line);border-radius:14px;background:#0f100d;cursor:pointer;font-weight:600;font-size:15px}.pedbox summary span{white-space:nowrap}.pedbox summary .note{margin-left:auto}.pedbox summary::-webkit-details-marker{display:none}.pedbox summary::after{content:"▾";color:var(--acc);margin-left:4px}.pedbox[open] summary{border-radius:14px 14px 0 0}.pedbox[open] summary::after{content:"▴"}
+.pedlist{border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;overflow:hidden}.pedrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;border-bottom:1px solid var(--line);background:#0f100d;font-size:15px;padding:8px 12px}.pedrow small{display:block;color:var(--mut);font-size:12px}.pedrow b{color:var(--acc);white-space:nowrap}.qty{display:flex;align-items:center;gap:6px}.qty button{min-height:38px;width:38px;padding:0;font-size:20px;font-weight:800}.qty button.p{background:var(--acc);color:#0a0a0b;border-color:var(--acc)}.qty output{min-width:22px;text-align:center;font-weight:800;font-size:17px}.pedrow.on{background:#1a1d12}.pedlist .clr{display:block;width:100%;border:0;border-radius:0;background:#0f100d;color:var(--mut);font-weight:600}
+.route .btns{margin-top:10px}
+.ac{position:relative}
+.sug{position:absolute;left:0;right:0;top:100%;z-index:6;background:#1a1c16;border:1px solid var(--line);border-radius:12px;margin-top:4px;overflow:hidden;box-shadow:0 10px 30px #000a}
+.sug button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;font-weight:400;font-size:15px;padding:10px 12px;min-height:48px}
+.sug button small{display:block;color:var(--mut);font-size:12px}
+.sug button:last-child{border-bottom:0}
+#rtInfo{margin-top:10px;font-size:14px}#rtInfo b{color:var(--acc)}#rtInfo a{color:var(--acc)}
+.empty{color:var(--mut);font-size:15px;text-align:center;padding:22px 10px}
+.note{font-size:13px;color:var(--mut)}
+nav{position:fixed;left:0;right:0;bottom:0;background:#0b0b0cf2;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 6px calc(6px + env(safe-area-inset-bottom));backdrop-filter:blur(8px);z-index:5}
+nav button{background:none;border:0;min-height:54px;flex-direction:column;gap:2px;font-size:12px;color:var(--mut);padding:4px}
+nav button svg{width:22px;height:22px}
+nav button.on{color:var(--acc)}
+.hide{display:none!important}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--acc);color:#0a0a0b;font-weight:700;padding:10px 18px;border-radius:14px;z-index:9;font-size:15px;max-width:90vw;text-align:center}
+@media(prefers-reduced-motion:no-preference){.view.on{animation:f .18s ease-out}@keyframes f{from{opacity:.4;transform:translateY(4px)}}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><h1>Controle</h1><span class="sync" id="sync">Conectando…</span></div>
+
+  <!-- CALCULAR -->
+  <section class="view on" id="v-calc">
+    <div class="card route">
+      <label for="c_orig" style="margin-top:0">Embarque</label>
+      <div class="ac"><input id="c_orig" autocomplete="off" placeholder="Rua, número, cidade ou lugar"><div class="sug hide" id="sug_o" role="listbox"></div></div>
+      <label for="c_dest">Destino</label>
+      <div class="ac"><input id="c_dest" autocomplete="off" placeholder="Ex.: Aeroporto Salgado Filho"><div class="sug hide" id="sug_d" role="listbox"></div></div>
+      <div class="btns"><button class="pri" id="bRoute" type="button">Calcular rota</button><button id="bSwap" type="button" aria-label="Inverter embarque e destino">⇅ Inverter</button></div>
+      <div class="btns"><a class="btn" id="wzO" target="_blank" rel="noopener" href="https://waze.com/ul">Waze até o embarque</a><a class="btn" id="wzD" target="_blank" rel="noopener" href="https://waze.com/ul">Waze até o destino</a></div>
+      <div class="note" id="rtInfo" aria-live="polite">Digite os endereços e escolha uma sugestão. Os km, o tipo de corrida e o deslocamento são preenchidos sozinhos.</div>
+    </div>
+    <div class="seg" role="radiogroup" aria-label="Tipo de corrida">
+      <input type="radio" name="c_tipo" id="t_cidade" value="cidade" checked><label for="t_cidade">Na cidade</label>
+      <input type="radio" name="c_tipo" id="t_viagem" value="viagem"><label for="t_viagem">Viagem</label>
+      <input type="radio" name="c_tipo" id="t_busca" value="busca"><label for="t_busca">Busca fora</label>
+    </div>
+    <div class="row">
+      <div><label for="c_km">Km da corrida</label><input id="c_km" type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"></div>
+      <div id="w_desl" class="hide"><label for="c_desl">Km até o embarque</label><input id="c_desl" type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"></div>
+      <div><label for="c_ped">Pedágios (total)</label><input id="c_ped" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0,00"></div>
+      <div id="w_extra"><label for="c_extra">Estacionamento</label><input id="c_extra" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0,00"></div>
+    </div>
+    <details class="pedbox" id="pedBox"><summary><span>Pedágios da região</span><span class="note" id="pedSum">nenhum</span></summary><div class="pedlist" id="pedChips"></div></details>
+    <label for="c_quando">Data e hora</label><input id="c_quando" type="datetime-local">
+    <div class="row">
+      <div><label for="c_band">Bandeira</label><select id="c_band"><option value="auto">Automática</option><option value="1">Bandeira 1</option><option value="2">Bandeira 2</option></select></div>
+      <div style="align-self:end"><label class="chk"><input type="checkbox" id="c_feriado"> Feriado</label></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="c_imed"> <span>Corrida imediata <span class="note" id="imedNote"></span></span></label>
+
+    <div class="res" id="res" aria-live="polite">
+      <div class="lbl" id="r_band">Bandeira 1</div>
+      <div class="big" id="r_total">R$ 0,00</div>
+      <div id="r_lines"></div>
+    </div>
+
+    <div class="card">
+      <label for="c_cli" style="margin-top:0">Cliente</label>
+      <select id="c_cli"></select>
+      <div class="row">
+        <div><label for="c_status">Situação</label><select id="c_status"><option value="agendada">Agendada</option><option value="concluida">Concluída</option></select></div>
+        <div><label for="c_pag">Pagamento</label><select id="c_pag"><option>Pix</option><option>Dinheiro</option><option>Cartão</option><option>Faturado (empresa)</option></select></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="c_pago"> Já foi pago</label>
+      <label for="c_obs">Observação</label><input id="c_obs" placeholder="Voo, nº de passageiros, bagagem…">
+      <div class="btns">
+        <button class="pri" id="bSave">Registrar corrida</button>
+        <button id="bQuote">Copiar orçamento</button>
+        <a class="btn hide" id="bWa" target="_blank" rel="noopener">Enviar no WhatsApp</a>
+      </div>
+      <textarea id="quoteBox" class="hide" readonly aria-label="Texto do orçamento"></textarea>
+    </div>
+  </section>
+
+  <!-- CORRIDAS -->
+  <section class="view" id="v-rides">
+    <h2>Corridas</h2>
+    <div class="chips" id="rFilter"></div>
+    <div class="card" id="rSum"></div>
+    <div id="rList"></div>
+  </section>
+
+  <!-- CLIENTES -->
+  <section class="view" id="v-cli">
+    <h2>Clientes</h2>
+    <input id="cSearch" type="search" placeholder="Buscar por nome, empresa ou telefone" aria-label="Buscar cliente">
+    <details class="card" id="cFormBox">
+      <summary style="cursor:pointer;font-weight:700;min-height:30px" id="cFormTitle">+ Novo cliente</summary>
+      <input type="hidden" id="f_id">
+      <label for="f_nome">Nome</label><input id="f_nome" autocomplete="off">
+      <div class="row">
+        <div><label for="f_tel">WhatsApp</label><input id="f_tel" type="tel" inputmode="tel" placeholder="51 99999-9999" autocomplete="off"></div>
+        <div><label for="f_tipo">Tipo</label><select id="f_tipo"><option value="pessoa">Pessoa</option><option value="empresa">Empresa</option></select></div>
+      </div>
+      <label for="f_emp">Empresa</label><input id="f_emp" autocomplete="off">
+      <label for="f_obs">Anotações</label><textarea id="f_obs" placeholder="Preferências, endereço, horários de costume…"></textarea>
+      <div class="btns"><button class="pri" id="bCli">Salvar cliente</button><button id="bCliCancel">Cancelar</button></div>
+    </details>
+    <div id="cList"></div>
+  </section>
+
+  <!-- RESUMO -->
+  <section class="view" id="v-sum">
+    <h2>Resumo</h2>
+    <div class="chips" id="sFilter"></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="card"><h3 style="margin-top:0" id="barsTitle">Faturamento por dia</h3><div class="bars" id="bars"></div><div class="axis" id="axis"></div></div>
+    <div class="card"><h3 style="margin-top:0">Melhores clientes</h3><div id="top"></div></div>
+    <div class="card"><h3 style="margin-top:0">Próximas agendadas</h3><div id="agenda"></div></div>
+    <div class="card">
+      <h3 style="margin-top:0">Gastos</h3>
+      <div class="row">
+        <div><label for="g_cat">Categoria</label><select id="g_cat"><option>Energia / recarga</option><option>Lavagem</option><option>Manutenção</option><option>Pedágio</option><option>Estacionamento</option><option>Seguro / IPVA</option><option>Alimentação</option><option>Outros</option></select></div>
+        <div><label for="g_val">Valor</label><input id="g_val" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0,00"></div>
+      </div>
+      <div class="row">
+        <div><label for="g_data">Data</label><input id="g_data" type="date"></div>
+        <div><label for="g_obs">Obs.</label><input id="g_obs"></div>
+      </div>
+      <div class="btns"><button class="pri" id="bGasto">Adicionar gasto</button></div>
+      <div id="gList"></div>
+    </div>
+  </section>
+
+  <!-- AJUSTES -->
+  <section class="view" id="v-cfg">
+    <h2>Ajustes</h2>
+    <div class="card">
+      <h3 style="margin-top:0">Tarifas</h3>
+      <div class="row">
+        <div><label for="s_b1">Bandeira 1 (R$/km)</label><input id="s_b1" type="number" step="0.01" inputmode="decimal"></div>
+        <div><label for="s_b2">Bandeira 2 (R$/km)</label><input id="s_b2" type="number" step="0.01" inputmode="decimal"></div>
+        <div><label for="s_taxa">Taxa de embarque</label><input id="s_taxa" type="number" step="0.01" inputmode="decimal"></div>
+        <div><label for="s_min">Corrida mínima</label><input id="s_min" type="number" step="0.01" inputmode="decimal"></div>
+        <div><label for="s_d1">Deslocamento B1 (R$/km)</label><input id="s_d1" type="number" step="0.01" inputmode="decimal"></div>
+        <div><label for="s_d2">Deslocamento B2 (R$/km)</label><input id="s_d2" type="number" step="0.01" inputmode="decimal"></div>
+        <div><label for="s_imed">Taxa corrida imediata</label><input id="s_imed" type="number" step="0.01" inputmode="decimal"></div>
+        <div><label for="s_ant">Antecedência p/ agendada (h)</label><input id="s_ant" type="number" step="0.5" inputmode="decimal"></div>
+        <div><label for="s_fped">Pedágio por conta do motorista (até R$)</label><input id="s_fped" type="number" step="0.01" inputmode="decimal"></div>
+      </div>
+      <p class="note">Bandeira 2: todos os dias das 20h às 6h, sábado a partir das 15h, domingos e feriados. Pedágios: o motorista cobre até o valor acima por corrida, e o que passar disso é somado ao preço do cliente.</p>
+      <div class="btns"><button class="pri" id="bCfg">Salvar tarifas</button><button id="bCfgReset">Voltar ao padrão</button></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Backup</h3>
+      <p class="note">Copie o backup de vez em quando e guarde numa conversa do WhatsApp com você mesmo. Para restaurar, cole o texto abaixo.</p>
+      <div class="btns"><button id="bExport">Copiar backup</button></div>
+      <label for="imp">Restaurar backup</label><textarea id="imp" placeholder="Cole aqui o texto do backup"></textarea>
+      <div class="btns"><button id="bImport">Restaurar</button></div>
+    </div>
+    <p class="note" id="modeNote"></p>
+  </section>
+</main>
+
+<nav id="nav">
+  <button data-v="calc" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M16 11v4"/></svg>Calcular</button>
+  <button data-v="rides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 16l1.5-5A2 2 0 0 1 8.4 9.6h7.2a2 2 0 0 1 1.9 1.4L19 16M4 16h16v3H4zM7 19v2M17 19v2"/></svg>Corridas</button>
+  <button data-v="cli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>Clientes</button>
+  <button data-v="sum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Resumo</button>
+  <button data-v="cfg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Ajustes</button>
+</nav>
+
+<script>
+{
+const DEF = {b1: 2.80, b2: 3.60, taxa: 6.00, min: 15.00, d1: 1.40, d2: 1.80, imed: 5.00, ant: 1, fped: 10.00};
+const $ = i => document.getElementById(i);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl = v => 'R$ ' + (Number(v) || 0).toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const num = v => { const n = parseFloat(String(v).replace(',', '.')); return isFinite(n) && n > 0 ? n : 0; };
+const pad = n => String(n).padStart(2, '0');
+const localDT = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const localD = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const fmtDT = ts => new Date(ts).toLocaleString('pt-BR', {weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'});
+const fmtD = ts => new Date(ts).toLocaleDateString('pt-BR', {day: '2-digit', month: '2-digit', year: '2-digit'});
+const digits = s => String(s || '').replace(/\D/g, '');
+const waNum = t => { let d = digits(t); if (!d) return ''; if (d.length <= 11) d = '55' + d; return d; };
+
+// ---------- estado e armazenamento ----------
+const S = {mode: 'loading', cfg: {...DEF}, corridas: {}, clientes: {}, gastos: {}};
+const LK = 'brian_controle_v1';
+let DB = null, base = null;
+
+function loadLocal() {
+  try { const o = JSON.parse(localStorage.getItem(LK) || '{}'); S.cfg = {...DEF, ...(o.cfg || {})}; S.corridas = o.corridas || {}; S.clientes = o.clientes || {}; S.gastos = o.gastos || {}; } catch (e) {}
+}
+function saveLocal() {
+  try { localStorage.setItem(LK, JSON.stringify({cfg: S.cfg, corridas: S.corridas, clientes: S.clientes, gastos: S.gastos})); } catch (e) { toast('Não foi possível salvar neste aparelho'); }
+}
+const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
+async function put(col, id, obj) {
+  id = id || rid();
+  if (S.mode === 'db') {
+    S[col][id] = obj; renderAll();
+    try { await base.collection(col).doc(id).set(obj); } catch (e) { toast(e && e.code === 'quota_exceeded' ? 'Espaço cheio: exclua registros antigos' : 'Não salvou. Tente de novo.'); }
+  } else { S[col][id] = obj; saveLocal(); renderAll(); }
+  return id;
+}
+async function del(col, id) {
+  delete S[col][id]; renderAll();
+  if (S.mode === 'db') { try { await base.collection(col).doc(id).delete(); } catch (e) { toast('Não excluiu. Tente de novo.'); } }
+  else saveLocal();
+}
+async function saveCfg(c) {
+  S.cfg = {...DEF, ...c}; renderAll();
+  if (S.mode === 'db') { try { await base.set({cfg: S.cfg}); } catch (e) { toast('Não salvou as tarifas'); } }
+  else saveLocal();
+}
+
+function setSync(t, warn) { const e = $('sync'); e.textContent = t; e.classList.toggle('warn', !!warn); }
+
+async function boot() {
+  renderAll();
+  const useLocal = why => { S.mode = 'local'; loadLocal(); setSync('Salvo neste aparelho', true); $('modeNote').textContent = why; renderAll(); };
+  if (!window.claude || !window.claude.use) { S.mode = 'local'; loadLocal(); setSync('Salvo neste celular'); $('modeNote').textContent = 'Os dados ficam salvos neste celular, neste navegador. Copie o backup de vez em quando para não perder nada se trocar de aparelho ou limpar o navegador.'; renderAll(); return; }
+  const timeout = new Promise(r => setTimeout(() => r('t'), 10000));
+  try {
+    const got = await Promise.race([Promise.all([claude.use('db'), claude.use('user')]), timeout]);
+    if (got === 't') return useLocal('Não foi possível conectar à sua conta agora. Os dados estão salvos só neste aparelho.');
+    const [db, user] = got; const uid = user ? await user.id() : null;
+    if (!db || !uid) return useLocal('Entre na sua conta Claude para salvar na nuvem. Por enquanto os dados ficam só neste aparelho.');
+    DB = db; base = db.doc('data/users/' + uid + '/controle'); S.mode = 'db';
+    $('modeNote').textContent = 'Os dados ficam salvos na sua conta Claude, só você vê, e aparecem em qualquer aparelho em que você entrar.';
+    let pending = 4; const t = setTimeout(() => setSync('Sem conexão, dados podem estar desatualizados', true), 10000);
+    const ok = snap => { if (!snap.metadata.fromCache && pending > 0 && --pending === 0) { clearTimeout(t); setSync('Salvo na nuvem'); } };
+    const err = () => { clearTimeout(t); setSync('Erro de conexão', true); };
+    base.onSnapshot(s => { if (s.exists) { const d = s.data(); S.cfg = {...DEF, ...(d.cfg || {})}; } ok(s); renderAll(); }, err);
+    for (const col of ['corridas', 'clientes', 'gastos']) {
+      base.collection(col).onSnapshot(q => { const m = {}; q.docs.forEach(d => m[d.id] = {...d.data()}); S[col] = m; ok(q); renderAll(); }, err);
+    }
+  } catch (e) { useLocal('Não foi possível conectar à sua conta. Os dados estão salvos só neste aparelho.'); }
+}
+
+// ---------- regras de preço ----------
+function easter(y) { const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1; return new Date(y, mo - 1, da); }
+function isHoliday(d) {
+  const md = pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  if (['01-01', '04-21', '05-01', '09-07', '09-20', '10-12', '11-02', '11-15', '11-20', '12-25'].includes(md)) return true;
+  const gf = easter(d.getFullYear()); gf.setDate(gf.getDate() - 2);
+  return gf.toDateString() === d.toDateString();
+}
+function autoBand(d, fer) {
+  const w = d.getDay(), h = d.getHours() + d.getMinutes() / 60;
+  if (fer || w === 0 || h >= 20 || h < 6 || (w === 6 && h >= 15)) return 2;
+  return 1;
+}
+function calc() {
+  const c = S.cfg, tipo = document.querySelector('input[name=c_tipo]:checked').value;
+  const km = num($('c_km').value), desl = num($('c_desl').value), extra = num($('c_extra').value), ped = num($('c_ped').value);
+  const when = $('c_quando').value ? new Date($('c_quando').value) : new Date();
+  const bsel = $('c_band').value, band = bsel === 'auto' ? autoBand(when, $('c_feriado').checked) : +bsel;
+  const tar = band === 1 ? c.b1 : c.b2, dt = band === 1 ? c.d1 : c.d2;
+  const lines = []; let total = 0;
+  if (tipo === 'cidade') {
+    const v = c.taxa + km * tar;
+    lines.push(['Embarque', c.taxa], [`${fmtN(km)} km × ${brl(tar)}`, km * tar]);
+    if (v < c.min) { lines.push(['Ajuste p/ corrida mínima', c.min - v]); total = c.min; } else total = v;
+  } else if (tipo === 'viagem') {
+    lines.push([`${fmtN(km)} km × ${brl(tar)}`, km * tar]); total = km * tar;
+  } else {
+    lines.push([`Deslocamento ${fmtN(desl)} km × ${brl(dt)}`, desl * dt], [`Corrida ${fmtN(km)} km × ${brl(tar)}`, km * tar]); total = desl * dt + km * tar;
+  }
+  if ($('c_imed').checked) { lines.push(['Corrida imediata', c.imed]); total += c.imed; }
+  const pedCli = Math.max(0, ped - c.fped);
+  if (ped) { lines.push([pedCli ? `Pedágios ${brl(ped)} (${brl(c.fped)} por conta do motorista)` : `Pedágios ${brl(ped)} (incluso no preço)`, pedCli]); total += pedCli; }
+  if (extra) { lines.push(['Estacionamento', extra]); total += extra; }
+  total = Math.round(total * 100) / 100;
+  return {tipo, km, desl, extra, ped, pedCli, when, band, auto: bsel === 'auto', imed: $('c_imed').checked, feriado: $('c_feriado').checked, lines, total};
+}
+const fmtN = n => (Number(n) || 0).toLocaleString('pt-BR', {maximumFractionDigits: 1});
+const TIPO = {cidade: 'Na cidade', viagem: 'Viagem', busca: 'Busca fora'};
+
+let imedTouched = false, ferTouched = false;
+function syncAuto() {
+  const when = $('c_quando').value ? new Date($('c_quando').value) : new Date();
+  if (!ferTouched) $('c_feriado').checked = isHoliday(when);
+  const hrs = (when - new Date()) / 36e5;
+  if (!imedTouched) $('c_imed').checked = hrs > -0.25 && hrs < S.cfg.ant;
+  $('imedNote').textContent = `(+ ${brl(S.cfg.imed)}, pedida com menos de ${fmtN(S.cfg.ant)}h)`;
+}
+function renderCalc() {
+  const r = calc();
+  $('w_desl').classList.toggle('hide', r.tipo !== 'busca');
+  $('r_band').textContent = `Bandeira ${r.band}${r.auto ? ' (automática)' : ''} · ${TIPO[r.tipo]}${r.imed ? ' · imediata' : ''}`;
+  $('r_total').textContent = brl(r.total);
+  $('r_lines').innerHTML = r.lines.map(([l, v]) => `<div class="ln"><span>${esc(l)}</span><b>${esc(brl(v))}</b></div>`).join('');
+  const cli = S.clientes[$('c_cli').value], w = cli && waNum(cli.tel);
+  const a = $('bWa'); a.classList.toggle('hide', !w);
+  if (w) a.href = 'https://wa.me/' + w + '?text=' + encodeURIComponent(quoteText(r));
+}
+function quoteText(r) {
+  const o = $('c_orig').value.trim(), d = $('c_dest').value.trim();
+  return ['*Orçamento · Brian Drescher · Transporte Executivo*',
+    (o || d) ? `${o || '—'} → ${d || '—'}` : '',
+    `${fmtDT(r.when)} · Bandeira ${r.band}`,
+    ...r.lines.map(([l, v]) => `${l}: ${brl(v)}`),
+    `*Total: ${brl(r.total)}*`,
+    'Preço fechado, sem tarifa dinâmica. BYD 100% elétrico.'].filter(Boolean).join('\n');
+}
+function renderCliSelect() {
+  const sel = $('c_cli'), cur = sel.value;
+  const list = Object.entries(S.clientes).sort((a, b) => (a[1].nome || '').localeCompare(b[1].nome || ''));
+  sel.innerHTML = '<option value="">Sem cliente</option>' + list.map(([id, c]) => `<option value="${esc(id)}">${esc(c.nome)}${c.empresa ? ' · ' + esc(c.empresa) : ''}</option>`).join('');
+  if (S.clientes[cur]) sel.value = cur;
+}
+
+// ---------- corridas ----------
+const FR = [['hoje', 'Hoje'], ['semana', 'Semana'], ['mes', 'Mês'], ['agendadas', 'Agendadas'], ['receber', 'A receber'], ['todas', 'Todas']];
+let rf = 'hoje';
+function range(k) {
+  const n = new Date(), s = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  if (k === 'hoje') return [s, new Date(+s + 864e5)];
+  if (k === 'semana') { const a = new Date(s); a.setDate(a.getDate() - ((a.getDay() + 6) % 7)); return [a, new Date(+a + 7 * 864e5)]; }
+  if (k === 'mes') return [new Date(n.getFullYear(), n.getMonth(), 1), new Date(n.getFullYear(), n.getMonth() + 1, 1)];
+  if (k === 'mespass') return [new Date(n.getFullYear(), n.getMonth() - 1, 1), new Date(n.getFullYear(), n.getMonth(), 1)];
+  if (k === 'ano') return [new Date(n.getFullYear(), 0, 1), new Date(n.getFullYear() + 1, 0, 1)];
+  return [new Date(0), new Date(8.64e15)];
+}
+const rides = () => Object.entries(S.corridas).map(([id, r]) => ({id, ...r}));
+function filtRides(k) {
+  let l = rides();
+  if (k === 'agendadas') l = l.filter(r => r.status === 'agendada').sort((a, b) => a.ts - b.ts);
+  else if (k === 'receber') l = l.filter(r => r.status === 'concluida' && !r.pago);
+  else { const [a, b] = range(k); l = l.filter(r => r.ts >= +a && r.ts < +b); }
+  if (k !== 'agendadas') l.sort((a, b) => b.ts - a.ts);
+  return l;
+}
+let confirmDel = null;
+function renderRides() {
+  $('rFilter').innerHTML = FR.map(([k, l]) => `<button data-f="${k}" class="${k === rf ? 'on' : ''}">${l}</button>`).join('');
+  const l = filtRides(rf), tot = l.reduce((s, r) => s + (r.total || 0), 0), km = l.reduce((s, r) => s + (r.km || 0) + (r.desl || 0), 0);
+  $('rSum').innerHTML = `<div class="item" style="margin:0;border:0;padding:0;background:none"><div class="h"><span>${l.length} corrida${l.length === 1 ? '' : 's'} · ${esc(fmtN(km))} km</span><span class="v">${esc(brl(tot))}</span></div></div>`;
+  $('rList').innerHTML = l.length ? l.map(r => {
+    const c = S.clientes[r.cli];
+    const st = r.status === 'agendada' ? '<span class="tag yel">Agendada</span>' : '<span class="tag acc">Concluída</span>';
+    const pg = r.status === 'concluida' ? (r.pago ? `<span class="tag">Pago · ${esc(r.pag || '')}</span>` : '<span class="tag red">A receber</span>') : '';
+    return `<div class="item" data-id="${esc(r.id)}">
+      <div class="h"><div><b>${esc(c ? c.nome : 'Sem cliente')}</b><div class="s">${esc(fmtDT(r.ts))}</div></div><span class="v">${esc(brl(r.total))}</span></div>
+      ${(r.orig || r.dest) ? `<div class="s">${esc((r.orig || '—') + ' → ' + (r.dest || '—'))}</div>` : ''}
+      <div class="s">${esc(TIPO[r.tipo] || '')} · ${esc(fmtN(r.km))} km${r.desl ? ' + ' + esc(fmtN(r.desl)) + ' km desloc.' : ''} · B${esc(r.band)}${r.imed ? ' · imediata' : ''}</div>
+      ${r.obs ? `<div class="s">${esc(r.obs)}</div>` : ''}
+      <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">${st} ${pg}</div>
+      <div class="btns">
+        ${r.status === 'agendada' ? '<button data-a="done">Concluir</button>' : ''}
+        ${r.status === 'concluida' && !r.pago ? '<button data-a="pay">Marcar pago</button>' : ''}
+        ${confirmDel === r.id ? '<button class="dang" data-a="delok">Confirmar exclusão</button><button data-a="delno">Manter</button>' : '<button class="dang" data-a="del">Excluir</button>'}
+      </div></div>`;
+  }).join('') : '<div class="empty">Nenhuma corrida aqui ainda. Calcule uma corrida e toque em “Registrar corrida”.</div>';
+}
+
+// ---------- clientes ----------
+function cliStats(id) {
+  const l = rides().filter(r => r.cli === id);
+  const done = l.filter(r => r.status === 'concluida');
+  return {n: done.length, tot: done.reduce((s, r) => s + (r.total || 0), 0), last: l.reduce((m, r) => Math.max(m, r.ts), 0), dev: done.filter(r => !r.pago).reduce((s, r) => s + (r.total || 0), 0)};
+}
+let cliDel = null;
+function renderCli() {
+  const q = $('cSearch').value.trim().toLowerCase();
+  const l = Object.entries(S.clientes).filter(([, c]) => !q || [c.nome, c.empresa, c.tel].join(' ').toLowerCase().includes(q))
+    .map(([id, c]) => ({id, c, s: cliStats(id)})).sort((a, b) => b.s.tot - a.s.tot || (a.c.nome || '').localeCompare(b.c.nome || ''));
+  $('cList').innerHTML = l.length ? l.map(({id, c, s}) => {
+    const w = waNum(c.tel);
+    return `<div class="item" data-id="${esc(id)}">
+      <div class="h"><div><b>${esc(c.nome)}</b> ${c.tipo === 'empresa' ? '<span class="tag">Empresa</span>' : ''}<div class="s">${esc([c.empresa, c.tel].filter(Boolean).join(' · '))}</div></div><span class="v">${esc(brl(s.tot))}</span></div>
+      <div class="s">${s.n} corrida${s.n === 1 ? '' : 's'} concluída${s.n === 1 ? '' : 's'}${s.last ? ' · última ' + esc(fmtD(s.last)) : ''}${s.dev ? ` · <span style="color:#ffb3a8">deve ${esc(brl(s.dev))}</span>` : ''}</div>
+      ${c.obs ? `<div class="s" style="white-space:pre-wrap">${esc(c.obs)}</div>` : ''}
+      <div class="btns">
+        ${w ? `<a class="btn" href="https://wa.me/${esc(w)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
+        <button data-a="use">Nova corrida</button><button data-a="edit">Editar</button>
+        ${cliDel === id ? '<button class="dang" data-a="delok">Confirmar</button>' : '<button class="dang" data-a="del">Excluir</button>'}
+      </div></div>`;
+  }).join('') : `<div class="empty">${q ? 'Nenhum cliente encontrado.' : 'Nenhum cliente cadastrado ainda. Toque em “+ Novo cliente”.'}</div>`;
+}
+function clearCliForm() { ['f_id', 'f_nome', 'f_tel', 'f_emp', 'f_obs'].forEach(i => $(i).value = ''); $('f_tipo').value = 'pessoa'; $('cFormTitle').textContent = '+ Novo cliente'; }
+
+// ---------- resumo ----------
+const SF = [['hoje', 'Hoje'], ['semana', 'Semana'], ['mes', 'Mês'], ['mespass', 'Mês passado'], ['ano', 'Ano']];
+let sf = 'mes';
+function renderSum() {
+  $('sFilter').innerHTML = SF.map(([k, l]) => `<button data-f="${k}" class="${k === sf ? 'on' : ''}">${l}</button>`).join('');
+  const [a, b] = range(sf);
+  const l = rides().filter(r => r.status === 'concluida' && r.ts >= +a && r.ts < +b);
+  const fat = l.reduce((s, r) => s + (r.total || 0), 0), km = l.reduce((s, r) => s + (r.km || 0) + (r.desl || 0), 0);
+  const rec = l.filter(r => !r.pago).reduce((s, r) => s + (r.total || 0), 0);
+  const gl = Object.entries(S.gastos).map(([id, g]) => ({id, ...g})).filter(g => g.ts >= +a && g.ts < +b).sort((x, y) => y.ts - x.ts);
+  const gas = gl.reduce((s, g) => s + (g.valor || 0), 0);
+  const K = [['Faturamento', brl(fat), 'main'], ['Lucro (fat. − gastos)', brl(fat - gas)], ['Corridas', l.length], ['Km rodados', fmtN(km)], ['Ticket médio', brl(l.length ? fat / l.length : 0)], ['Ganho por km', brl(km ? fat / km : 0)], ['A receber', brl(rec)], ['Gastos', brl(gas)], ['Agendadas', rides().filter(r => r.status === 'agendada').length]];
+  $('kpis').innerHTML = K.map(([k, n, c]) => `<div class="kpi ${c || ''}"><div class="k">${k}</div><div class="n">${esc(n)}</div></div>`).join('');
+  // barras: por dia (período curto) ou por mês (ano)
+  let buckets = [], labels = [];
+  if (sf === 'ano') { for (let m = 0; m < 12; m++) buckets.push(0); l.forEach(r => buckets[new Date(r.ts).getMonth()] += r.total || 0); labels = ['jan', 'jun', 'dez']; $('barsTitle').textContent = 'Faturamento por mês'; }
+  else { const days = Math.round((b - a) / 864e5); for (let i = 0; i < days; i++) buckets.push(0); l.forEach(r => { const i = Math.floor((r.ts - a) / 864e5); if (i >= 0 && i < days) buckets[i] += r.total || 0; }); labels = [fmtD(+a).slice(0, 5), fmtD(+b - 864e5).slice(0, 5)]; $('barsTitle').textContent = 'Faturamento por dia'; }
+  const mx = Math.max(...buckets, 1);
+  $('bars').innerHTML = buckets.map(v => `<div class="${v ? '' : 'z'}" style="height:${(v / mx * 100).toFixed(1)}%" title="${esc(brl(v))}"></div>`).join('');
+  $('axis').innerHTML = labels.map(x => `<span>${esc(x)}</span>`).join('');
+  // top clientes
+  const by = {}; l.forEach(r => { const k = r.cli || ''; by[k] = (by[k] || 0) + (r.total || 0); });
+  const top = Object.entries(by).sort((x, y) => y[1] - x[1]).slice(0, 5), tm = top.length ? top[0][1] : 1;
+  $('top').innerHTML = top.length ? top.map(([id, v]) => `<div class="hb"><span>${esc(S.clientes[id] ? S.clientes[id].nome : 'Sem cliente')}</span><span class="t"><i style="width:${(v / tm * 100).toFixed(0)}%"></i></span><b>${esc(brl(v))}</b></div>`).join('') : '<div class="empty">Sem corridas concluídas no período.</div>';
+  // agenda
+  const ag = rides().filter(r => r.status === 'agendada').sort((x, y) => x.ts - y.ts).slice(0, 6);
+  $('agenda').innerHTML = ag.length ? ag.map(r => `<div class="hb" style="grid-template-columns:minmax(0,1fr) auto"><span>${esc(fmtDT(r.ts))} · ${esc(S.clientes[r.cli] ? S.clientes[r.cli].nome : (r.dest || 'Corrida'))}</span><b>${esc(brl(r.total))}</b></div>`).join('') : '<div class="empty">Nenhuma corrida agendada.</div>';
+  // gastos
+  $('gList').innerHTML = gl.length ? gl.map(g => `<div class="hb" style="grid-template-columns:minmax(0,1fr) auto auto" data-id="${esc(g.id)}"><span>${esc(fmtD(g.ts))} · ${esc(g.cat)}${g.obs ? ' · ' + esc(g.obs) : ''}</span><b>${esc(brl(g.valor))}</b><button class="dang" data-a="gdel" style="min-height:36px;padding:4px 10px" aria-label="Excluir gasto">×</button></div>`).join('') : '<div class="empty">Nenhum gasto no período.</div>';
+}
+
+// ---------- ajustes ----------
+const CF = ['b1', 'b2', 'taxa', 'min', 'd1', 'd2', 'imed', 'ant', 'fped'];
+let cfgDirty = false;
+function renderCfg() { if (cfgDirty) return; CF.forEach(k => { const e = $('s_' + k); if (document.activeElement !== e) e.value = S.cfg[k]; }); }
+
+function renderAll() { renderCliSelect(); syncAuto(); renderCalc(); renderRides(); renderCli(); renderSum(); renderCfg(); }
+
+let tt; function toast(m) { let e = document.querySelector('.toast'); if (!e) { e = document.createElement('div'); e.className = 'toast'; e.setAttribute('role', 'status'); document.body.append(e); } e.textContent = m; clearTimeout(tt); tt = setTimeout(() => e.remove(), 2400); }
+async function copy(text) { try { await navigator.clipboard.writeText(text); return true; } catch (e) { return false; } }
+
+// ---------- eventos ----------
+$('nav').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b)); document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + b.dataset.v)); scrollTo(0, 0); });
+$('v-calc').addEventListener('input', e => { if (e.target.id === 'c_imed') imedTouched = true; if (e.target.id === 'c_feriado') ferTouched = true; if (e.target.id === 'c_quando') { imedTouched = false; ferTouched = false; syncAuto(); } renderCalc(); });
+$('v-calc').addEventListener('change', () => renderCalc());
+$('bQuote').addEventListener('click', async () => { const t = quoteText(calc()); const box = $('quoteBox'); if (await copy(t)) { box.classList.add('hide'); toast('Orçamento copiado'); } else { box.value = t; box.classList.remove('hide'); box.select(); toast('Selecione o texto e copie'); } });
+$('bSave').addEventListener('click', async () => {
+  const r = calc(); if (!r.km) { toast('Informe os km da corrida'); $('c_km').focus(); return; }
+  const o = {ts: +r.when, tipo: r.tipo, km: r.km, desl: r.tipo === 'busca' ? r.desl : 0, extra: r.extra, ped: r.ped, pedCli: r.pedCli, band: r.band, imed: r.imed, total: r.total,
+    cli: $('c_cli').value, orig: $('c_orig').value.trim(), dest: $('c_dest').value.trim(), status: $('c_status').value, pag: $('c_pag').value, pago: $('c_pago').checked, obs: $('c_obs').value.trim(), criado: Date.now()};
+  await put('corridas', null, o); toast('Corrida registrada');
+  ['c_km', 'c_desl', 'c_extra', 'c_ped', 'c_orig', 'c_dest', 'c_obs'].forEach(i => $(i).value = ''); $('c_pago').checked = false; window.pedReset(); $('pedBox').open = false; sel.o = sel.d = null; $('rtInfo').textContent = 'Digite os endereços e escolha uma sugestão.'; $('c_quando').value = localDT(new Date()); imedTouched = ferTouched = false; $('quoteBox').classList.add('hide'); syncAuto(); renderCalc();
+});
+$('rFilter').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { rf = b.dataset.f; confirmDel = null; renderRides(); } });
+$('rList').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return; const id = b.closest('.item').dataset.id, r = S.corridas[id]; if (!r) return;
+  const a = b.dataset.a;
+  if (a === 'done') await put('corridas', id, {...r, status: 'concluida'});
+  else if (a === 'pay') await put('corridas', id, {...r, pago: true});
+  else if (a === 'del') { confirmDel = id; renderRides(); }
+  else if (a === 'delno') { confirmDel = null; renderRides(); }
+  else if (a === 'delok') { confirmDel = null; await del('corridas', id); toast('Corrida excluída'); }
+});
+$('cSearch').addEventListener('input', renderCli);
+$('bCli').addEventListener('click', async () => {
+  const nome = $('f_nome').value.trim(); if (!nome) { toast('Informe o nome'); $('f_nome').focus(); return; }
+  const id = $('f_id').value || null, old = id ? S.clientes[id] : null;
+  await put('clientes', id, {nome, tel: $('f_tel').value.trim(), empresa: $('f_emp').value.trim(), tipo: $('f_tipo').value, obs: $('f_obs').value.trim(), criado: old ? old.criado : Date.now()});
+  clearCliForm(); $('cFormBox').open = false; toast('Cliente salvo');
+});
+$('bCliCancel').addEventListener('click', () => { clearCliForm(); $('cFormBox').open = false; });
+$('cList').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return; const id = b.closest('.item').dataset.id, c = S.clientes[id]; if (!c) return;
+  const a = b.dataset.a;
+  if (a === 'edit') { $('f_id').value = id; $('f_nome').value = c.nome || ''; $('f_tel').value = c.tel || ''; $('f_emp').value = c.empresa || ''; $('f_tipo').value = c.tipo || 'pessoa'; $('f_obs').value = c.obs || ''; $('cFormTitle').textContent = 'Editar cliente'; $('cFormBox').open = true; $('f_nome').focus(); }
+  else if (a === 'use') { $('c_cli').value = id; document.querySelector('nav button[data-v=calc]').click(); renderCalc(); $('c_km').focus(); }
+  else if (a === 'del') { cliDel = id; renderCli(); }
+  else if (a === 'delok') { cliDel = null; await del('clientes', id); toast('Cliente excluído'); }
+});
+$('sFilter').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { sf = b.dataset.f; renderSum(); } });
+$('bGasto').addEventListener('click', async () => {
+  const v = num($('g_val').value); if (!v) { toast('Informe o valor'); $('g_val').focus(); return; }
+  const d = $('g_data').value ? new Date($('g_data').value + 'T12:00') : new Date();
+  await put('gastos', null, {ts: +d, cat: $('g_cat').value, valor: v, obs: $('g_obs').value.trim()});
+  $('g_val').value = ''; $('g_obs').value = ''; toast('Gasto adicionado');
+});
+$('gList').addEventListener('click', async e => { const b = e.target.closest('button[data-a=gdel]'); if (b) { await del('gastos', b.closest('[data-id]').dataset.id); toast('Gasto excluído'); } });
+$('v-cfg').addEventListener('input', e => { if (e.target.id.startsWith('s_')) cfgDirty = true; });
+$('bCfg').addEventListener('click', async () => { const c = {}; CF.forEach(k => { const n = parseFloat($('s_' + k).value); c[k] = isFinite(n) && n >= 0 ? n : DEF[k]; }); cfgDirty = false; await saveCfg(c); toast('Tarifas salvas'); });
+$('bCfgReset').addEventListener('click', async () => { cfgDirty = false; await saveCfg({...DEF}); toast('Tarifas padrão restauradas'); });
+$('bExport').addEventListener('click', async () => { const t = JSON.stringify({app: 'controle-brian', v: 1, cfg: S.cfg, corridas: S.corridas, clientes: S.clientes, gastos: S.gastos}); if (await copy(t)) toast('Backup copiado'); else { $('imp').value = t; $('imp').select(); toast('Selecione o texto e copie'); } });
+$('bImport').addEventListener('click', async () => {
+  let o; try { o = JSON.parse($('imp').value); } catch (e) { toast('Texto de backup inválido'); return; }
+  if (!o || o.app !== 'controle-brian') { toast('Texto de backup inválido'); return; }
+  if (o.cfg) await saveCfg(o.cfg);
+  for (const col of ['clientes', 'corridas', 'gastos']) for (const [id, v] of Object.entries(o[col] || {})) if (!S[col][id]) await put(col, id, v);
+  $('imp').value = ''; toast('Backup restaurado');
+});
+
+// pedágios da região, valores de carro vigentes em 2026. + e − escolhem quantas passagens (ida e volta = 2).
+const PEDS = [['BR-386 · Montenegro', 'ViaSul · km 426', 6.90], ['BR-290 Freeway · Gravataí', 'ViaSul · km 60', 6.90], ['RS-240 · Capela de Santana', 'CSG free flow · km 30', 9.70], ['RS-122 · Farroupilha', 'CSG free flow · km 45', 11.50], ['RS-122 · São Sebastião do Caí', 'CSG free flow · km 4', 13.30]];
+const pq = PEDS.map(() => 0);
+$('pedChips').innerHTML = PEDS.map(([n, d, v], i) => `<div class="pedrow" data-i="${i}"><span>${n}<small>${d}</small></span><b>${brl(v)}</b><span class="qty"><button type="button" data-d="-1" aria-label="Menos ${n}">−</button><output id="pq${i}">0</output><button type="button" class="p" data-d="1" aria-label="Mais ${n}">+</button></span></div>`).join('') + '<button type="button" class="clr" id="pedClr">Limpar pedágios</button>';
+function pedRender(setField) {
+  const tot = pq.reduce((s, q, i) => s + q * PEDS[i][2], 0), n = pq.reduce((s, q) => s + q, 0);
+  pq.forEach((q, i) => { $('pq' + i).textContent = q; $('pedChips').children[i].classList.toggle('on', q > 0); });
+  $('pedSum').textContent = n ? `${n} passage${n === 1 ? 'm' : 'ns'} · ${brl(tot)}` : 'nenhum';
+  if (setField) { const el = $('c_ped'); el.value = tot ? tot.toFixed(2) : ''; el.dispatchEvent(new Event('input', {bubbles: true})); }
+}
+window.pedReset = () => { pq.fill(0); pedRender(false); };
+$('pedChips').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'pedClr') pq.fill(0);
+  else { const i = +b.closest('.pedrow').dataset.i; pq[i] = Math.max(0, pq[i] + +b.dataset.d); }
+  pedRender(true);
+});
+$('c_ped').addEventListener('input', e => { if (e.isTrusted) { pq.fill(0); pedRender(false); } });
+const pb = $('pedBox');
+if (matchMedia('(hover: hover)').matches) { pb.addEventListener('mouseenter', () => pb.open = true); pb.addEventListener('mouseleave', () => pb.open = false); }
+
+// ---------- rota automática (OpenStreetMap: Photon + OSRM) ----------
+const BASE = {lat: -29.6886, lon: -51.4611};
+const sel = {o: null, d: null};
+const isMN = p => !!p && /montenegro/i.test(p.city || '');
+function feat(f) {
+  const p = f.properties || {}, [lon, lat] = f.geometry.coordinates;
+  const city = p.city || (['city', 'town', 'village'].includes(p.type) ? p.name : '') || p.county || '';
+  const rua = [p.street, p.housenumber].filter(Boolean).join(', ');
+  const t = p.name && p.name !== p.street ? p.name : (rua || p.name || city);
+  const sub = [p.name && p.name !== p.street ? rua : '', p.district, city, p.state].filter((x, i, a) => x && a.indexOf(x) === i && x !== t).join(' · ');
+  return {lat, lon, city, title: t || 'Local', sub, label: [t, sub].filter(Boolean).join(' · ')};
+}
+async function geoPhoton(q, n) {
+  const u = `https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=${n}&lat=${BASE.lat}&lon=${BASE.lon}&bbox=-57.7,-33.8,-49.6,-27.0`;
+  const r = await fetch(u); if (!r.ok) throw new Error('geo'); const j = await r.json();
+  return (j.features || []).map(feat);
+}
+// reserva: Nominatim, só ao tocar em "Calcular rota" (não serve para sugestões enquanto digita)
+async function geoNominatim(q, n) {
+  const r = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&countrycodes=br&accept-language=pt-BR&limit=${n}&viewbox=-52.2,-29.2,-50.6,-30.3&q=${encodeURIComponent(q)}`);
+  if (!r.ok) throw new Error('geo'); const j = await r.json();
+  return j.map(x => { const a = x.address || {}, city = a.city || a.town || a.village || a.municipality || ''; const parts = String(x.display_name || '').split(', ');
+    return {lat: +x.lat, lon: +x.lon, city, title: parts[0] || 'Local', sub: parts.slice(1, 4).join(' · '), label: parts.slice(0, 4).join(' · ')}; });
+}
+async function geo(q, n, fallback) {
+  try { const r = await geoPhoton(q, n); if (r.length || !fallback) return r; } catch (e) { if (!fallback) throw e; }
+  return geoNominatim(q, n);
+}
+async function osrm(a, b) {
+  const r = await fetch(`https://router.project-osrm.org/route/v1/driving/${a.lon},${a.lat};${b.lon},${b.lat}?overview=false`);
+  if (!r.ok) throw new Error('rota'); const j = await r.json();
+  if (j.code !== 'Ok' || !j.routes || !j.routes[0]) throw new Error('rota');
+  return {km: Math.round(j.routes[0].distance / 100) / 10, min: Math.round(j.routes[0].duration / 60)};
+}
+function setupAC(inp, box, key) {
+  let tmr, seq = 0, list = [];
+  inp.addEventListener('input', e => {
+    if (!e.isTrusted) return;
+    sel[key] = null; clearTimeout(tmr);
+    const q = inp.value.trim(); if (q.length < 3) { box.classList.add('hide'); return; }
+    tmr = setTimeout(async () => {
+      const my = ++seq;
+      try { list = await geo(q, 5); } catch (err) { list = []; }
+      if (my !== seq) return;
+      box.innerHTML = list.map((f, i) => `<button type="button" data-i="${i}" role="option">${esc(f.title)}<small>${esc(f.sub)}</small></button>`).join('');
+      box.classList.toggle('hide', !list.length);
+    }, 450);
+  });
+  box.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; const f = list[+b.dataset.i];
+    sel[key] = f; inp.value = f.label; box.classList.add('hide');
+    if (sel.o && sel.d) route();
+  });
+  inp.addEventListener('blur', () => setTimeout(() => box.classList.add('hide'), 200));
+}
+setupAC($('c_orig'), $('sug_o'), 'o');
+setupAC($('c_dest'), $('sug_d'), 'd');
+let routing = false;
+async function route() {
+  if (routing) return;
+  const info = $('rtInfo');
+  if (!$('c_orig').value.trim() || !$('c_dest').value.trim()) { info.textContent = 'Preencha embarque e destino.'; return; }
+  routing = true; $('bRoute').disabled = true; info.textContent = 'Calculando rota…';
+  try {
+    for (const k of ['o', 'd']) if (!sel[k]) { const q = $(k === 'o' ? 'c_orig' : 'c_dest').value.trim(); const r = await geo(q, 1, true); if (!r.length) throw new Error('end-' + k); sel[k] = r[0]; }
+    const main = await osrm(sel.o, sel.d);
+    let tipo, desl = null;
+    if (isMN(sel.o) && isMN(sel.d)) tipo = 'cidade';
+    else if (isMN(sel.o)) tipo = 'viagem';
+    else { tipo = 'busca'; desl = await osrm(BASE, sel.o); }
+    $('t_' + tipo).checked = true;
+    $('c_km').value = main.km;
+    if (desl) $('c_desl').value = desl.km;
+    $('c_km').dispatchEvent(new Event('input', {bubbles: true}));
+    const gm = `https://www.google.com/maps/dir/?api=1&origin=${sel.o.lat},${sel.o.lon}&destination=${sel.d.lat},${sel.d.lon}&travelmode=driving`;
+    info.innerHTML = `<b>${esc(fmtN(main.km))} km</b> · cerca de ${esc(main.min)} min · ${esc(TIPO[tipo])}${desl ? ` · deslocamento de Montenegro <b>${esc(fmtN(desl.km))} km</b>` : ''}<br><a href="${gm}" target="_blank" rel="noopener">Conferir no Google Maps</a>. Pedágios: confira a rota e marque na lista abaixo.`;
+  } catch (err) {
+    const m = String(err && err.message);
+    info.textContent = m.startsWith('end-') ? `Não encontrei o ${m === 'end-o' ? 'embarque' : 'destino'}. Tente com rua e cidade, ou escolha uma sugestão.` : 'Não foi possível calcular a rota agora. Digite os km à mão.';
+  } finally { routing = false; $('bRoute').disabled = false; }
+}
+$('bRoute').addEventListener('click', route);
+function wazeHref(k) {
+  const f = sel[k], q = $(k === 'o' ? 'c_orig' : 'c_dest').value.trim();
+  if (f) return `https://waze.com/ul?ll=${f.lat},${f.lon}&navigate=yes`;
+  return q ? `https://waze.com/ul?q=${encodeURIComponent(q)}&navigate=yes` : 'https://waze.com/ul';
+}
+for (const [id, k] of [['wzO', 'o'], ['wzD', 'd']]) $(id).addEventListener('click', () => { $(id).href = wazeHref(k); });
+$('bSwap').addEventListener('click', () => { const a = $('c_orig').value; $('c_orig').value = $('c_dest').value; $('c_dest').value = a; [sel.o, sel.d] = [sel.d, sel.o]; if (sel.o && sel.d) route(); });
+
+// inicial
+$('c_quando').value = localDT(new Date());
+$('g_data').value = localD(new Date());
+setInterval(() => { if (!imedTouched) { syncAuto(); renderCalc(); } }, 60000);
+boot();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#v-calc input,#v-calc textarea,#v-calc select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
