@@ -97,6 +97,62 @@ nav button.on{color:var(--acc)}
 [hidden]{display:none!important}
 .clirow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.clirow button{margin:0;min-height:48px;padding:0 16px;white-space:nowrap}
 .novocli{margin-top:10px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#0f100d}.novocli.hide{display:none}
+
+/* ----- corridas ----- */
+.next{position:relative;background:linear-gradient(160deg,#1b2110,#10120d 60%);border:1px solid rgba(200,255,61,.45);border-radius:22px;padding:16px;margin:6px 0 12px;overflow:hidden}
+.next .lbl{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--acc);text-transform:uppercase}
+.next .when{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0 2px}
+.next .when b{font-family:Archivo,sans-serif;font-stretch:75%;font-weight:900;font-size:46px;line-height:1}
+.cd{font-weight:700;font-size:14px;border-radius:10px;padding:3px 10px;background:var(--acc);color:#0a0a0b}
+.cd.late{background:#ff6b57;color:#1a0500}.cd.soon{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+.next .who{font-size:18px;font-weight:700;margin-top:6px}
+.next .val{position:absolute;top:16px;right:16px;font-family:Archivo,sans-serif;font-stretch:75%;font-weight:900;font-size:30px;color:var(--acc)}
+.route2{margin:10px 0 4px;display:grid;gap:6px;font-size:15px}
+.route2 div{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;align-items:start}
+.route2 i{width:10px;height:10px;border-radius:50%;background:var(--acc);margin:7px 0 0 3px}
+.route2 div+div i{background:none;border:2px solid var(--acc)}
+.route2 span{overflow-wrap:anywhere}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.acts>*{text-align:center;line-height:1.2;min-height:58px;flex-direction:column;gap:3px;font-size:13px;padding:6px 4px;border-radius:14px}
+.acts svg{width:22px;height:22px}
+.today{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.today button{flex-direction:column;align-items:flex-start;gap:0;padding:10px 12px;border-radius:16px;background:var(--card);text-align:left;min-height:70px}
+.today small{font-size:12px;color:var(--mut);font-weight:600}
+.today b{font-family:Archivo,sans-serif;font-stretch:75%;font-weight:900;font-size:clamp(17px,5vw,22px);line-height:1.15;white-space:nowrap}
+.today em{font-style:normal;font-size:12px;color:var(--mut);font-weight:400}
+.today .red b{color:#ff8f7e}
+#rSearch{margin:8px 0 4px}
+.rsum{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mut);padding:6px 2px}
+.rsum b{color:var(--ink)}
+.dayh{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;gap:10px;background:var(--bg);padding:12px 2px 6px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.dayh.tod{color:var(--acc)}
+.ride{background:var(--card);border:1px solid var(--line);border-left:5px solid #555;border-radius:16px;margin:8px 0;overflow:hidden}
+.ride.ag{border-left-color:#ffd34d}.ride.rec{border-left-color:#ff6b57}.ride.ok{border-left-color:var(--acc)}.ride.late{border-left-color:#ff6b57}
+.ride.open{border-color:rgba(200,255,61,.35)}
+.rhead{width:100%;display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;background:none;border:0;border-radius:0;padding:12px 12px 12px 10px;font-weight:400}
+.rtime b{display:block;font-family:Archivo,sans-serif;font-stretch:75%;font-weight:900;font-size:24px;line-height:1}
+.rtime small,.rmain small,.rval small{display:block;font-size:12px;color:var(--mut);margin-top:3px}
+.rmain b{display:block;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rmain small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rval{text-align:right;font-family:Archivo,sans-serif;font-stretch:75%;font-weight:900;font-size:22px;white-space:nowrap}
+.rval small{font-family:Sora,sans-serif;font-weight:700;font-size:11px;letter-spacing:.03em}
+.ride.ag .rval small{color:#ffd34d}.ride.rec .rval small,.ride.late .rval small{color:#ff8f7e}.ride.ok .rval small{color:var(--acc)}
+.rbody{padding:0 12px 14px;border-top:1px solid var(--line)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+.facts div{background:#0f100d;border-radius:12px;padding:8px 10px;font-size:13px;color:var(--mut)}
+.facts b{display:block;color:var(--ink);font-size:15px}
+.obs{font-size:14px;background:#0f100d;border-radius:12px;padding:8px 10px;margin-top:8px;white-space:pre-wrap}
+.paybox{margin-top:12px;padding:12px;border-radius:14px;background:#1a1f10;border:1px solid rgba(200,255,61,.3)}
+.paybox p{margin:0 0 8px;font-weight:700;font-size:15px}
+.paybox .btns{margin-top:0}.paybox .btns>*{flex:1 1 30%}
+.mini{display:flex;gap:8px;margin-top:10px}.mini>*{flex:1;min-height:42px;font-size:14px}
+.editf .row{margin-top:4px}
+.kpi.tap,.kpi.tap *{cursor:pointer}.kpi.tap{position:relative}.kpi.tap::after{content:"›";position:absolute;right:12px;top:10px;color:var(--mut);font-size:20px}
+.bars div{cursor:pointer}.bars div.sel{background:#fff}
+#barTip{font-size:14px;color:var(--acc);min-height:20px;margin-top:6px;font-weight:700}
+.agi{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 2px;font-weight:400;font-size:14px;min-height:48px}
+.agi:last-child{border:0}.agi b{color:var(--acc)}
 </style>
 </head>
 <body>
@@ -168,8 +224,11 @@ nav button.on{color:var(--acc)}
   <!-- CORRIDAS -->
   <section class="view" id="v-rides">
     <h2>Corridas</h2>
-    <div class="chips" id="rFilter"></div>
-    <div class="card" id="rSum"></div>
+    <div id="rNext"></div>
+    <div class="today" id="rToday"></div>
+    <div class="chips" id="rFilter" role="tablist" aria-label="Filtrar corridas"></div>
+    <input id="rSearch" type="search" placeholder="Buscar cliente ou endereço" aria-label="Buscar corrida">
+    <div class="rsum" id="rSum"></div>
     <div id="rList"></div>
   </section>
 
@@ -197,7 +256,7 @@ nav button.on{color:var(--acc)}
     <h2>Resumo</h2>
     <div class="chips" id="sFilter"></div>
     <div class="kpis" id="kpis"></div>
-    <div class="card"><h3 style="margin-top:0" id="barsTitle">Faturamento por dia</h3><div class="bars" id="bars"></div><div class="axis" id="axis"></div></div>
+    <div class="card"><h3 style="margin-top:0" id="barsTitle">Faturamento por dia</h3><div class="bars" id="bars"></div><div class="axis" id="axis"></div><div id="barTip" aria-live="polite"></div></div>
     <div class="card"><h3 style="margin-top:0">Melhores clientes</h3><div id="top"></div></div>
     <div class="card"><h3 style="margin-top:0">Próximas agendadas</h3><div id="agenda"></div></div>
     <div class="card">
@@ -425,8 +484,8 @@ function renderCliSelect() {
 }
 
 // ---------- corridas ----------
-const FR = [['hoje', 'Hoje'], ['semana', 'Semana'], ['mes', 'Mês'], ['agendadas', 'Agendadas'], ['receber', 'A receber'], ['todas', 'Todas']];
-let rf = 'hoje';
+const FR = [['proximas', 'Próximas'], ['receber', 'A receber'], ['hoje', 'Hoje'], ['semana', 'Semana'], ['mes', 'Mês'], ['todas', 'Todas']];
+let rf = 'proximas';
 function range(k) {
   const n = new Date(), s = new Date(n.getFullYear(), n.getMonth(), n.getDate());
   if (k === 'hoje') return [s, new Date(+s + 864e5)];
@@ -439,34 +498,137 @@ function range(k) {
 const rides = () => Object.entries(S.corridas).map(([id, r]) => ({id, ...r}));
 function filtRides(k) {
   let l = rides();
-  if (k === 'agendadas') l = l.filter(r => r.status === 'agendada').sort((a, b) => a.ts - b.ts);
+  if (k === 'proximas' || k === 'agendadas') l = l.filter(r => r.status === 'agendada').sort((a, b) => a.ts - b.ts);
   else if (k === 'receber') l = l.filter(r => r.status === 'concluida' && !r.pago);
   else { const [a, b] = range(k); l = l.filter(r => r.ts >= +a && r.ts < +b); }
-  if (k !== 'agendadas') l.sort((a, b) => b.ts - a.ts);
+  if (k !== 'proximas' && k !== 'agendadas') l.sort((a, b) => b.ts - a.ts);
   return l;
 }
-let confirmDel = null;
-function renderRides() {
-  $('rFilter').innerHTML = FR.map(([k, l]) => `<button data-f="${k}" class="${k === rf ? 'on' : ''}">${l}</button>`).join('');
-  const l = filtRides(rf), tot = l.reduce((s, r) => s + (r.total || 0), 0), km = l.reduce((s, r) => s + (r.km || 0) + (r.desl || 0), 0);
-  $('rSum').innerHTML = `<div class="item" style="margin:0;border:0;padding:0;background:none"><div class="h"><span>${l.length} corrida${l.length === 1 ? '' : 's'} · ${esc(fmtN(km))} km</span><span class="v">${esc(brl(tot))}</span></div></div>`;
-  $('rList').innerHTML = l.length ? l.map(r => {
-    const c = S.clientes[r.cli];
-    const st = r.status === 'agendada' ? '<span class="tag yel">Agendada</span>' : '<span class="tag acc">Concluída</span>';
-    const pg = r.status === 'concluida' ? (r.pago ? `<span class="tag">Pago · ${esc(r.pag || '')}</span>` : '<span class="tag red">A receber</span>') : '';
-    return `<div class="item" data-id="${esc(r.id)}">
-      <div class="h"><div><b>${esc(c ? c.nome : 'Sem cliente')}</b><div class="s">${esc(fmtDT(r.ts))}</div></div><span class="v">${esc(brl(r.total))}</span></div>
-      ${(r.orig || r.dest) ? `<div class="s">${esc((r.orig || '—') + ' → ' + (r.dest || '—'))}</div>` : ''}
-      <div class="s">${esc(TIPO[r.tipo] || '')} · ${esc(fmtN(r.km))} km${r.desl ? ' + ' + esc(fmtN(r.desl)) + ' km desloc.' : ''} · B${esc(r.band)}${r.imed ? ' · imediata' : ''}</div>
-      ${r.obs ? `<div class="s">${esc(r.obs)}</div>` : ''}
-      <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">${st} ${pg}</div>
-      <div class="btns">
-        ${r.status === 'agendada' ? '<button data-a="done">Concluir</button>' : ''}
-        ${r.status === 'concluida' && !r.pago ? '<button data-a="pay">Marcar pago</button>' : ''}
+let confirmDel = null, openId = null, editId = null, payId = null;
+const IC = {
+  waze: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  wa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.5 2 2.5 4 4.5 4.5l1.2-1.2 2 .8-.4 1.8c-3.6.3-7.9-4-7.6-7.6l1.8-.4.8 2z"/></svg>',
+  tel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+  ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+};
+const hm = ts => new Date(ts).toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'});
+const short = t => String(t || '').split(' · ')[0].split(',').slice(0, 2).join(',').trim();
+const first = n => String(n || '').trim().split(/\s+/)[0];
+function rel(ts) {
+  const m = Math.round((ts - Date.now()) / 6e4);
+  if (m < -15) { const a = -m; return {t: 'atrasada ' + (a < 60 ? a + ' min' : Math.floor(a / 60) + 'h' + String(a % 60).padStart(2, '0')), c: 'late'}; }
+  if (m <= 15) return {t: 'agora', c: 'soon'};
+  if (m < 60) return {t: 'em ' + m + ' min', c: m <= 45 ? 'soon' : ''};
+  if (m < 24 * 60) return {t: 'em ' + Math.floor(m / 60) + 'h' + (m % 60 ? String(m % 60).padStart(2, '0') : ''), c: ''};
+  const d = Math.round(m / 1440); return {t: 'em ' + d + ' dia' + (d > 1 ? 's' : ''), c: ''};
+}
+function dayLabel(ts) {
+  const d = new Date(ts), t = new Date(), k = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()) / 864e5;
+  const diff = Math.round(k(d) - k(t));
+  if (diff === 0) return 'Hoje'; if (diff === 1) return 'Amanhã'; if (diff === -1) return 'Ontem';
+  return d.toLocaleDateString('pt-BR', {weekday: 'long', day: '2-digit', month: '2-digit'});
+}
+const wazeUrl = (txt, lat, lon) => lat != null && lon != null ? `https://waze.com/ul?ll=${lat},${lon}&navigate=yes` : `https://waze.com/ul?q=${encodeURIComponent(txt || '')}&navigate=yes`;
+function waMsg(r, kind) {
+  const c = S.clientes[r.cli], w = c && waNum(c.tel); if (!w) return '';
+  const n = first(c.nome), o = short(r.orig);
+  const t = kind === 'caminho' ? `Olá, ${n}! Aqui é o Brian. Já estou a caminho${o ? ' de ' + o : ''} para a sua corrida das ${hm(r.ts)}.`
+    : kind === 'cheguei' ? `Olá, ${n}! Cheguei${o ? ' em ' + o : ''}. Estou no BYD Yuan Pro preto, te aguardando.`
+    : `Olá, ${n}! Aqui é o Brian. Passando para confirmar sua corrida ${dayLabel(r.ts).toLowerCase()} às ${hm(r.ts)}${o ? ', saindo de ' + o : ''}. Tudo certo?`;
+  return `https://wa.me/${w}?text=${encodeURIComponent(t)}`;
+}
+function stOf(r) {
+  if (r.status === 'agendada') return r.ts < Date.now() - 15 * 6e4 ? ['late', 'Atrasada'] : ['ag', 'Agendada'];
+  return r.pago ? ['ok', 'Pago' + (r.pag ? ' · ' + r.pag : '')] : ['rec', 'A receber'];
+}
+function payChips(label) {
+  return `<div class="paybox"><p>${label}</p><div class="btns"><button class="pri" data-a="pg" data-p="Pix">Pix</button><button class="pri" data-a="pg" data-p="Dinheiro">Dinheiro</button><button class="pri" data-a="pg" data-p="Cartão">Cartão</button><button data-a="pg" data-p="">Receber depois</button><button data-a="pgno">Cancelar</button></div></div>`;
+}
+function rideCard(r) {
+  const c = S.clientes[r.cli], [cls, stt] = stOf(r), open = openId === r.id, w = c && waNum(c.tel);
+  const sub = r.status === 'agendada' ? rel(r.ts).t : '';
+  let body = '';
+  if (open) {
+    const kmT = fmtN(r.km) + ' km' + (r.desl ? ' + ' + fmtN(r.desl) + ' desloc.' : '');
+    body = `<div class="rbody">
+      <div class="route2"><div><i></i><span>${esc(r.orig || 'Embarque não informado')}</span></div><div><i></i><span>${esc(r.dest || 'Destino não informado')}</span></div></div>
+      <div class="facts"><div>Data<b>${esc(fmtDT(r.ts))}</b></div><div>Distância<b>${esc(kmT)}</b></div><div>Tipo<b>${esc(TIPO[r.tipo] || '—')} · B${esc(r.band || '')}</b></div><div>${r.ped ? 'Pedágios' : 'Situação'}<b>${r.ped ? esc(brl(r.ped)) : esc(stt)}</b></div></div>
+      ${r.obs ? `<div class="obs">${esc(r.obs)}</div>` : ''}
+      <div class="acts">
+        <a class="btn" href="${esc(wazeUrl(r.status === 'agendada' ? r.orig : r.dest, r.status === 'agendada' ? r.oLat : r.dLat, r.status === 'agendada' ? r.oLon : r.dLon))}" target="_blank" rel="noopener">${IC.waze}${r.status === 'agendada' ? 'Waze embarque' : 'Waze destino'}</a>
+        ${w ? `<a class="btn" href="${esc(waMsg(r, r.status === 'agendada' ? 'confirmar' : ''))}" target="_blank" rel="noopener">${IC.wa}WhatsApp</a><a class="btn" href="tel:+${esc(w)}">${IC.tel}Ligar</a>` : `<a class="btn" href="${esc(wazeUrl(r.dest, r.dLat, r.dLon))}" target="_blank" rel="noopener">${IC.waze}Waze destino</a><button data-a="edit">${IC.ok}Editar</button>`}
+      </div>
+      ${payId === r.id ? payChips(r.status === 'agendada' ? 'Corrida concluída! Como recebeu?' : 'Como recebeu?')
+        : r.status === 'agendada' ? '<div class="btns"><button class="pri" data-a="done">✓ Concluir corrida</button></div>'
+        : !r.pago ? '<div class="btns"><button class="pri" data-a="pay">Marcar como recebido</button></div>' : ''}
+      ${editId === r.id ? `<div class="editf card" style="margin:12px 0 0;padding:12px">
+        <div class="row"><div><label for="e_dt">Data e hora</label><input id="e_dt" type="datetime-local" value="${esc(localDT(new Date(r.ts)))}"></div><div><label for="e_val">Valor</label><input id="e_val" type="number" inputmode="decimal" step="0.01" value="${esc((r.total || 0).toFixed(2))}"></div></div>
+        <label for="e_obs">Observação</label><input id="e_obs" value="${esc(r.obs || '')}">
+        <div class="btns"><button class="pri" data-a="esave">Salvar</button><button data-a="eno">Cancelar</button></div></div>` : ''}
+      <div class="mini">
+        ${editId === r.id ? '' : '<button data-a="edit">Editar</button>'}
+        ${r.status === 'concluida' ? '<button data-a="reopen">Voltar p/ agendada</button>' : ''}
+        ${r.pago ? '<button data-a="unpay">Desfazer pagamento</button>' : ''}
         ${confirmDel === r.id ? '<button class="dang" data-a="delok">Confirmar exclusão</button><button data-a="delno">Manter</button>' : '<button class="dang" data-a="del">Excluir</button>'}
       </div></div>`;
-  }).join('') : '<div class="empty">Nenhuma corrida aqui ainda. Calcule uma corrida e toque em “Registrar corrida”.</div>';
+  }
+  return `<article class="ride ${cls}${open ? ' open' : ''}" data-id="${esc(r.id)}">
+    <button class="rhead" data-a="tog" aria-expanded="${open}">
+      <span class="rtime"><b>${esc(hm(r.ts))}</b><small>${esc(sub || new Date(r.ts).toLocaleDateString('pt-BR', {day: '2-digit', month: '2-digit'}))}</small></span>
+      <span class="rmain"><b>${esc(c ? c.nome : 'Sem cliente')}</b><small>${esc([short(r.orig), short(r.dest)].filter(Boolean).join(' → ') || TIPO[r.tipo] || '')}</small></span>
+      <span class="rval">${esc(brl(r.total))}<small>${esc(stt)}</small></span>
+    </button>${body}</article>`;
 }
+function renderNext() {
+  const now = Date.now(), nx = rides().filter(r => r.status === 'agendada' && r.ts > now - 3 * 36e5).sort((a, b) => a.ts - b.ts)[0];
+  if (!nx) { $('rNext').innerHTML = ''; return; }
+  const c = S.clientes[nx.cli], w = c && waNum(c.tel), rl = rel(nx.ts);
+  $('rNext').innerHTML = `<div class="next" data-id="${esc(nx.id)}">
+    <div class="lbl">Próxima corrida</div>
+    <span class="val">${esc(brl(nx.total))}</span>
+    <div class="when"><b>${esc(hm(nx.ts))}</b><span class="cd ${rl.c}">${esc(rl.t)}</span></div>
+    <div class="note">${esc(dayLabel(nx.ts))}</div>
+    <div class="who">${esc(c ? c.nome : 'Sem cliente')}</div>
+    <div class="route2"><div><i></i><span>${esc(nx.orig || 'Embarque não informado')}</span></div><div><i></i><span>${esc(nx.dest || 'Destino não informado')}</span></div></div>
+    ${nx.obs ? `<div class="obs">${esc(nx.obs)}</div>` : ''}
+    <div class="acts">
+      <a class="btn pri" href="${esc(wazeUrl(nx.orig, nx.oLat, nx.oLon))}" target="_blank" rel="noopener">${IC.waze}Ir ao embarque</a>
+      ${w ? `<a class="btn" href="${esc(waMsg(nx, rl.c === 'soon' || rl.c === 'late' ? 'caminho' : 'confirmar'))}" target="_blank" rel="noopener">${IC.wa}${rl.c === 'soon' || rl.c === 'late' ? 'A caminho' : 'Confirmar'}</a>
+      <a class="btn" href="${esc(waMsg(nx, 'cheguei'))}" target="_blank" rel="noopener">${IC.ok}Cheguei</a>`
+      : `<a class="btn" href="${esc(wazeUrl(nx.dest, nx.dLat, nx.dLon))}" target="_blank" rel="noopener">${IC.waze}Destino</a><button data-a="nextopen">${IC.ok}Detalhes</button>`}
+    </div>
+    ${payId === nx.id && openId !== nx.id ? payChips('Corrida concluída! Como recebeu?') : `<div class="btns"><button data-a="done">✓ Concluir corrida</button></div>`}
+  </div>`;
+}
+function renderRides() {
+  renderNext();
+  const all = rides(), [h0, h1] = range('hoje'), now = Date.now();
+  const hoje = all.filter(r => r.ts >= +h0 && r.ts < +h1), feito = hoje.filter(r => r.status === 'concluida');
+  const rest = hoje.filter(r => r.status === 'agendada'), rec = all.filter(r => r.status === 'concluida' && !r.pago);
+  const sum = l => l.reduce((s, r) => s + (r.total || 0), 0);
+  $('rToday').innerHTML = `<button data-f="hoje"><small>Feito hoje</small><b>${esc(brl(sum(feito)))}</b><em>${feito.length} corrida${feito.length === 1 ? '' : 's'}</em></button>
+    <button data-f="proximas"><small>Falta hoje</small><b>${rest.length}</b><em>${esc(brl(sum(rest)))}</em></button>
+    <button data-f="receber" class="${rec.length ? 'red' : ''}"><small>A receber</small><b>${esc(brl(sum(rec)))}</b><em>${rec.length} corrida${rec.length === 1 ? '' : 's'}</em></button>`;
+  $('rFilter').innerHTML = FR.map(([k, l]) => `<button data-f="${k}" role="tab" aria-selected="${k === rf}" class="${k === rf ? 'on' : ''}">${l}${k === 'receber' && rec.length ? ' · ' + rec.length : ''}</button>`).join('');
+  const q = $('rSearch').value.trim().toLowerCase();
+  let l = filtRides(rf);
+  if (q) l = l.filter(r => [S.clientes[r.cli] && S.clientes[r.cli].nome, r.orig, r.dest, r.obs].join(' ').toLowerCase().includes(q));
+  const km = l.reduce((s, r) => s + (r.km || 0) + (r.desl || 0), 0);
+  $('rSum').innerHTML = l.length ? `<span>${l.length} corrida${l.length === 1 ? '' : 's'} · ${esc(fmtN(km))} km</span><b>${esc(brl(sum(l)))}</b>` : '';
+  if (!l.length) {
+    const msg = {proximas: 'Nenhuma corrida agendada. Registre uma na aba Calcular com a situação “Agendada”.', receber: 'Tudo recebido. Nenhuma corrida pendente de pagamento.'}[rf] || (q ? 'Nada encontrado.' : 'Nenhuma corrida neste período.');
+    $('rList').innerHTML = `<div class="empty">${esc(msg)}</div>`; return;
+  }
+  let html = '', cur = '';
+  const groups = {}; l.forEach(r => { const k = new Date(r.ts).toDateString(); (groups[k] = groups[k] || []).push(r); });
+  l.forEach(r => {
+    const k = new Date(r.ts).toDateString();
+    if (k !== cur) { cur = k; const g = groups[k]; const lb = dayLabel(r.ts); html += `<div class="dayh ${lb === 'Hoje' ? 'tod' : ''}"><span>${esc(lb)}</span><span>${g.length} · ${esc(brl(sum(g)))}</span></div>`; }
+    html += rideCard(r);
+  });
+  $('rList').innerHTML = html;
+}
+setInterval(() => { if ($('v-rides').classList.contains('on') && !editId && document.activeElement.tagName !== 'INPUT') renderRides(); }, 30000);
 
 // ---------- clientes ----------
 function cliStats(id) {
@@ -506,13 +668,16 @@ function renderSum() {
   const gl = Object.entries(S.gastos).map(([id, g]) => ({id, ...g})).filter(g => g.ts >= +a && g.ts < +b).sort((x, y) => y.ts - x.ts);
   const gas = gl.reduce((s, g) => s + (g.valor || 0), 0);
   const K = [['Faturamento', brl(fat), 'main'], ['Lucro (fat. − gastos)', brl(fat - gas)], ['Corridas', l.length], ['Km rodados', fmtN(km)], ['Ticket médio', brl(l.length ? fat / l.length : 0)], ['Ganho por km', brl(km ? fat / km : 0)], ['A receber', brl(rec)], ['Gastos', brl(gas)], ['Agendadas', rides().filter(r => r.status === 'agendada').length]];
-  $('kpis').innerHTML = K.map(([k, n, c]) => `<div class="kpi ${c || ''}"><div class="k">${k}</div><div class="n">${esc(n)}</div></div>`).join('');
+  const GO = {'A receber': 'receber', 'Agendadas': 'proximas', 'Corridas': sf === 'hoje' || sf === 'semana' || sf === 'mes' ? sf : 'todas'};
+  $('kpis').innerHTML = K.map(([k, n, c]) => GO[k] ? `<button class="kpi tap ${c || ''}" data-go="${GO[k]}" style="display:block;text-align:left;font:inherit;color:inherit;min-height:0"><div class="k">${k}</div><div class="n">${esc(n)}</div></button>` : `<div class="kpi ${c || ''}"><div class="k">${k}</div><div class="n">${esc(n)}</div></div>`).join('');
   // barras: por dia (período curto) ou por mês (ano)
   let buckets = [], labels = [];
   if (sf === 'ano') { for (let m = 0; m < 12; m++) buckets.push(0); l.forEach(r => buckets[new Date(r.ts).getMonth()] += r.total || 0); labels = ['jan', 'jun', 'dez']; $('barsTitle').textContent = 'Faturamento por mês'; }
   else { const days = Math.round((b - a) / 864e5); for (let i = 0; i < days; i++) buckets.push(0); l.forEach(r => { const i = Math.floor((r.ts - a) / 864e5); if (i >= 0 && i < days) buckets[i] += r.total || 0; }); labels = [fmtD(+a).slice(0, 5), fmtD(+b - 864e5).slice(0, 5)]; $('barsTitle').textContent = 'Faturamento por dia'; }
   const mx = Math.max(...buckets, 1);
-  $('bars').innerHTML = buckets.map(v => `<div class="${v ? '' : 'z'}" style="height:${(v / mx * 100).toFixed(1)}%" title="${esc(brl(v))}"></div>`).join('');
+  const lab = i => sf === 'ano' ? new Date(a.getFullYear(), i, 1).toLocaleDateString('pt-BR', {month: 'long'}) : new Date(+a + i * 864e5 + 36e5).toLocaleDateString('pt-BR', {weekday: 'short', day: '2-digit', month: '2-digit'});
+  $('bars').innerHTML = buckets.map((v, i) => `<div class="${v ? '' : 'z'}" role="button" tabindex="0" aria-label="${esc(lab(i) + ': ' + brl(v))}" data-tip="${esc(lab(i) + ': ' + brl(v))}" style="height:${(v / mx * 100).toFixed(1)}%"></div>`).join('');
+  $('barTip').textContent = 'Toque numa barra para ver o valor';
   $('axis').innerHTML = labels.map(x => `<span>${esc(x)}</span>`).join('');
   // top clientes
   const by = {}; l.forEach(r => { const k = r.cli || ''; by[k] = (by[k] || 0) + (r.total || 0); });
@@ -520,7 +685,7 @@ function renderSum() {
   $('top').innerHTML = top.length ? top.map(([id, v]) => `<div class="hb"><span>${esc(S.clientes[id] ? S.clientes[id].nome : 'Sem cliente')}</span><span class="t"><i style="width:${(v / tm * 100).toFixed(0)}%"></i></span><b>${esc(brl(v))}</b></div>`).join('') : '<div class="empty">Sem corridas concluídas no período.</div>';
   // agenda
   const ag = rides().filter(r => r.status === 'agendada').sort((x, y) => x.ts - y.ts).slice(0, 6);
-  $('agenda').innerHTML = ag.length ? ag.map(r => `<div class="hb" style="grid-template-columns:minmax(0,1fr) auto"><span>${esc(fmtDT(r.ts))} · ${esc(S.clientes[r.cli] ? S.clientes[r.cli].nome : (r.dest || 'Corrida'))}</span><b>${esc(brl(r.total))}</b></div>`).join('') : '<div class="empty">Nenhuma corrida agendada.</div>';
+  $('agenda').innerHTML = ag.length ? ag.map(r => `<button class="agi" data-id="${esc(r.id)}"><span>${esc(fmtDT(r.ts))} · ${esc(S.clientes[r.cli] ? S.clientes[r.cli].nome : (r.dest || 'Corrida'))}<small class="note" style="display:block">${esc(rel(r.ts).t)}</small></span><b>${esc(brl(r.total))}</b></button>`).join('') : '<div class="empty">Nenhuma corrida agendada.</div>';
   // gastos
   $('gList').innerHTML = gl.length ? gl.map(g => `<div class="hb" style="grid-template-columns:minmax(0,1fr) auto auto" data-id="${esc(g.id)}"><span>${esc(fmtD(g.ts))} · ${esc(g.cat)}${g.obs ? ' · ' + esc(g.obs) : ''}</span><b>${esc(brl(g.valor))}</b><button class="dang" data-a="gdel" style="min-height:36px;padding:4px 10px" aria-label="Excluir gasto">×</button></div>`).join('') : '<div class="empty">Nenhum gasto no período.</div>';
 }
@@ -700,19 +865,37 @@ $('bSave').addEventListener('click', async () => {
   const r = calc(); if (!r.km) { toast('Informe os km da corrida'); $('c_km').focus(); return; }
   const o = {ts: +r.when, tipo: r.tipo, km: r.km, desl: r.tipo === 'busca' ? r.desl : 0, extra: r.extra, ped: r.ped, pedCli: r.pedCli, band: r.band, imed: r.imed, total: r.total,
     cli: $('c_cli').value, orig: $('c_orig').value.trim(), dest: $('c_dest').value.trim(), status: $('c_status').value, pag: $('c_pag').value, pago: $('c_pago').checked, obs: $('c_obs').value.trim(), criado: Date.now()};
+  if (sel.o) { o.oLat = sel.o.lat; o.oLon = sel.o.lon; } if (sel.d) { o.dLat = sel.d.lat; o.dLon = sel.d.lon; }
   await put('corridas', null, o); toast('Corrida registrada');
   ['c_km', 'c_desl', 'c_extra', 'c_ped', 'c_orig', 'c_dest', 'c_obs'].forEach(i => $(i).value = ''); $('c_pago').checked = false; window.pedReset(); $('pedBox').open = false; sel.o = sel.d = null; $('rtInfo').textContent = 'Digite os endereços e escolha uma sugestão.'; $('c_quando').value = localDT(new Date()); imedTouched = ferTouched = false; $('quoteBox').classList.add('hide'); syncAuto(); renderCalc();
 });
-$('rFilter').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { rf = b.dataset.f; confirmDel = null; renderRides(); } });
-$('rList').addEventListener('click', async e => {
-  const b = e.target.closest('button'); if (!b) return; const id = b.closest('.item').dataset.id, r = S.corridas[id]; if (!r) return;
+function setRF(f) { rf = f; confirmDel = null; openId = editId = payId = null; renderRides(); }
+$('rFilter').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setRF(b.dataset.f); });
+$('rToday').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setRF(b.dataset.f); });
+$('rSearch').addEventListener('input', renderRides);
+async function rideAction(e) {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const host = b.closest('[data-id]'), id = host && host.dataset.id, r = id && S.corridas[id]; if (!r) return;
   const a = b.dataset.a;
-  if (a === 'done') await put('corridas', id, {...r, status: 'concluida'});
-  else if (a === 'pay') await put('corridas', id, {...r, pago: true});
-  else if (a === 'del') { confirmDel = id; renderRides(); }
-  else if (a === 'delno') { confirmDel = null; renderRides(); }
-  else if (a === 'delok') { confirmDel = null; await del('corridas', id); toast('Corrida excluída'); }
-});
+  if (a === 'tog') { openId = openId === id ? null : id; editId = payId = confirmDel = null; renderRides(); return; }
+  if (a === 'nextopen') { rf = 'proximas'; openId = id; renderRides(); const el = document.querySelector(`#rList [data-id="${CSS.escape(id)}"]`); if (el) el.scrollIntoView({block: 'start', behavior: 'smooth'}); return; }
+  if (a === 'done' || a === 'pay') { payId = id; renderRides(); return; }
+  if (a === 'pgno') { payId = null; renderRides(); return; }
+  if (a === 'pg') { const p = b.dataset.p; payId = null; await put('corridas', id, {...r, status: 'concluida', pago: !!p, pag: p || r.pag || ''}); toast(p ? `Recebido no ${p}: ${brl(r.total)}` : 'Concluída · fica em “A receber”'); return; }
+  if (a === 'unpay') { await put('corridas', id, {...r, pago: false}); return; }
+  if (a === 'reopen') { await put('corridas', id, {...r, status: 'agendada', pago: false}); return; }
+  if (a === 'edit') { editId = id; openId = id; renderRides(); const f = $('e_dt'); if (f) f.focus(); return; }
+  if (a === 'eno') { editId = null; renderRides(); return; }
+  if (a === 'esave') {
+    const dt = $('e_dt').value, v = num($('e_val').value);
+    editId = null; await put('corridas', id, {...r, ts: dt ? +new Date(dt) : r.ts, total: v || r.total, obs: $('e_obs').value.trim()}); toast('Corrida atualizada'); return;
+  }
+  if (a === 'del') { confirmDel = id; renderRides(); return; }
+  if (a === 'delno') { confirmDel = null; renderRides(); return; }
+  if (a === 'delok') { confirmDel = null; openId = null; await del('corridas', id); toast('Corrida excluída'); }
+}
+$('rList').addEventListener('click', rideAction);
+$('rNext').addEventListener('click', rideAction);
 $('cSearch').addEventListener('input', renderCli);
 $('bCli').addEventListener('click', async () => {
   const nome = $('f_nome').value.trim(); if (!nome) { toast('Informe o nome'); $('f_nome').focus(); return; }
@@ -730,6 +913,11 @@ $('cList').addEventListener('click', async e => {
   else if (a === 'delok') { cliDel = null; await del('clientes', id); toast('Cliente excluído'); }
 });
 $('sFilter').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { sf = b.dataset.f; renderSum(); } });
+const goRides = (f, id) => { rf = f; openId = id || null; editId = payId = confirmDel = null; document.querySelector('nav button[data-v=rides]').click(); renderRides(); };
+$('kpis').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) goRides(b.dataset.go); });
+$('agenda').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) goRides('proximas', b.dataset.id); });
+const barPick = e => { const d = e.target.closest('#bars > div'); if (!d) return; document.querySelectorAll('#bars > div').forEach(x => x.classList.toggle('sel', x === d)); $('barTip').textContent = d.dataset.tip; };
+$('bars').addEventListener('click', barPick); $('bars').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); barPick(e); } });
 $('bGasto').addEventListener('click', async () => {
   const v = num($('g_val').value); if (!v) { toast('Informe o valor'); $('g_val').focus(); return; }
   const d = $('g_data').value ? new Date($('g_data').value + 'T12:00') : new Date();
