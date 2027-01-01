@@ -629,6 +629,7 @@ function setupAC(inp, box, key) {
 }
 setupAC($('c_orig'), $('sug_o'), 'o');
 setupAC($('c_dest'), $('sug_d'), 'd');
+const retry = async fn => { try { return await fn(); } catch (e) { await new Promise(r => setTimeout(r, 1300)); return fn(); } };
 let routing = false;
 async function route() {
   if (routing) return;
@@ -636,15 +637,15 @@ async function route() {
   if (!$('c_orig').value.trim() || !$('c_dest').value.trim()) { info.textContent = 'Preencha embarque e destino.'; return; }
   routing = true; $('bRoute').disabled = true; info.textContent = 'Calculando rota…';
   try {
-    for (const k of ['o', 'd']) if (!sel[k]) { const q = $(k === 'o' ? 'c_orig' : 'c_dest').value.trim(); const r = await geo(q, 1, true); if (!r.length) throw new Error('end-' + k); sel[k] = r[0]; }
-    const main = await osrm(sel.o, sel.d);
+    for (const k of ['o', 'd']) if (!sel[k]) { const q = $(k === 'o' ? 'c_orig' : 'c_dest').value.trim(); const r = await retry(() => geo(q, 1, true)); if (!r.length) throw new Error('end-' + k); sel[k] = r[0]; }
+    const main = await retry(() => osrm(sel.o, sel.d));
     let tipo, desl = null;
     if (isMN(sel.o) && isMN(sel.d)) tipo = 'cidade';
     else if (isMN(sel.o)) tipo = 'viagem';
-    else { tipo = 'busca'; desl = await osrm(BASE, sel.o); }
+    else { tipo = 'busca'; desl = await retry(() => osrm(BASE, sel.o)); }
     $('t_' + tipo).checked = true;
     $('c_km').value = main.km;
-    if (desl) $('c_desl').value = desl.km;
+    $('c_desl').value = desl ? desl.km : '';
     $('c_km').dispatchEvent(new Event('input', {bubbles: true}));
     const gm = `https://www.google.com/maps/dir/?api=1&origin=${sel.o.lat},${sel.o.lon}&destination=${sel.d.lat},${sel.d.lon}&travelmode=driving`;
     info.innerHTML = `<b>${esc(fmtN(main.km))} km</b> · cerca de ${esc(main.min)} min · ${esc(TIPO[tipo])}${desl ? ` · deslocamento de Montenegro <b>${esc(fmtN(desl.km))} km</b>` : ''}<br><a href="${gm}" target="_blank" rel="noopener">Conferir no Google Maps</a>. Pedágios: confira a rota e marque na lista abaixo.`;
