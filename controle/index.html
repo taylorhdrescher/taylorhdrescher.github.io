@@ -366,14 +366,30 @@ function renderCalc() {
   const a = $('bWa'); a.classList.toggle('hide', !w);
   if (w) a.href = 'https://wa.me/' + w + '?text=' + encodeURIComponent(quoteText(r));
 }
+function place(k) {
+  const f = typeof sel !== 'undefined' && sel[k], v = $(k === 'o' ? 'c_orig' : 'c_dest').value.trim();
+  if (f) return f.city && !f.title.includes(f.city) ? `${f.title}, ${f.city}` : f.title;
+  return v.split(' · ')[0];
+}
 function quoteText(r) {
-  const o = $('c_orig').value.trim(), d = $('c_dest').value.trim();
-  return ['*Orçamento · Brian Drescher · Transporte Executivo*',
-    (o || d) ? `${o || '—'} → ${d || '—'}` : '',
-    `${fmtDT(r.when)} · Bandeira ${r.band}`,
-    ...r.lines.map(([l, v]) => `${l}: ${brl(v)}`),
-    `*Total: ${brl(r.total)}*`,
-    'Preço fechado, sem tarifa dinâmica. BYD 100% elétrico.'].filter(Boolean).join('\n');
+  const o = place('o'), d = place('d'), cli = S.clientes[$('c_cli').value];
+  const nome = cli && cli.nome ? cli.nome.trim().split(/\s+/)[0] : '';
+  const w = r.when, dia = w.toLocaleDateString('pt-BR', {weekday: 'long', day: '2-digit', month: '2-digit'});
+  const hora = w.toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'});
+  return [nome ? `Olá, ${nome}! Tudo bem?` : 'Olá! Tudo bem?',
+    'Segue o seu orçamento:',
+    '',
+    (o || d) ? `📍 ${o || 'Embarque'} → ${d || 'Destino'}` : '',
+    `🗓️ ${dia.charAt(0).toUpperCase() + dia.slice(1)}, às ${hora}`,
+    '',
+    `*Valor fechado: ${brl(r.total)}*`,
+    '',
+    '✔️ Sem tarifa dinâmica: o preço não muda',
+    '✔️ Carro 100% elétrico, silencioso e climatizado',
+    '✔️ Motorista executivo, pontual e discreto',
+    '',
+    'Posso confirmar o seu horário?',
+    'Brian Drescher · Transporte Executivo'].filter((x, i, a) => x !== '' || a[i - 1] !== '').join('\n').replace(/^\n+|\n+$/g, '');
 }
 function renderCliSelect() {
   const sel = $('c_cli'), cur = sel.value;
@@ -552,7 +568,8 @@ $('bImport').addEventListener('click', async () => {
 });
 
 // pedágios da região, valores de carro vigentes em 2026. + e − escolhem quantas passagens (ida e volta = 2).
-const PEDS = [['BR-386 · Montenegro', 'ViaSul · km 426', 6.90], ['BR-290 Freeway · Gravataí', 'ViaSul · km 60', 6.90], ['RS-240 · Capela de Santana', 'CSG free flow · km 30', 9.70], ['RS-122 · Farroupilha', 'CSG free flow · km 45', 11.50], ['RS-122 · São Sebastião do Caí', 'CSG free flow · km 4', 13.30]];
+// [nome, detalhe, valor, lat, lon]. Praças ViaSul: posição do OpenStreetMap; pórticos CSG: posição estimada pelo km da rodovia.
+const PEDS = [['BR-386 · Montenegro', 'ViaSul · km 426', 6.90, -29.8196, -51.3614], ['BR-290 Freeway · Gravataí', 'ViaSul · km 60', 6.90, -29.9249, -50.8591], ['RS-240 · Capela de Santana', 'CSG free flow · km 30', 9.70, -29.67241, -51.4213], ['RS-122 · Farroupilha', 'CSG free flow · km 45', 11.50, -29.32311, -51.34776], ['RS-122 · São Sebastião do Caí', 'CSG free flow · km 4', 13.30, -29.6402, -51.2921]];
 const pq = PEDS.map(() => 0);
 $('pedChips').innerHTML = PEDS.map(([n, d, v], i) => `<div class="pedrow" data-i="${i}"><span>${n}<small>${d}</small></span><b>${brl(v)}</b><span class="qty"><button type="button" data-d="-1" aria-label="Menos ${n}">−</button><output id="pq${i}">0</output><button type="button" class="p" data-d="1" aria-label="Mais ${n}">+</button></span></div>`).join('') + '<button type="button" class="clr" id="pedClr">Limpar pedágios</button>';
 function pedRender(setField) {
@@ -601,10 +618,23 @@ async function geo(q, n, fallback) {
   return geoNominatim(q, n);
 }
 async function osrm(a, b) {
-  const r = await fetch(`https://router.project-osrm.org/route/v1/driving/${a.lon},${a.lat};${b.lon},${b.lat}?overview=false`);
+  const r = await fetch(`https://router.project-osrm.org/route/v1/driving/${a.lon},${a.lat};${b.lon},${b.lat}?overview=full&geometries=geojson`);
   if (!r.ok) throw new Error('rota'); const j = await r.json();
   if (j.code !== 'Ok' || !j.routes || !j.routes[0]) throw new Error('rota');
-  return {km: Math.round(j.routes[0].distance / 100) / 10, min: Math.round(j.routes[0].duration / 60)};
+  const t = j.routes[0];
+  return {km: Math.round(t.distance / 100) / 10, min: Math.round(t.duration / 60), geo: (t.geometry && t.geometry.coordinates) || []};
+}
+// pedágios que a rota atravessa: praça a menos de 300 m do traçado
+function tollsOn(geo) {
+  const hit = PEDS.map(() => 0);
+  const dist = (p, a, b) => { // metros de p ao segmento a-b (aprox. plana)
+    const k = Math.cos(p[1] * Math.PI / 180) * 111320, m = 110540;
+    const ax = (a[0] - p[0]) * k, ay = (a[1] - p[1]) * m, bx = (b[0] - p[0]) * k, by = (b[1] - p[1]) * m;
+    const dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy, t = l ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / l)) : 0;
+    return Math.hypot(ax + t * dx, ay + t * dy);
+  };
+  PEDS.forEach((pd, i) => { const p = [pd[4], pd[3]]; for (let j = 1; j < geo.length; j++) if (dist(p, geo[j - 1], geo[j]) < 300) { hit[i] = 1; break; } });
+  return hit;
 }
 function setupAC(inp, box, key) {
   let tmr, seq = 0, list = [];
@@ -646,9 +676,13 @@ async function route() {
     $('t_' + tipo).checked = true;
     $('c_km').value = main.km;
     $('c_desl').value = desl ? desl.km : '';
+    const h1 = tollsOn(main.geo), h2 = desl ? tollsOn(desl.geo) : PEDS.map(() => 0);
+    PEDS.forEach((_, i) => pq[i] = h1[i] + h2[i]);
+    pedRender(true);
+    const achados = PEDS.map((p, i) => pq[i] ? `${p[0]}${pq[i] > 1 ? ' ×' + pq[i] : ''}` : '').filter(Boolean);
     $('c_km').dispatchEvent(new Event('input', {bubbles: true}));
     const gm = `https://www.google.com/maps/dir/?api=1&origin=${sel.o.lat},${sel.o.lon}&destination=${sel.d.lat},${sel.d.lon}&travelmode=driving`;
-    info.innerHTML = `<b>${esc(fmtN(main.km))} km</b> · cerca de ${esc(main.min)} min · ${esc(TIPO[tipo])}${desl ? ` · deslocamento de Montenegro <b>${esc(fmtN(desl.km))} km</b>` : ''}<br><a href="${gm}" target="_blank" rel="noopener">Conferir no Google Maps</a>. Pedágios: confira a rota e marque na lista abaixo.`;
+    info.innerHTML = `<b>${esc(fmtN(main.km))} km</b> · cerca de ${esc(main.min)} min · ${esc(TIPO[tipo])}${desl ? ` · deslocamento de Montenegro <b>${esc(fmtN(desl.km))} km</b>` : ''}<br>Pedágios na rota: <b>${achados.length ? esc(achados.join(', ')) : 'nenhum'}</b>${desl ? ' (corrida + deslocamento)' : ''}. Confira no Waze e ajuste na lista se precisar.<br><a href="${gm}" target="_blank" rel="noopener">Conferir no Google Maps</a>`;
   } catch (err) {
     const m = String(err && err.message);
     info.textContent = m.startsWith('end-') ? `Não encontrei o ${m === 'end-o' ? 'embarque' : 'destino'}. Tente com rua e cidade, ou escolha uma sugestão.` : 'Não foi possível calcular a rota agora. Digite os km à mão.';
