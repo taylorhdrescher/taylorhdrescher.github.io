@@ -142,6 +142,7 @@ nav button.on{color:var(--acc)}
       <label class="chk"><input type="checkbox" id="c_pago"> Já foi pago</label>
       <label for="c_obs">Observação</label><input id="c_obs" placeholder="Voo, nº de passageiros, bagagem…">
       <div class="btns">
+        <button class="pri" id="bShare" type="button">Enviar orçamento + cartão</button>
         <button class="pri" id="bSave">Registrar corrida</button>
         <button id="bQuote">Copiar orçamento</button>
         <a class="btn hide" id="bWa" target="_blank" rel="noopener">Enviar no WhatsApp</a>
@@ -514,6 +515,21 @@ $('nav').addEventListener('click', e => { const b = e.target.closest('button'); 
 $('v-calc').addEventListener('input', e => { if (e.target.id === 'c_imed') imedTouched = true; if (e.target.id === 'c_feriado') ferTouched = true; if (e.target.id === 'c_quando') { imedTouched = false; ferTouched = false; syncAuto(); } renderCalc(); });
 $('v-calc').addEventListener('change', () => renderCalc());
 $('bQuote').addEventListener('click', async () => { const t = quoteText(calc()); const box = $('quoteBox'); if (await copy(t)) { box.classList.add('hide'); toast('Orçamento copiado'); } else { box.value = t; box.classList.remove('hide'); box.select(); toast('Selecione o texto e copie'); } });
+// orçamento + imagem do cartão pelo compartilhamento do celular (WhatsApp, etc.)
+let cardFile = null;
+fetch('cartao.jpg').then(r => r.ok ? r.blob() : null).then(b => { if (b) cardFile = new File([b], 'cartao-brian-drescher.jpg', {type: 'image/jpeg'}); }).catch(() => {});
+$('bShare').addEventListener('click', async () => {
+  const t = quoteText(calc());
+  try { navigator.clipboard.writeText(t).catch(() => {}); } catch (e) {}
+  if (cardFile && navigator.canShare && navigator.canShare({files: [cardFile]})) {
+    try { await navigator.share({files: [cardFile], text: t}); toast('Se o texto não aparecer no WhatsApp, é só colar: ele já está copiado'); }
+    catch (e) { if (e && e.name !== 'AbortError') toast('Não foi possível compartilhar. O texto está copiado.'); }
+    return;
+  }
+  const box = $('quoteBox'); box.value = t; box.classList.remove('hide');
+  const a = document.createElement('a'); a.href = 'cartao.jpg'; a.download = 'cartao-brian-drescher.jpg'; document.body.append(a); a.click(); a.remove();
+  toast('Este navegador não envia imagem direto: o cartão foi baixado e o texto está abaixo');
+});
 $('bSave').addEventListener('click', async () => {
   const r = calc(); if (!r.km) { toast('Informe os km da corrida'); $('c_km').focus(); return; }
   const o = {ts: +r.when, tipo: r.tipo, km: r.km, desl: r.tipo === 'busca' ? r.desl : 0, extra: r.extra, ped: r.ped, pedCli: r.pedCli, band: r.band, imed: r.imed, total: r.total,
