@@ -72,7 +72,7 @@ button,.btn{font:600 15px Sora,sans-serif;border-radius:12px;min-height:46px;pad
 .hb{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;margin:6px 0}
 .hb .t{height:10px;background:#2a2d22;border-radius:5px;overflow:hidden}.hb .t i{display:block;height:100%;background:var(--acc)}
 .hb span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pedbox{margin-top:8px}.pedbox summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:46px;padding:8px 14px;border:1px solid var(--line);border-radius:14px;background:#0f100d;cursor:pointer;font-weight:600;font-size:15px}.pedbox summary span{white-space:nowrap}.pedbox summary .note{margin-left:auto}.pedbox summary::-webkit-details-marker{display:none}.pedbox summary::after{content:"▾";color:var(--acc);margin-left:4px}.pedbox[open] summary{border-radius:14px 14px 0 0}.pedbox[open] summary::after{content:"▴"}
+.pedbox{margin-top:8px}.pedbox summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:46px;padding:8px 14px;border:1px solid var(--line);border-radius:14px;background:#0f100d;cursor:pointer;font-weight:600;font-size:15px}.pedbox summary span{white-space:nowrap}.pedbox summary .note{margin-left:auto;white-space:normal;text-align:right;font-size:13px}.pedbox summary .note b{color:var(--acc);white-space:nowrap}.pedout{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);background:#0f100d;font-size:15px}.pedout input{min-height:40px;padding:6px 10px}.pedbox summary::-webkit-details-marker{display:none}.pedbox summary::after{content:"▾";color:var(--acc);margin-left:4px}.pedbox[open] summary{border-radius:14px 14px 0 0}.pedbox[open] summary::after{content:"▴"}
 .pedlist{border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;overflow:hidden}.pedrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;border-bottom:1px solid var(--line);background:#0f100d;font-size:15px;padding:8px 12px}.pedrow small{display:block;color:var(--mut);font-size:12px}.pedrow b{color:var(--acc);white-space:nowrap}.qty{display:flex;align-items:center;gap:6px}.qty button{min-height:38px;width:38px;padding:0;font-size:20px;font-weight:800}.qty button.p{background:var(--acc);color:#0a0a0b;border-color:var(--acc)}.qty output{min-width:22px;text-align:center;font-weight:800;font-size:17px}.pedrow.on{background:#1a1d12}.pedlist .clr{display:block;width:100%;border:0;border-radius:0;background:#0f100d;color:var(--mut);font-weight:600}
 .route .btns{margin-top:10px}
 .ac{position:relative}
@@ -115,10 +115,9 @@ nav button.on{color:var(--acc)}
     <div class="row">
       <div><label for="c_km">Km da corrida</label><input id="c_km" type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"></div>
       <div id="w_desl" class="hide"><label for="c_desl">Km até o embarque</label><input id="c_desl" type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"></div>
-      <div><label for="c_ped">Pedágios (total)</label><input id="c_ped" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0,00"></div>
-      <div id="w_extra"><label for="c_extra">Estacionamento</label><input id="c_extra" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0,00"></div>
     </div>
-    <details class="pedbox" id="pedBox"><summary><span>Pedágios da região</span><span class="note" id="pedSum">nenhum</span></summary><div class="pedlist" id="pedChips"></div></details>
+    <input type="hidden" id="c_ped"><input type="hidden" id="c_extra">
+    <details class="pedbox" id="pedBox"><summary><span>Pedágios</span><span class="note" id="pedSum">nenhum</span></summary><div class="pedlist" id="pedChips"></div></details>
     <label for="c_quando">Data e hora</label><input id="c_quando" type="datetime-local">
     <div class="row">
       <div><label for="c_band">Bandeira</label><select id="c_band"><option value="auto">Automática</option><option value="1">Bandeira 1</option><option value="2">Bandeira 2</option></select></div>
@@ -587,21 +586,25 @@ $('bImport').addEventListener('click', async () => {
 // [nome, detalhe, valor, lat, lon]. Praças ViaSul: posição do OpenStreetMap; pórticos CSG: posição estimada pelo km da rodovia.
 const PEDS = [['BR-386 · Montenegro', 'ViaSul · km 426', 6.90, -29.8196, -51.3614], ['BR-290 Freeway · Gravataí', 'ViaSul · km 60', 6.90, -29.9249, -50.8591], ['RS-240 · Capela de Santana', 'CSG free flow · km 30', 9.70, -29.67241, -51.4213], ['RS-122 · Farroupilha', 'CSG free flow · km 45', 11.50, -29.32311, -51.34776], ['RS-122 · São Sebastião do Caí', 'CSG free flow · km 4', 13.30, -29.6402, -51.2921]];
 const pq = PEDS.map(() => 0);
-$('pedChips').innerHTML = PEDS.map(([n, d, v], i) => `<div class="pedrow" data-i="${i}"><span>${n}<small>${d}</small></span><b>${brl(v)}</b><span class="qty"><button type="button" data-d="-1" aria-label="Menos ${n}">−</button><output id="pq${i}">0</output><button type="button" class="p" data-d="1" aria-label="Mais ${n}">+</button></span></div>`).join('') + '<button type="button" class="clr" id="pedClr">Limpar pedágios</button>';
+$('pedChips').innerHTML = PEDS.map(([n, d, v], i) => `<div class="pedrow" data-i="${i}"><span>${n}<small>${d}</small></span><b>${brl(v)}</b><span class="qty"><button type="button" data-d="-1" aria-label="Menos ${n}">−</button><output id="pq${i}">0</output><button type="button" class="p" data-d="1" aria-label="Mais ${n}">+</button></span></div>`).join('') + '<label class="pedout" for="c_pedOutro" style="margin:0;color:var(--ink)"><span>Outro pedágio<small style="display:block;color:var(--mut);font-size:12px">valor total, se passar por praça fora da lista</small></span><input id="c_pedOutro" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0,00"></label><button type="button" class="clr" id="pedClr">Limpar pedágios</button>';
 function pedRender(setField) {
-  const tot = pq.reduce((s, q, i) => s + q * PEDS[i][2], 0), n = pq.reduce((s, q) => s + q, 0);
+  const outro = num($('c_pedOutro').value);
+  const tot = pq.reduce((s, q, i) => s + q * PEDS[i][2], 0) + outro;
   pq.forEach((q, i) => { $('pq' + i).textContent = q; $('pedChips').children[i].classList.toggle('on', q > 0); });
-  $('pedSum').textContent = n ? `${n} passage${n === 1 ? 'm' : 'ns'} · ${brl(tot)}` : 'nenhum';
+  const SHORT = ['BR-386', 'Freeway', 'RS-240', 'RS-122 Farroupilha', 'RS-122 Caí'];
+  const nomes = PEDS.map((p, i) => pq[i] ? SHORT[i] + (pq[i] > 1 ? ' ×' + pq[i] : '') : '').filter(Boolean);
+  if (outro) nomes.push('outro');
+  $('pedSum').innerHTML = nomes.length ? `${esc(nomes.join(', '))} · <b>${esc(brl(tot))}</b>` : 'nenhum';
   if (setField) { const el = $('c_ped'); el.value = tot ? tot.toFixed(2) : ''; el.dispatchEvent(new Event('input', {bubbles: true})); }
 }
-window.pedReset = () => { pq.fill(0); pedRender(false); };
+window.pedReset = () => { pq.fill(0); $('c_pedOutro').value = ''; pedRender(false); };
 $('pedChips').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.id === 'pedClr') pq.fill(0);
+  if (b.id === 'pedClr') { pq.fill(0); $('c_pedOutro').value = ''; }
   else { const i = +b.closest('.pedrow').dataset.i; pq[i] = Math.max(0, pq[i] + +b.dataset.d); }
   pedRender(true);
 });
-$('c_ped').addEventListener('input', e => { if (e.isTrusted) { pq.fill(0); pedRender(false); } });
+$('c_pedOutro').addEventListener('input', () => pedRender(true));
 const pb = $('pedBox');
 if (matchMedia('(hover: hover)').matches) { pb.addEventListener('mouseenter', () => pb.open = true); pb.addEventListener('mouseleave', () => pb.open = false); }
 
