@@ -95,6 +95,8 @@ nav button.on{color:var(--acc)}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--acc);color:#0a0a0b;font-weight:700;padding:10px 18px;border-radius:14px;z-index:9;font-size:15px;max-width:90vw;text-align:center}
 @media(prefers-reduced-motion:no-preference){.view.on{animation:f .18s ease-out}@keyframes f{from{opacity:.4;transform:translateY(4px)}}}
 [hidden]{display:none!important}
+.clirow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.clirow button{margin:0;min-height:48px;padding:0 16px;white-space:nowrap}
+.novocli{margin-top:10px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#0f100d}.novocli.hide{display:none}
 </style>
 </head>
 <body>
@@ -138,7 +140,12 @@ nav button.on{color:var(--acc)}
 
     <div class="card">
       <label for="c_cli" style="margin-top:0">Cliente</label>
-      <select id="c_cli"></select>
+      <div class="clirow"><select id="c_cli"></select><button type="button" id="bNovoCli" aria-expanded="false">+ Novo</button></div>
+      <div id="novoCli" class="novocli hide">
+        <label for="n_nome" style="margin-top:0">Nome completo</label><input id="n_nome" autocomplete="off" placeholder="Ex.: Carlos Mendes">
+        <label for="n_tel">Telefone / WhatsApp</label><input id="n_tel" type="tel" inputmode="tel" autocomplete="off" placeholder="51 99999-9999">
+        <div class="btns"><button class="pri" type="button" id="n_salvar">Salvar cliente</button><button type="button" id="n_cancel">Cancelar</button></div>
+      </div>
       <div class="row">
         <div><label for="c_status">Situação</label><select id="c_status"><option value="agendada">Agendada</option><option value="concluida">Concluída</option></select></div>
         <div><label for="c_pag">Pagamento</label><select id="c_pag"><option>Pix</option><option>Dinheiro</option><option>Cartão</option><option>Faturado (empresa)</option></select></div>
@@ -240,24 +247,11 @@ nav button.on{color:var(--acc)}
 
 <div class="modal hide" id="qModal" role="dialog" aria-modal="true" aria-labelledby="qTitle">
   <div class="mbox">
-    <div id="qStep1">
-      <h2 id="qTitle">Novo orçamento</h2>
-      <label for="q_nome">Nome completo</label><input id="q_nome" autocomplete="off" placeholder="Ex.: Carlos Mendes">
-      <label for="q_tel">Telefone / WhatsApp</label><input id="q_tel" type="tel" inputmode="tel" autocomplete="off" placeholder="51 99999-9999">
-      <label for="q_orig">Embarque</label>
-      <div class="ac"><input id="q_orig" autocomplete="off" placeholder="Rua, número, cidade ou lugar"><div class="sug hide" id="sug_qo" role="listbox"></div></div>
-      <label for="q_dest">Desembarque</label>
-      <div class="ac"><input id="q_dest" autocomplete="off" placeholder="Ex.: Aeroporto Salgado Filho"><div class="sug hide" id="sug_qd" role="listbox"></div></div>
-      <label for="q_quando">Data e horário</label><input id="q_quando" type="datetime-local">
-      <div id="qKmBox" class="hide"><label for="q_km">Km da corrida (não consegui calcular a rota)</label><input id="q_km" type="number" inputmode="decimal" min="0" step="0.1"></div>
-      <p class="note" id="qMsg" aria-live="polite"></p>
-      <div class="btns"><button class="pri" id="qCalc" type="button">Calcular orçamento</button><button id="qCancel" type="button">Cancelar</button></div>
-    </div>
-    <div id="qStep2" class="hide">
-      <h2>Orçamento pronto</h2>
+    <div id="qStep2">
+      <h2 id="qTitle">Orçamento pronto</h2>
       <p class="note" id="qSum"></p>
       <img id="qImg" alt="Imagem do orçamento" style="width:100%;border-radius:14px;display:block;margin:8px 0">
-      <div class="btns"><button class="pri" id="qSend" type="button">Enviar no WhatsApp</button><button id="qBack" type="button">Voltar e editar</button></div>
+      <div class="btns"><button class="pri" id="qSend" type="button">Enviar no WhatsApp</button><button id="qBack" type="button">Fechar</button></div>
       <p class="note">Confira os pedágios e a bandeira na tela de cálculo se precisar ajustar.</p>
     </div>
   </div>
@@ -626,19 +620,59 @@ $('v-calc').addEventListener('input', () => { clearTimeout(qTimer); qTimer = set
 $('v-calc').addEventListener('change', () => { clearTimeout(qTimer); qTimer = setTimeout(() => buildQuote().catch(() => {}), 700); });
 let lastUrl = '';
 function showPreview(f) { if (lastUrl) URL.revokeObjectURL(lastUrl); lastUrl = URL.createObjectURL(f); $('quoteImg').src = lastUrl; $('quoteImg').classList.remove('hide'); $('quoteImgNote').classList.remove('hide'); }
-// ---------- fluxo do orçamento: perguntas → cálculo → prévia → envio ----------
-function openQuote(p) {
-  const c = S.clientes[$('c_cli').value];
-  if (p) { sel.o = sel.d = null; $('c_obs').value = p.x || ''; }
-  $('q_nome').value = p ? p.n : c ? c.nome || '' : ''; $('q_tel').value = p ? p.t : c ? c.tel || '' : '';
-  $('q_orig').value = p ? p.o : $('c_orig').value; $('q_dest').value = p ? p.d : $('c_dest').value;
-  $('q_quando').value = (p && p.q) || $('c_quando').value || localDT(new Date());
-  $('q_km').value = ''; $('qKmBox').classList.add('hide'); $('qMsg').textContent = '';
-  $('qStep1').classList.remove('hide'); $('qStep2').classList.add('hide');
-  $('qModal').classList.remove('hide'); $('q_nome').focus();
+// ---------- novo cliente direto na tela de cálculo ----------
+function toggleNovo(show) {
+  $('novoCli').classList.toggle('hide', !show); $('bNovoCli').setAttribute('aria-expanded', show);
+  if (show) { $('n_nome').value = ''; $('n_tel').value = ''; $('n_nome').focus(); }
+}
+$('bNovoCli').addEventListener('click', () => toggleNovo($('novoCli').classList.contains('hide')));
+$('n_cancel').addEventListener('click', () => toggleNovo(false));
+async function saveCliente(nome, tel) {
+  const dg = digits(tel).slice(-11);
+  let id = dg && Object.keys(S.clientes).find(k => digits(S.clientes[k].tel).slice(-11) === dg);
+  if (id) { const c = S.clientes[id]; if (nome && c.nome !== nome) await put('clientes', id, {...c, nome}); }
+  else id = await put('clientes', null, {nome, tel, empresa: '', tipo: 'pessoa', obs: '', criado: Date.now()});
+  renderCliSelect(); $('c_cli').value = id; $('c_cli').dispatchEvent(new Event('change', {bubbles: true}));
+  return id;
+}
+$('n_salvar').addEventListener('click', async () => {
+  const nome = $('n_nome').value.trim(), tel = $('n_tel').value.trim();
+  if (!nome) { toast('Informe o nome'); $('n_nome').focus(); return; }
+  await saveCliente(nome, tel); toggleNovo(false); toast('Cliente salvo e selecionado');
+});
+// ---------- enviar orçamento em imagem ----------
+async function shareFile(f) {
+  if (navigator.canShare && navigator.canShare({files: [f]})) {
+    try { await navigator.share({files: [f]}); closeQuote(); return true; }
+    catch (e) { if (e && e.name === 'AbortError') return true; }
+  }
+  return false;
+}
+function showQuoteModal(f) {
+  if (lastUrl) URL.revokeObjectURL(lastUrl); lastUrl = URL.createObjectURL(f); $('qImg').src = lastUrl;
+  const r = calc();
+  $('qSum').textContent = `${fmtN(r.km)} km · Bandeira ${r.band}${r.imed ? ' · imediata' : ''}${r.ped ? ' · pedágios ' + brl(r.ped) : ''} · total ${brl(r.total)}`;
+  $('qModal').classList.remove('hide'); $('qModal').scrollTop = 0;
 }
 const closeQuote = () => $('qModal').classList.add('hide');
-$('bShare').addEventListener('click', () => openQuote());
+$('bShare').addEventListener('click', async () => {
+  if (!calc().km) { toast('Calcule a rota ou informe os km primeiro'); $('c_orig').focus(); return; }
+  // imagem já pronta: compartilha direto (o celular exige o toque)
+  if (quoteFile && quoteKey === quoteSig() && await shareFile(quoteFile)) return;
+  toast('Gerando imagem…');
+  let f = null; try { f = await buildQuote(); } catch (e) {}
+  if (!f) { toast('Não foi possível gerar a imagem'); return; }
+  showQuoteModal(f);
+});
+$('qSend').addEventListener('click', async () => {
+  const f = quoteFile; if (!f) return;
+  if (await shareFile(f)) return;
+  const a = document.createElement('a'); a.href = lastUrl; a.download = f.name; document.body.append(a); a.click(); a.remove();
+  toast('Imagem baixada. Envie pelo WhatsApp.');
+});
+$('qBack').addEventListener('click', closeQuote);
+$('qModal').addEventListener('click', e => { if (e.target.id === 'qModal') closeQuote(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('qModal').classList.contains('hide')) closeQuote(); });
 // link da página onde o próprio cliente preenche o pedido
 const PEDIDO_URL = new URL('pedido/', location.href.split('#')[0]).href;
 $('bLink').addEventListener('click', async () => {
@@ -647,59 +681,21 @@ $('bLink').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(text + ' ' + PEDIDO_URL); toast('Link copiado: cole na conversa do cliente'); }
   catch (e) { prompt('Copie o link:', PEDIDO_URL); }
 });
-// pedido vindo da página do cliente: abre o orçamento já preenchido
-function readPedido() {
+// pedido vindo da página do cliente: preenche a tela de cálculo e calcula a rota
+async function readPedido() {
   const m = location.hash.match(/^#pedido=(.+)$/); if (!m) return;
   history.replaceState(null, '', location.pathname + location.search);
   let p; try { p = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1]))))); } catch (e) { toast('Link de pedido inválido'); return; }
   const s = x => String(x || '').slice(0, 300);
-  openQuote({n: s(p.n), t: s(p.t), o: s(p.o), d: s(p.d), q: /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(p.q) ? p.q : '', x: s(p.x)});
+  document.querySelector('nav button[data-v=calc]').click();
+  if (s(p.n)) await saveCliente(s(p.n), s(p.t));
+  if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(p.q)) { $('c_quando').value = p.q; imedTouched = ferTouched = false; syncAuto(); }
+  sel.o = sel.d = null; $('c_orig').value = s(p.o); $('c_dest').value = s(p.d); $('c_obs').value = s(p.x);
+  renderCalc(); toast('Pedido recebido: calculando a rota');
+  if (s(p.o) && s(p.d)) await route();
 }
 addEventListener('hashchange', readPedido);
 setTimeout(readPedido, 0);
-$('qCancel').addEventListener('click', closeQuote);
-$('qBack').addEventListener('click', () => { $('qStep2').classList.add('hide'); $('qStep1').classList.remove('hide'); });
-$('qModal').addEventListener('click', e => { if (e.target.id === 'qModal') closeQuote(); });
-addEventListener('keydown', e => { if (e.key === 'Escape' && !$('qModal').classList.contains('hide')) closeQuote(); });
-for (const [q, c, k] of [['q_orig', 'c_orig', 'o'], ['q_dest', 'c_dest', 'd']]) $(q).addEventListener('input', e => { if (e.isTrusted) { sel[k] = null; $(c).value = $(q).value; } });
-$('qCalc').addEventListener('click', async () => {
-  const nome = $('q_nome').value.trim(), tel = $('q_tel').value.trim(), o = $('q_orig').value.trim(), d = $('q_dest').value.trim(), qd = $('q_quando').value;
-  const falta = [!nome && 'nome', !tel && 'telefone', !o && 'embarque', !d && 'desembarque', !qd && 'data e horário'].filter(Boolean);
-  if (falta.length) { $('qMsg').textContent = 'Preencha: ' + falta.join(', ') + '.'; return; }
-  const btn = $('qCalc'); btn.disabled = true; $('qMsg').textContent = 'Calculando…';
-  try {
-    // cliente: reaproveita pelo telefone, senão cadastra
-    const dg = digits(tel).slice(-11);
-    let id = Object.keys(S.clientes).find(k => digits(S.clientes[k].tel).slice(-11) === dg && dg);
-    if (id) { const c = S.clientes[id]; if (c.nome !== nome) await put('clientes', id, {...c, nome}); }
-    else id = await put('clientes', null, {nome, tel, empresa: '', tipo: 'pessoa', obs: '', criado: Date.now()});
-    renderCliSelect(); $('c_cli').value = id;
-    // data e rota
-    $('c_quando').value = qd; imedTouched = ferTouched = false; syncAuto();
-    $('c_orig').value = o; $('c_dest').value = d;
-    const kmManual = num($('q_km').value);
-    let ok = false;
-    if (!$('qKmBox').classList.contains('hide') && kmManual) { $('c_km').value = kmManual; ok = true; }
-    else ok = await route();
-    if (!ok) { $('qMsg').textContent = $('rtInfo').textContent + ' Informe os km abaixo e toque de novo.'; $('qKmBox').classList.remove('hide'); return; }
-    renderCalc();
-    const r = calc(), f = await buildQuote();
-    if (!f) { $('qMsg').textContent = 'Não foi possível gerar a imagem.'; return; }
-    if (lastUrl) URL.revokeObjectURL(lastUrl); lastUrl = URL.createObjectURL(f); $('qImg').src = lastUrl;
-    $('qSum').textContent = `${fmtN(r.km)} km · Bandeira ${r.band}${r.imed ? ' · imediata' : ''}${r.ped ? ' · pedágios ' + brl(r.ped) : ''} · total ${brl(r.total)}`;
-    $('qMsg').textContent = ''; $('qStep1').classList.add('hide'); $('qStep2').classList.remove('hide'); $('qModal').scrollTop = 0;
-  } catch (e) { $('qMsg').textContent = 'Algo deu errado. Tente de novo.'; }
-  finally { btn.disabled = false; }
-});
-$('qSend').addEventListener('click', async () => {
-  const f = quoteFile; if (!f) return;
-  if (navigator.canShare && navigator.canShare({files: [f]})) {
-    try { await navigator.share({files: [f]}); closeQuote(); } catch (e) { if (e && e.name !== 'AbortError') toast('Não foi possível compartilhar. Segure a imagem para salvar.'); }
-  } else {
-    const a = document.createElement('a'); a.href = lastUrl; a.download = f.name; document.body.append(a); a.click(); a.remove();
-    toast('Imagem baixada. Envie pelo WhatsApp.');
-  }
-});
 $('bSave').addEventListener('click', async () => {
   const r = calc(); if (!r.km) { toast('Informe os km da corrida'); $('c_km').focus(); return; }
   const o = {ts: +r.when, tipo: r.tipo, km: r.km, desl: r.tipo === 'busca' ? r.desl : 0, extra: r.extra, ped: r.ped, pedCli: r.pedCli, band: r.band, imed: r.imed, total: r.total,
@@ -850,8 +846,7 @@ function setupAC(inp, box, key, mirror) {
 }
 setupAC($('c_orig'), $('sug_o'), 'o');
 setupAC($('c_dest'), $('sug_d'), 'd');
-setupAC($('q_orig'), $('sug_qo'), 'o', 'c_orig');
-setupAC($('q_dest'), $('sug_qd'), 'd', 'c_dest');
+
 const retry = async fn => { try { return await fn(); } catch (e) { await new Promise(r => setTimeout(r, 1300)); return fn(); } };
 let routing = false;
 async function route() {
